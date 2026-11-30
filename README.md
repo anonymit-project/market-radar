@@ -54,6 +54,6 @@ Las señales son hipótesis sujetas a incertidumbre, no garantías de rentabilid
 ## Piloto Nasdaq Nordic
 
 - [Diseño y resultados del piloto CSV Nasdaq Nordic Equity](docs/NASDAQ_NORDIC_PILOT_PLAN_2026-11-25.md).
+- [Confirmación del origen del CSV](docs/NASDAQ_NORDIC_ORIGIN_CONFIRMATION_2026-11-30.md).
 
-**Estado (26-11-2026):** se ha validado localmente un único CSV de Nokia con seis filas diarias agregadas y sin anomalías críticas estructurales/aritméticas. Su origen exacto no está identificado: la estructura no encaja con el CSV MiFID de operaciones individuales descrito por Nasdaq y sólo cabe plantear como hipótesis una exportación del histórico de precios de la ficha. Semántica, cobertura y derechos específicos siguen sin confirmar. Nasdaq no queda aprobado para producción, señales de volumen, automatización ni retención histórica.
-
+**Estado (30-11-2026):** se validó localmente un único CSV de Nokia, exportado desde «Historical Prices Chart», con seis filas diarias agregadas y sin anomalías críticas estructurales/aritméticas. El origen inmediato de la exportación queda confirmado por el usuario; el producto upstream y la semántica completa de los campos siguen sin identificar. Cobertura, derechos de automatización y retención histórica no están acreditados. Nasdaq no queda aprobado para producción, señales de volumen, automatización ni retención histórica.
