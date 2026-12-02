@@ -378,3 +378,12 @@ Registro: 26-11-2026.
 - **Spotlight: CONDICIONADO — NO APROBADO.** La oferta delayed post-trade declara CSV, flags regulatorios y actualizaciones cada minuto; la página Nasdaq indica 48 h de disponibilidad. La política v2026.2 deja una tensión no resuelta entre uso interno delayed sin fee (5.3) y Non-Display automatizado para análisis/cálculo (4.1–4.5). No concede archivo perpetuo de delayed files ni derivados.
 - **Decisión global: ninguna fuente aprobada.** No iniciar adaptadores ni ingesta. No descargar datos, crear cuentas, ejecutar APIs/cuotas ni contactar proveedores.
 - Informe: docs/EUROPEAN_CANDIDATES_FOLLOWUP_2026-12-02.md.
+
+## Decisión — LSEG, Cboe Europe y SIX (02-12-2026)
+
+- **LSEG TRADEcho EU:** candidato técnico prioritario, **NO APROBADO**. CSV delayed público minuto a minuto, campos transaccionales detallados y consolidado diario ECEU. No se ha probado que cada fila sea una ejecución individual; faltan semántica de correcciones/cancelaciones, esquema completo y mapping ISIN. La regulación UE facilita extracción automatizada de post-trade delayed, pero no concede archivo perpetuo. Uso interno parece favorable, pero no se ha encontrado concesión expresa para retención raw ni derivados indefinidos.
+- **Cboe Europe:** **NO APROBADO; descartar para señales de inversión** mientras el disclaimer de la página pública prohíba confiar en los datos para decisiones de inversión. La política 2026 confirma análisis interno delayed/historical sin fee ni Data Agreement; no concede retención perpetua. Esquema del CSV público no validado.
+- **SIX:** **DESCARTADO** para tape de acciones gratuito. Histórico público de cierre/turnover y operaciones individuales retrasadas documentadas para bonos CHF, no para acciones.
+- **Deutsche Börse/Xetra:** mantiene el dictamen anterior; no hay evidencia documental nueva que resuelva Non-Display y retención indefinida.
+- **Decisión global:** ninguna fuente europea gratuita cumple los requisitos demostrados. Cerrar la búsqueda genérica de tapes gratuitos. Sólo se justifica una última comprobación documental focalizada en LSEG para derechos de automatización privada y archivo indefinido; si no se acredita, cerrar la vía europea gratuita-first.
+- Informe: docs/EUROPEAN_LSEG_CBOE_SIX_RESEARCH_2026-12-02.md.
