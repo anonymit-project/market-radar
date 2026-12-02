@@ -972,3 +972,13 @@ Fuentes oficiales:
 - https://aqx-web-prod-s3-public-read.s3.eu-west-2.amazonaws.com/Aquis_Exchange_Market_Data_Fee_Schedule_Effective_23_August_2026_ad000c593a.pdf
 - https://www.spotlightstockmarket.se/media/duljprpf/spotlights-market-data-policy-20262.pdf
 - https://tradereports.nasdaq.com/spotlight/trade-reports/post-trade
+
+## 27. LSEG, Cboe Europe y SIX — investigación 02-12-2026
+
+Informe: [EUROPEAN_LSEG_CBOE_SIX_RESEARCH_2026-12-02.md](EUROPEAN_LSEG_CBOE_SIX_RESEARCH_2026-12-02.md).
+
+- **LSEG TRADEcho EU:** candidato técnico prioritario, NO APROBADO. CSV post-trade público cada minuto, consolidado diario para ECEU/TGHE, campos detallados (timestamp, instrumento, precio/divisa, cantidad, MIC, transaction ID, flags, número de operaciones). No se ha resuelto la semántica de agregaciones/correcciones ni la retención indefinida raw/derivada. El Reglamento Delegado UE 2025/1156 respalda la extracción automatizada de delayed post-trade en su ámbito, pero no concede derechos de archivo perpetuo.
+- **Cboe Europe:** NO APROBADO y descartar como input de señales mientras el disclaimer público indique que los datos no deben utilizarse para decisiones de inversión. La política 2026 permite uso interno delayed/historical para análisis sin fee ni Data Agreement; no acredita retención perpetua y no se ha validado el esquema del CSV público.
+- **SIX:** descartado para tape gratuito de acciones. La página pública es de cierres/turnover; los trades individuales delayed mencionados corresponden a bonos CHF.
+- **Deutsche Börse:** mantiene el dictamen anterior; JSON.gz delayed y técnicamente automatizable, pero sin nueva evidencia de derechos de retención/uso que cambie la conclusión.
+- **Dictamen global:** ninguna fuente europea gratuita aprobada. Cerrar la búsqueda genérica; sólo mantener una comprobación documental final y acotada sobre derechos de LSEG TRADEcho EU.
