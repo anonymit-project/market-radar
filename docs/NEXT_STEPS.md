@@ -457,3 +457,15 @@ python tools/validate_nasdaq_daily_bars.py "C:\Users\crist\Downloads\nokia_20261
 **Estado:** ninguna fuente nueva aprobada. Spotlight es la candidata documental más prometedora, pero no cumple todavía los requisitos de retención y uso automatizado inequívoco. Cboe queda fuera de las señales primarias; GPW fuera de la shortlist gratuita; Xetra permanece descartado.
 
 **Siguiente paso:** continuar búsqueda documental de otras bolsas/APA europeos o cerrar provisionalmente la investigación europea si no aparece otra fuente con derechos de archivo claros.
+
+
+### Addendum — Aquis Exchange (02-12-2026)
+- [x] Localizar ficheros públicos Current/Previous de AQXE y AQEU, retraso ≥15 min y grupos geográficos.
+- [x] Revisar Terms and Conditions vigentes 23-08-2026 y Fee Schedule de market data.
+- [x] Revisar Market Data Technical Specification v4.2: Trade Message, Security Reference, MMT y Trade Bust.
+- [x] Separar la especificación del feed multicast del esquema aún no validado de los ficheros públicos.
+- [x] Registrar límites de cobertura MTF, non-display, raw retention e histórico en el informe.
+- [ ] Resolver documentalmente el encuadre/coste de Non-Display para el uso personal de ficheros delayed públicos.
+- [ ] Encontrar una especificación concreta de los ficheros CSV/descargables Current/Previous y confirmar flags/correcciones.
+- [ ] Aclarar retención indefinida de OHLCV derivados no reversibles.
+**Estado:** Aquis es una candidata técnica importante, pero no está aprobada. No descargar, registrar cuenta, pedir licencia ni desarrollar adaptador.
