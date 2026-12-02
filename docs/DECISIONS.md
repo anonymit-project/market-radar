@@ -352,3 +352,13 @@ Registro: 26-11-2026.
 - El Reglamento Delegado (UE) 2025/1156, arts. 24–25, mejora los requisitos de formato y extracción automatizada de datos delayed; no concede licencia non-display ni derechos de archivo histórico.
 - **Decisión global:** ninguna nueva fuente aprobada. No desarrollar adaptadores, descargar datos ni iniciar ingesta.
 - Informe: docs/EUROPEAN_ALTERNATIVES_REVIEW_2026-12-02.md.
+
+
+## Decisión — Aquis Exchange (AQXE/AQEU) (02-12-2026)
+
+- Aquis publica ficheros Current (último día, ≥15 min retraso) y Previous (día anterior completo), machine-readable, divididos en grupos geográficos. Son operaciones de los MTF AQXE/AQEU, no del mercado primario consolidado.
+- El feed técnico v4.2 documenta campos de trades (precio, cantidad, timestamp, tradeRef, MIC, MMT flags), Security Reference (ISIN, moneda, MIC) y Trade Bust. No asumir que ese esquema es idéntico al de los ficheros públicos de Statistics.
+- Los términos permiten uso interno, Non-Display y Derived Works según el Order Form, pero limitan almacenamiento raw a auditoría/registros internos/ley y no permiten sustituir una licencia Historical Data. La tarifa de Historical Data es £5.000 one-off o £560/mes.
+- Aunque la Fee Schedule indica acceso gratuito a delayed data por MiFIR, no se ha aclarado si eso exime del contrato/fee Non-Display para ingesta automatizada individual. La propiedad intelectual de Derived Works corresponde al Customer, pero no se confirma retención perpetua al terminar la licencia.
+- **Estado: CONDICIONADO — NO APROBADO.** No descargar ni desarrollar adaptador.
+- Informe: docs/EUROPEAN_ALTERNATIVES_REVIEW_2026-12-02.md.
