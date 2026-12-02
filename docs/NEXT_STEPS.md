@@ -437,3 +437,23 @@ python tools/validate_nasdaq_daily_bars.py "C:\Users\crist\Downloads\nokia_20261
 
 **Estado:** NGM sigue como candidato condicionado, NO APROBADO para Market Radar. No contactar, crear cuentas, descargar datos, llamar APIs, consumir cuotas ni incurrir en costes. Informe: docs/NGM_MARKET_DATA_POLICY_REVIEW_2026-12-02.md.
 
+
+
+---
+
+## Fase 1F — Alternativas europeas adicionales (02-12-2026)
+
+- [x] Revisar Spotlight Stock Market Policy v2026.2 (efectiva 05-11-2026) y Fee Schedule v2026.3.
+- [x] Separar la oferta real-time comercializada desde 01-10-2026 del acceso gratuito a delayed data.
+- [x] Revisar campos post-trade, flags, uso interno, Non-Display y condiciones de Historical Data de Spotlight.
+- [x] Reexaminar Cboe Europe: nueva página delayed transparency, página legacy deprecated, especificación antigua y disclaimer vigente.
+- [x] Revisar GPW Product B y Market Data License Agreement/Appendices.
+- [x] Reexaminar Deutsche Börse/Xetra y el efecto del Reglamento Delegado (UE) 2025/1156.
+- [x] Registrar dictámenes y limitaciones en docs/EUROPEAN_ALTERNATIVES_REVIEW_2026-12-02.md.
+- [ ] Resolver documentalmente (sin contactar) el uso Non-Display automatizado de Spotlight delayed y la retención indefinida de delayed raw/derivados.
+- [ ] Si aparece una especificación oficial pública de Spotlight CSV, revisar columnas y flags antes de plantear cualquier prueba.
+- [ ] Mantener bloqueadas descargas, APIs, cuentas, automatización, cuotas, contactos y desarrollo de adaptadores hasta autorización expresa.
+
+**Estado:** ninguna fuente nueva aprobada. Spotlight es la candidata documental más prometedora, pero no cumple todavía los requisitos de retención y uso automatizado inequívoco. Cboe queda fuera de las señales primarias; GPW fuera de la shortlist gratuita; Xetra permanece descartado.
+
+**Siguiente paso:** continuar búsqueda documental de otras bolsas/APA europeos o cerrar provisionalmente la investigación europea si no aparece otra fuente con derechos de archivo claros.
