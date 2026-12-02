@@ -341,3 +341,14 @@ Registro: 26-11-2026.
 - Requisitos para reconsiderar: aclarar uso privado/Derived Information de delayed data; automatización recurrente soportada; retención indefinida raw o derivada; esquema oficial, flags/correcciones y cobertura por MIC.
 - Informe: docs/NGM_MARKET_DATA_POLICY_REVIEW_2026-12-02.md.
 
+
+
+## Decisión — alternativas europeas adicionales (02-12-2026)
+
+- **Spotlight Stock Market:** candidato condicionado, NO APROBADO. Política v2026.2 efectiva 05-11-2026; real-time comercializado desde 01-10-2026, separado del delayed gratuito. El delayed interno es gratuito en términos generales y los ficheros post-trade incluyen campos regulatorios/flags; no se ha resuelto inequívocamente el Non-Display automatizado ni la retención indefinida de los ficheros gratuitos o derivados.
+- **Cboe Europe:** no usar como fuente primaria de señales. La página nueva ofrece CSV minuto a minuto y fichero diario, pero la página legacy con instrucciones wget está deprecated; el esquema legacy no se traslada al nuevo producto sin prueba. Disclaimer actual indica que no debe usarse para decisiones de inversión y no garantiza exactitud/completitud/secuencia. Retención indefinida no acreditada.
+- **Warsaw Stock Exchange (GPW):** descartar para fase gratuita-first. Product B menciona volumen de cada operación, pero no se localizó acceso público gratuito automatizable con esquema. El acuerdo público contempla licencias, Subscriber Agreement y condiciones de uso privado/non-display; la vigencia general del PDF consultado no se ha resuelto plenamente.
+- **Deutsche Börse/Xetra:** mantener decisión de descarte. JSON.gz retrasado y automatizable técnicamente, pero el uso cuantitativo Non-Display y la retención indefinida no están autorizados claramente.
+- El Reglamento Delegado (UE) 2025/1156, arts. 24–25, mejora los requisitos de formato y extracción automatizada de datos delayed; no concede licencia non-display ni derechos de archivo histórico.
+- **Decisión global:** ninguna nueva fuente aprobada. No desarrollar adaptadores, descargar datos ni iniciar ingesta.
+- Informe: docs/EUROPEAN_ALTERNATIVES_REVIEW_2026-12-02.md.
