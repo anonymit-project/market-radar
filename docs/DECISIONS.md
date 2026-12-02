@@ -329,3 +329,15 @@ Registro: 26-11-2026.
 - Informe: docs/EURONEXT_TRADES_FILES_RESEARCH_2026-12-02.md.
 
 **Condición para reconsiderar:** documentación oficial adicional que resuelva copia/retención de raw, retención de OHLCV derivado y automatización soportada, más especificación/muestra autorizada para validar el esquema y correcciones.
+
+## Decisión — NGM tras revisión de Market Data Policy v1.5 (02-12-2026)
+
+- La política v1.5, efectiva 01-10-2026, sustituye la v1.4 analizada anteriormente.
+- NGM confirma CSV post-trade retrasado 15 min, disponibilidad 72 h, UTC y uso no comercial gratuito; estos hechos no equivalen a permiso de automatización o archivo histórico.
+- La v1.5 permite crear/usar Derived Information (7.2), pero 7.3 y 9.6 introducen obligaciones de relación contractual/notificación. La sección 8 aclara que no hace falta Order Form separado cuando sólo se reciben datos Delayed/EOD, pero no resuelve inequívocamente la notificación de derivados delayed.
+- 15.7/15.8 eximen de pago por Display delayed/EOD salvo comercialización; no acreditan de forma inequívoca que todo análisis cuantitativo privado de derivados esté exento de obligaciones.
+- 25.5 sólo concede Display perpetuo de datos recibidos y pagados; no acredita retención indefinida de ficheros gratuitos. 12.1 trata de registros de uso/reporting, no de archivo de datos.
+- **Decisión: NGM sigue condicionado y NO APROBADO** para ingesta automatizada persistente. No desarrollar adaptador ni almacenar históricos.
+- Requisitos para reconsiderar: aclarar uso privado/Derived Information de delayed data; automatización recurrente soportada; retención indefinida raw o derivada; esquema oficial, flags/correcciones y cobertura por MIC.
+- Informe: docs/NGM_MARKET_DATA_POLICY_REVIEW_2026-12-02.md.
+
