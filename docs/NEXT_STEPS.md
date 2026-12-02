@@ -422,3 +422,18 @@ python tools/validate_nasdaq_daily_bars.py "C:\Users\crist\Downloads\nokia_20261
 - [ ] Sólo si los derechos quedan claros y el usuario autoriza expresamente, realizar una prueba limitada de una muestra; no descargar ni automatizar mientras tanto.
 
 **Restricciones vigentes:** no contactar con Euronext, crear cuentas, descargar ficheros, ejecutar APIs, consumir cuotas, asumir costes ni iniciar desarrollo. Informe: docs/EURONEXT_TRADES_FILES_RESEARCH_2026-12-02.md.
+
+## NGM — actualización de política v1.5 (02-12-2026)
+
+- [x] Localizar la política oficial NGM v1.5, efectiva 01-10-2026, y confirmar que sustituye la v1.4.
+- [x] Revisar definiciones de Derived Information, cláusulas 7–9, 12, 15, 23 y 25, además de la página pública Delayed Market Data.
+- [x] Registrar que el uso no comercial delayed es gratuito, con CSV, retraso 15 min, ventana 72 h y timestamps UTC.
+- [x] Registrar ambigüedad sobre obligaciones de Derived Information calculada desde datos delayed; la exención de Order Form separado para Delayed/EOD no resuelve inequívocamente 7.3/9.6.
+- [x] Registrar que la perpetuidad de 25.5 se limita a Display de datos recibidos y pagados; no acredita archivo perpetuo de CSV gratuitos.
+- [ ] Resolver documentalmente si el análisis privado y los derivados de delayed data requieren notificación/relación contractual o están exentos.
+- [ ] Localizar autorización/interfaz soportada para automatización recurrente.
+- [ ] Obtener esquema oficial versionado, flags, correcciones y cobertura por MIC/instrumento.
+- [ ] Resolver retención indefinida de raw o derivados.
+
+**Estado:** NGM sigue como candidato condicionado, NO APROBADO para Market Radar. No contactar, crear cuentas, descargar datos, llamar APIs, consumir cuotas ni incurrir en costes. Informe: docs/NGM_MARKET_DATA_POLICY_REVIEW_2026-12-02.md.
+
