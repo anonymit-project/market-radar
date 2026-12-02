@@ -130,47 +130,6 @@ Esto mejora la posibilidad técnica de construir pipelines a partir de ficheros 
 
 La transparencia gratuita de MiFIR y los derechos contractuales de almacenamiento/uso posterior son cuestiones distintas.
 
-## 6. Conclusión global
-
-La búsqueda no ha encontrado una fuente que cumpla simultáneamente todos los requisitos.
-
-- **Spotlight** ofrece el acceso delayed gratuito más atractivo, pero no acredita retención histórica de los ficheros gratuitos y deja dudas sobre non-display automatizado.
-- **Aquis** ofrece ficheros públicos machine-readable Current/Previous y un feed técnico rico, pero la especificación no se ha vinculado al fichero público y el uso non-display/archivo raw queda condicionado por licencia.
-- **Wiener Börse** presenta el marco contractual más claro para retención: permite uso ilimitado tras finalizar el contrato de datos recibidos durante su vigencia y no cobra Non-Display Fees por delayed/EOD. Sin embargo, los ficheros tick-by-tick son productos de pago y su esquema no está validado; no es una solución gratuita-first.
-- **Cboe** no es adecuada como fuente primaria de señales; **GPW** no ofrece una ruta gratuita abierta acreditada; **Xetra** sigue bloqueado por licencia; **Borsa İstanbul** sólo ofrece públicamente CSV agregados, no un tape individual abierto.
-
-**Resultado: no hay nueva fuente aprobada.** No iniciar adaptadores ni ingesta. El proyecto debe reconocer que todavía no existe una fuente gratuita documentada que permita con suficiente certeza extracción recurrente, análisis privado automatizado y retención indefinida raw o derivada. Wiener Börse queda como alternativa contractual de pago si se autoriza presupuesto y se valida el esquema.
-
-## Fuentes oficiales
-
-### Spotlight
-- Política Market Data v2026.2, efectiva 05-11-2026: https://www.spotlightstockmarket.com/media/duljprpf/spotlights-market-data-policy-20262.pdf
-- Fee Schedule v2026.3, efectiva 01-10-2026: https://www.spotlightstockmarket.com/media/2gcebjqk/261001-spotlights-market-data-fee-schedule-20263.pdf
-- Aviso de nueva oferta y comercialización de real-time desde 01-10-2026: https://news.cision.com/spotlight-stock-market/r/technical-news---10-26-notification-to-spotlight-stock-market-s-market-data-customers--spotlight-wil%2Cc4369528
-- Página oficial de Market Data: https://www.spotlightstockmarket.com/en/trading-members/market-data/
-
-### Cboe
-- Delayed Transparency Data Downloads: https://www.cboe.com/markets/eu/equities/transparency-data/
-- MiFID Public Trade Data (legacy, página deprecated): https://www.cboe.com/markets/eu/equities/trade-data/
-- MiFID Public Trade Data Specification (legacy): https://cdn.cboe.com/resources/participant_resources/Cboe_Europe_MiFID_Public_Trade_Data_Specification.pdf
-- Cboe Europe RTS Realtime Feed Specification (producto distinto; no trasladar al delayed): https://cdn.cboe.com/resources/participant_resources/Cboe_Europe_RTS_Realtime_Feed_Specification.pdf
-
-### Warsaw Stock Exchange
-- WSE Market Data License Agreement Appendices: https://www.gpw.pl/pub/GPW/files/PDF/dane_rynkowe/WSE_Market_Data_License_Agreement_Appendices_1.01.2027.pdf
-
-### Deutsche Börse
-- Delayed Data: https://mds.deutsche-boerse.com/mds-en/real-time-data/Delayed-data
-- Market Data Policy Guidelines and FAQ v2.8: https://www.mds.deutsche-boerse.com/resource/blob/4028410/8c40e8b49bbbae4adcf9aee2f8193ad6/data/Market%20Data%20Policy%20Guidelines%20and%20FAQ_V2_8.pdf
-
-### Unión Europea
-- Reglamento Delegado (UE) 2025/1156: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32025R1156
-- Reglamento Delegado (UE) 2017/587 (RTS 1): https://eur-lex.europa.eu/eli/reg/2017/587
-
-## Limitaciones
-
-Investigación documental pública exclusivamente. No se han descargado ficheros, inspeccionado CSV/JSON, creado cuentas, ejecutado APIs, automatizado accesos, consumido cuotas ni contactado proveedores. No se ha emitido dictamen jurídico. Los campos del marco regulatorio no deben presentarse como esquema de fichero validado hasta disponer de una especificación oficial concreta y, si procede, una muestra autorizada.
-
-
 ## 7. Aquis Exchange UK (AQXE) y Europe (AQEU)
 
 ### 7.1 Acceso público y cobertura
@@ -274,3 +233,43 @@ Fuentes oficiales:
 - Borsa İstanbul Data Dissemination: https://www.borsaistanbul.com/en/data/data-dissemination
 - Borsa İstanbul Historical Data Sales: https://www.borsaistanbul.com/en/data/historical-data-sales
 - Borsa İstanbul File Sharing Guidelines (2019): https://www.borsaistanbul.com/files/file-sharing-guidelines1AB68DFE8245.pdf
+
+## 6. Conclusión global
+
+La búsqueda no ha encontrado una fuente que cumpla simultáneamente todos los requisitos.
+
+- **Spotlight** ofrece el acceso delayed gratuito más atractivo, pero no acredita retención histórica de los ficheros gratuitos y deja dudas sobre non-display automatizado.
+- **Aquis** ofrece ficheros públicos machine-readable Current/Previous y un feed técnico rico, pero la especificación no se ha vinculado al fichero público y el uso non-display/archivo raw queda condicionado por licencia.
+- **Wiener Börse** presenta el marco contractual más claro para retención: permite uso ilimitado tras finalizar el contrato de datos recibidos durante su vigencia y no cobra Non-Display Fees por delayed/EOD. Sin embargo, los ficheros tick-by-tick son productos de pago y su esquema no está validado; no es una solución gratuita-first.
+- **Cboe** no es adecuada como fuente primaria de señales; **GPW** no ofrece una ruta gratuita abierta acreditada; **Xetra** sigue bloqueado por licencia; **Borsa İstanbul** sólo ofrece públicamente CSV agregados, no un tape individual abierto.
+
+**Resultado: no hay nueva fuente aprobada.** No iniciar adaptadores ni ingesta. El proyecto debe reconocer que todavía no existe una fuente gratuita documentada que permita con suficiente certeza extracción recurrente, análisis privado automatizado y retención indefinida raw o derivada. Wiener Börse queda como alternativa contractual de pago si se autoriza presupuesto y se valida el esquema.
+
+## Fuentes oficiales
+
+### Spotlight
+- Política Market Data v2026.2, efectiva 05-11-2026: https://www.spotlightstockmarket.com/media/duljprpf/spotlights-market-data-policy-20262.pdf
+- Fee Schedule v2026.3, efectiva 01-10-2026: https://www.spotlightstockmarket.com/media/2gcebjqk/261001-spotlights-market-data-fee-schedule-20263.pdf
+- Aviso de nueva oferta y comercialización de real-time desde 01-10-2026: https://news.cision.com/spotlight-stock-market/r/technical-news---10-26-notification-to-spotlight-stock-market-s-market-data-customers--spotlight-wil%2Cc4369528
+- Página oficial de Market Data: https://www.spotlightstockmarket.com/en/trading-members/market-data/
+
+### Cboe
+- Delayed Transparency Data Downloads: https://www.cboe.com/markets/eu/equities/transparency-data/
+- MiFID Public Trade Data (legacy, página deprecated): https://www.cboe.com/markets/eu/equities/trade-data/
+- MiFID Public Trade Data Specification (legacy): https://cdn.cboe.com/resources/participant_resources/Cboe_Europe_MiFID_Public_Trade_Data_Specification.pdf
+- Cboe Europe RTS Realtime Feed Specification (producto distinto; no trasladar al delayed): https://cdn.cboe.com/resources/participant_resources/Cboe_Europe_RTS_Realtime_Feed_Specification.pdf
+
+### Warsaw Stock Exchange
+- WSE Market Data License Agreement Appendices: https://www.gpw.pl/pub/GPW/files/PDF/dane_rynkowe/WSE_Market_Data_License_Agreement_Appendices_1.01.2027.pdf
+
+### Deutsche Börse
+- Delayed Data: https://mds.deutsche-boerse.com/mds-en/real-time-data/Delayed-data
+- Market Data Policy Guidelines and FAQ v2.8: https://www.mds.deutsche-boerse.com/resource/blob/4028410/8c40e8b49bbbae4adcf9aee2f8193ad6/data/Market%20Data%20Policy%20Guidelines%20and%20FAQ_V2_8.pdf
+
+### Unión Europea
+- Reglamento Delegado (UE) 2025/1156: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32025R1156
+- Reglamento Delegado (UE) 2017/587 (RTS 1): https://eur-lex.europa.eu/eli/reg/2017/587
+
+## Limitaciones
+
+Investigación documental pública exclusivamente. No se han descargado ficheros, inspeccionado CSV/JSON, creado cuentas, ejecutado APIs, automatizado accesos, consumido cuotas ni contactado proveedores. No se ha emitido dictamen jurídico. Los campos del marco regulatorio no deben presentarse como esquema de fichero validado hasta disponer de una especificación oficial concreta y, si procede, una muestra autorizada.
