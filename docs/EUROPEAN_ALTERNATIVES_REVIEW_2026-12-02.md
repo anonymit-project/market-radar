@@ -1,0 +1,163 @@
+# Alternativas europeas post-trade — revisión documental (02-12-2026)
+
+## Dictamen ejecutivo
+
+**Ninguna alternativa nueva queda aprobada para Market Radar.** La investigación identifica una candidata adicional de interés (Spotlight Stock Market) y reexamina Cboe Europe, Warsaw Stock Exchange (GPW) y Deutsche Börse a la luz de la normativa europea de transparencia retrasada. El cuello de botella no es sólo conseguir un CSV: hay que acreditar automatización permitida, uso cuantitativo privado/non-display y retención indefinida de datos originales o derivados.
+
+| Candidato | Datos / formato | Automatización | Uso privado cuantitativo | Retención indefinida | Dictamen |
+|---|---|---|---|---|---|
+| Spotlight Stock Market | Post-trade delayed, ficheros públicos; campos regulatorios y flags declarados | Formato regulatorio preparado para extracción automatizada; mecanismo recurrente concreto no documentado | Uso delayed interno gratuito en términos generales, pero interacción con non-display automatizado no queda inequívoca | No acreditada para ficheros delayed gratuitos; permiso de Historical Data corresponde a producto separado | **CONDICIONADO — NO APROBADO** |
+| Cboe Europe | CSV minuto a minuto y fichero diario agregado; esquema público antiguo disponible | La página legacy documentaba wget; está marcada como deprecated. La página actual no documenta el método recurrente | Disclaimer actual: sólo informativo, sin garantía y «not for trading or investment decisions» | No acreditada | **CONDICIONADO técnicamente; DESCARTADO como fuente primaria de señales** |
+| Warsaw Stock Exchange (GPW) | Producto B describe volumen de cada operación y métricas diarias; no se localizó un fichero público abierto con esquema | Sin interfaz pública gratuita/automatizable identificada | El acuerdo contempla uso non-display de información delayed/EOD bajo licencia; el uso privado requiere Subscriber Agreement | No acreditada | **DESCARTADO para la fase gratuita-first** |
+| Deutsche Börse / Xetra | JSON comprimido, retraso 15 min, actualización por minuto | Descarga de ficheros disponible; regulación exige extracción automatizable | Sigue sin resolverse el coste/encuadre del análisis cuantitativo non-display | Ventana pública hasta medianoche del siguiente día hábil; no es licencia de archivo | **DESCARTADO por bloqueo de licencia**, sin cambio respecto a la decisión previa |
+
+## 1. Spotlight Stock Market
+
+### 1.1 Política y datos
+
+La política oficial vigente consultada es **version 2026.2**, adoptada y aplicable desde el 5 de noviembre de 2026. Sustituye la política anterior del 1 de octubre de 2026. Spotlight es el proveedor de los datos; Nasdaq los distribuye por cuenta de Spotlight.
+
+La política distingue:
+- Delayed Market Data: publicación con 15 minutos de retraso.
+- Derived Data: información que no permite reconstruir el dato de mercado ni actuar como sustituto razonable.
+- Non-Display: acceso o uso automatizado por una máquina sin acceso/uso de una pantalla por una persona.
+
+Para Spotlight Equity Level 1, Level 2 y Last Sale, la tabla de productos permite retraso de 15 minutos. Describe datos post-trade, identificadores de instrumento y venue, flags MMT, timestamps de ejecución y publicación, tipos de operación y notaciones de precio. Level 1 incluye un nivel de profundidad y Level 2 cinco niveles; Last Sale contiene post-trade sin profundidad.
+
+La sección 5.4 declara que Spotlight proporciona acceso gratuito y fácilmente accesible a datos delayed en su web para productos regulados y que los ficheros post-trade contienen todos los campos relevantes de transparencia, incluidos los flags. La regulación delegada (UE) 2025/1156, arts. 24–25, exige los campos relevantes de post-trade y un formato machine-readable/human-readable compatible con extracción automatizada; los datos de cada sesión deben estar en el mismo fichero, actualizado cada minuto.
+
+**Límite del esquema:** no se ha localizado un diccionario CSV versionado específico del fichero público que permita verificar columna por columna ISIN, MIC, execution timestamp, precio, divisa, cantidad, transaction ID y flags CANC/AMND. La política describe el contenido regulatorio, pero no sustituye una especificación técnica del fichero. Tampoco se ha probado el archivo real ni su completitud.
+
+### 1.2 Derechos y costes
+
+La política dice que el uso interno de los productos delayed elegibles, sin distribución externa, no es fee-liable. También indica que el uso de delayed data es generalmente gratuito. Esto es favorable al uso individual privado.
+
+Pero la misma política define Non-Display como uso automatizado de máquina e identifica análisis/cálculo como actividades Non-Display no comerciales. La sección 4.5 afirma que Non-Display está sujeto a tarifa independientemente de que el sistema esté en cloud, centro de datos o escritorio. La sección 5.3 declara que el uso interno de los productos retrasados elegibles sin distribución externa no está sujeto a tarifa. La interacción entre la exención delayed y el régimen general Non-Display para un pipeline personal automatizado de análisis no queda suficientemente inequívoca para aprobarlo sin interpretación contractual.
+
+La política también enumera señales de compra/venta y alertas con precios como casos de Derived Data de un único valor que normalmente pueden estar sujetos a tarifas del producto subyacente en el régimen de datos real-time. No debe trasladarse automáticamente ese régimen al delayed, pero tampoco presumir que toda señal privada queda libre de obligaciones.
+
+La política permite guardar y procesar **Spotlight Historical Data** en el ordenador para uso interno (sección 6.1). Sin embargo:
+- Historical Data se define como datos de periodos anteriores al día hábil previo, archivados por el proveedor.
+- Spotlight Historical View aparece como producto no elegible para retraso de 15 minutos.
+- La autorización de guardar Historical Data no se extiende expresamente a los ficheros delayed gratuitos de la sección 5.4.
+- No se ha encontrado un derecho expreso a retener indefinidamente los ficheros delayed gratuitos ni los OHLCV derivados de ellos.
+
+La tarifa real-time dejó de ser gratuita el 1 de octubre de 2026. El fee schedule v2026.3 contempla categorías y tarifas por tipo de uso; no debe confundirse esa oferta comercial con el acceso gratuito delayed exigido por MiFIR.
+
+### 1.3 Automatización y cobertura
+
+La normativa europea exige que los ficheros delayed post-trade puedan extraerse automáticamente mediante programas de uso común. Es un fundamento técnico-regulatorio más sólido que una página que sólo muestra tablas HTML. Sin embargo, no se ha encontrado documentación que autorice expresamente un scraper o un endpoint concreto de descarga recurrente desde la web de Spotlight. La excepción de «Delayed Data Feed» de la política debe leerse en su contexto y no como permiso general para cualquier extracción automatizada o API.
+
+Spotlight es un MTF centrado en empresas de crecimiento y valores admitidos a negociación en su plataforma; no ofrece cobertura paneuropea. Cualquier OHLCV reconstruido sería exclusivamente Spotlight/venue-specific.
+
+### 1.4 Dictamen
+
+**CONDICIONADO — NO APROBADO.** Es la mejor alternativa nueva encontrada porque la política actual describe campos post-trade y flags, y el uso interno de delayed data es gratuito en términos generales. No cumple todavía el criterio de aprobación por falta de permiso inequívoco para non-display automatizado y, sobre todo, retención indefinida de los ficheros delayed gratuitos o sus derivados.
+
+Requisitos para reconsiderar:
+1. Especificación CSV oficial/versionada que confirme campos, flags, identificadores y correcciones.
+2. Aclaración documental de que el uso automatizado interno de delayed files para análisis cuantitativo/señales privadas está cubierto por la exención de uso interno gratuito.
+3. Derecho expreso de archivo indefinido de los datos delayed o de OHLCV derivados.
+4. Mecanismo soportado de extracción recurrente.
+
+## 2. Cboe Europe
+
+### 2.1 Acceso y formato
+
+La página actual **Delayed Transparency Data Downloads** confirma:
+- CSV con retraso de 15 minutos;
+- ficheros por minuto;
+- fichero diario agregado de post-trade UE disponible al cierre;
+- selección por categoría, venue, tipo de operación y fecha.
+
+La página antigua **MiFID Public Trade Data Downloads** está marcada como deprecated y remite a la página nueva. La antigua página documentaba comandos wget para automatizar las descargas, pero no debe tratarse como autorización o interfaz vigente después de su sustitución.
+
+La especificación antigua MiFID Public Trade Data describía campos como ISIN, fecha/hora de ejecución, precio, moneda, notación, cantidad, venue de ejecución, timestamp de publicación, Trade ID y flags. No se debe trasladar automáticamente ese esquema al producto/página actual: la página nueva enlaza una especificación cuyo vínculo consultado no ha permitido confirmar que sea el diccionario del CSV delayed actual. La especificación del feed realtime Cboe contiene campos y flags CANC/AMND, pero es otro producto y no prueba el contenido de los ficheros delayed gratuitos.
+
+### 2.2 Derechos, fiabilidad y retención
+
+El disclaimer actual declara que los datos:
+- se ofrecen «as is», sin garantías de exactitud, completitud, secuencia o puntualidad;
+- no constituyen asesoramiento;
+- son para información general y no para decisiones de trading o inversión; cualquier dependencia para decisiones de inversión se deja bajo riesgo del usuario;
+- requieren atribución Cboe y aviso de retraso cuando se muestren.
+
+No se ha encontrado una concesión clara de retención raw indefinida o de OHLCV derivado, ni una autorización vigente y específica para automatizar la página nueva. La regulación 2025/1156 obliga a ofrecer ficheros machine-readable y extracción automatizable, pero no otorga por sí sola derechos de archivo histórico indefinido.
+
+Además, los ficheros de Cboe sólo representan los venues/servicios de publicación que se seleccionen; no deben tratarse como cinta consolidada de todas las bolsas europeas.
+
+### 2.3 Dictamen
+
+**CONDICIONADO técnicamente, DESCARTADO como fuente primaria de señales de inversión.** Es útil como referencia de transparencia post-trade y contraste de operaciones de venues/APA concretos. El disclaimer, la transición entre página legacy y actual, la falta de esquema confirmado para el producto nuevo y la ausencia de derechos de retención lo hacen inadecuado para ser la fuente primaria de Market Radar.
+
+## 3. Warsaw Stock Exchange (GPW)
+
+La documentación pública encontrada describe el **Product B (Shares — regulated market and NewConnect)** como información que incluye precio de referencia, apertura/cierre, máximo/mínimo, bid/ask, volumen de cada operación, volumen acumulado de sesión y variación de precio. Esto sugiere que GPW dispone de información transaccional, pero no acredita un feed público descargable de operaciones individuales ni un esquema con timestamps, ISIN, MIC, moneda, transaction ID y flags.
+
+El Market Data License Agreement consultado contempla:
+- uso de información dentro del grupo del licenciatario en aplicaciones Other Non-Display;
+- posibilidad de licenciar a suscriptores el uso de información Delayed o End-of-Trading en aplicaciones Other Non-Display;
+- definición de Private Use como acceso de una persona física para fines privados, no profesionales, siempre que el Subscriber Agreement incluya esa obligación;
+- restricciones a la distribución de información delayed.
+
+El PDF accesible tiene en su nombre de fichero la referencia 1.01.2027, mientras que su Appendix 1 declara efectividad desde 1 de octubre de 2026. No se ha resuelto si el documento completo es la versión aplicable a 2 de diciembre de 2026. Por prudencia no se extrapola como licencia vigente definitiva.
+
+No se ha localizado una descarga pública gratuita, una API pública de trades ni un permiso de automatización/archivo para un usuario individual sin Subscriber Agreement. El acuerdo y sus fee schedules son un marco contractual de distribución/uso, no evidencia de un dataset abierto gratuito.
+
+**Dictamen: DESCARTADO para la fase gratuita-first.** Sólo reconsiderar si aparece una ruta oficial de acceso individual, gratuita, automatizable y con derechos de almacenamiento claros, junto con esquema de operaciones.
+
+## 4. Deutsche Börse / Xetra — reexamen
+
+La página oficial actual confirma ficheros JSON comprimidos, 15 minutos de retraso, actualizaciones cada minuto, timestamps UTC y disponibilidad hasta medianoche del siguiente día hábil para los mercados regulados del grupo. La regulación 2025/1156 refuerza el formato automatizable.
+
+Esto no cambia la decisión anterior: el uso de Market Radar incluye análisis cuantitativo y señales, no sólo visualización. La política y documentación de uso de Deutsche Börse distinguen el acceso gratuito delayed del uso Non-Display/Other Application Usage, y no se ha identificado una autorización gratuita clara para este caso. La ventana de disponibilidad del portal no equivale a derecho de retención histórica indefinida.
+
+**Dictamen: DESCARTADO para Market Radar en la fase actual**, salvo que cambien las condiciones o se encuentre una licencia gratuita aplicable al uso privado concreto. No volver a abrirlo sólo por el hecho de que el fichero sea descargable.
+
+## 5. Efecto de la regulación europea 2025/1156
+
+El Reglamento Delegado (UE) 2025/1156, en particular los artículos 24 y 25, establece contenido post-trade conforme a RTS 1/RTS 2 y un formato machine-readable/human-readable compatible con extracción automatizada. También exige que los datos de cada sesión estén en el mismo fichero y que el fichero se actualice cada minuto.
+
+Esto mejora la posibilidad técnica de construir pipelines a partir de ficheros públicos, pero **no concede por sí solo**:
+- licencia de uso non-display;
+- autorización para scraping de cualquier endpoint o API privada;
+- derecho de retención indefinida de datos raw;
+- derecho de retención indefinida de OHLCV derivados;
+- garantía de que un feed de un venue sea consolidado.
+
+La transparencia gratuita de MiFIR y los derechos contractuales de almacenamiento/uso posterior son cuestiones distintas.
+
+## 6. Conclusión global
+
+La búsqueda no ha encontrado una fuente que cumpla simultáneamente todos los requisitos. Spotlight es la alternativa nueva más prometedora; Cboe es técnicamente interesante pero no adecuada como fuente primaria de señales; GPW no ofrece una ruta gratuita abierta acreditada; Xetra sigue bloqueado por Non-Display.
+
+**Resultado: no hay nueva fuente aprobada.** No iniciar adaptadores ni ingesta. El proyecto debe reconocer que todavía no existe una fuente europea gratuita documentada que permita con suficiente certeza extracción recurrente, análisis privado automatizado y retención indefinida raw o derivada.
+
+## Fuentes oficiales
+
+### Spotlight
+- Política Market Data v2026.2, efectiva 05-11-2026: https://www.spotlightstockmarket.com/media/duljprpf/spotlights-market-data-policy-20262.pdf
+- Fee Schedule v2026.3, efectiva 01-10-2026: https://www.spotlightstockmarket.com/media/2gcebjqk/261001-spotlights-market-data-fee-schedule-20263.pdf
+- Aviso de nueva oferta y comercialización de real-time desde 01-10-2026: https://news.cision.com/spotlight-stock-market/r/technical-news---10-26-notification-to-spotlight-stock-market-s-market-data-customers--spotlight-wil%2Cc4369528
+- Página oficial de Market Data: https://www.spotlightstockmarket.com/en/trading-members/market-data/
+
+### Cboe
+- Delayed Transparency Data Downloads: https://www.cboe.com/markets/eu/equities/transparency-data/
+- MiFID Public Trade Data (legacy, página deprecated): https://www.cboe.com/markets/eu/equities/trade-data/
+- MiFID Public Trade Data Specification (legacy): https://cdn.cboe.com/resources/participant_resources/Cboe_Europe_MiFID_Public_Trade_Data_Specification.pdf
+- Cboe Europe RTS Realtime Feed Specification (producto distinto; no trasladar al delayed): https://cdn.cboe.com/resources/participant_resources/Cboe_Europe_RTS_Realtime_Feed_Specification.pdf
+
+### Warsaw Stock Exchange
+- WSE Market Data License Agreement Appendices: https://www.gpw.pl/pub/GPW/files/PDF/dane_rynkowe/WSE_Market_Data_License_Agreement_Appendices_1.01.2027.pdf
+
+### Deutsche Börse
+- Delayed Data: https://mds.deutsche-boerse.com/mds-en/real-time-data/Delayed-data
+- Market Data Policy Guidelines and FAQ v2.8: https://www.mds.deutsche-boerse.com/resource/blob/4028410/8c40e8b49bbbae4adcf9aee2f8193ad6/data/Market%20Data%20Policy%20Guidelines%20and%20FAQ_V2_8.pdf
+
+### Unión Europea
+- Reglamento Delegado (UE) 2025/1156: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32025R1156
+- Reglamento Delegado (UE) 2017/587 (RTS 1): https://eur-lex.europa.eu/eli/reg/2017/587
+
+## Limitaciones
+
+Investigación documental pública exclusivamente. No se han descargado ficheros, inspeccionado CSV/JSON, creado cuentas, ejecutado APIs, automatizado accesos, consumido cuotas ni contactado proveedores. No se ha emitido dictamen jurídico. Los campos del marco regulatorio no deben presentarse como esquema de fichero validado hasta disponer de una especificación oficial concreta y, si procede, una muestra autorizada.
