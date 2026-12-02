@@ -935,3 +935,18 @@ La regulación Delegada (UE) 2025/1156, arts. 24–25, exige ficheros post-trade
 - Los términos limitan el almacenamiento raw a auditoría, registros financieros internos y cumplimiento legal; prohíben que ese almacenamiento sustituya la licencia Historical Data. Histórico AQXE/AQEU: £5.000 one-off o £560/mes. La IP de Derived Works pertenece al Customer, pero no se confirma retención indefinida tras terminar la licencia.
 - **Dictamen: CONDICIONADO — NO APROBADO.** Faltan esquema específico de los ficheros públicos, autorización/coste non-display y retención indefinida de derivados.
 - Informe: docs/EUROPEAN_ALTERNATIVES_REVIEW_2026-12-02.md.
+
+
+### Wiener Börse / partner exchanges — 02-12-2026
+- File products tick-by-tick disponibles en el catálogo para Vienna (€1.445,89/mes), Ljubljana (€660), Prague (€614,40), Zagreb (€600), más SFTP €150/mes. Productos MiFID II Post-Trade delayed con tarifas de licencia de proveedor: Vienna €400,72/mes; Prague €143,52; Ljubljana €123,41; Zagreb €135.
+- El Market Data Agreement vigente desde 01-10-2026 permite usar indefinidamente los datos recibidos durante el acuerdo, para los fines pactados (cláusula 2.3). No se cobran Non-Display Fees para delayed/EOD; sí se exige acuerdo directo WBAG para Non-Display. Los derivados no reversibles/no sustitutivos quedan como propiedad del usuario (cláusula 4.9.4).
+- Limitaciones: no se ha validado el esquema de ficheros tick-by-tick; el enlace oficial de descripción consultado redirige a manual T7 EOBI de Deutsche Börse. El producto MiFID Post-Trade delayed no se ha acreditado como tape completo de trades. Los ficheros tick-by-tick son de pago.
+- **Dictamen: CONDICIONADO — NO APROBADO para gratuito-first.** Mejor marco de retención contractual, pero no existe evidencia suficiente de una ruta gratuita con trades individuales y esquema documentado.
+- Informe: docs/EUROPEAN_ALTERNATIVES_REVIEW_2026-12-02.md.
+
+### Borsa İstanbul — 02-12-2026
+- CSV público diario/histórico de valor, volumen y número de contratos; no tape individual de trades. La difusión real-time/delayed/EOD de market data se hace mediante vendors licenciados.
+- El CSV EOD con detalle de trades/broker ID documentado en 2019 se comparte con Data Distributors contratados, no como fichero abierto para usuarios individuales.
+- Histórico comercializado mediante DataStore.
+- **Dictamen: DESCARTADO.**
+- Informe: docs/EUROPEAN_ALTERNATIVES_REVIEW_2026-12-02.md.
