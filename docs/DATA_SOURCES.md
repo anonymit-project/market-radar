@@ -910,3 +910,19 @@ Fuentes oficiales:
 - https://www.ngm.se/en/resource-center
 - https://7433279.fs1.hubspotusercontent-eu1.net/hubfs/7433279/Market%20Data%20Policy%20ver%201.5%20%28effective%201%20Oct_2026%29.pdf
 - https://www.ngm.se/hubfs/Market%20Data%20Policy%20ver%201.4%20-%20Final.pdf (versión sustituida)
+
+
+## Fuentes europeas adicionales — revisión Spotlight, Cboe y GPW (02-12-2026)
+
+Informe detallado: [docs/EUROPEAN_ALTERNATIVES_REVIEW_2026-12-02.md](EUROPEAN_ALTERNATIVES_REVIEW_2026-12-02.md).
+
+| Fuente | Hallazgos | Dictamen |
+|---|---|---|
+| Spotlight Stock Market | Política v2026.2 (05-11-2026); delayed 15 min gratuito para uso interno en términos generales; ficheros post-trade con campos regulatorios y flags; automatización facilitada por Reglamento 2025/1156. Non-Display automatizado y retención de delayed raw/derivados no quedan inequívocos. | **CONDICIONADO — NO APROBADO** |
+| Cboe Europe | CSV delayed cada minuto y fichero diario agregado. La página legacy con instrucciones wget está deprecated; disclaimer actual desaconseja usar los datos para decisiones de inversión. Esquema legacy no validado para la página nueva; retención no acreditada. | **DESCARTADO como fuente primaria de señales** |
+| Warsaw Stock Exchange (GPW) | Product B describe volumen por operación y métricas diarias, pero no se localizó feed público gratuito con esquema. El acuerdo contempla licencias, Subscriber Agreement y restricciones delayed. | **DESCARTADO para fase gratuita-first** |
+| Deutsche Börse/Xetra | JSON.gz, 15 min, actualización por minuto y UTC; el bloqueo de Non-Display/Other Application Usage y retención sigue vigente. | **DESCARTADO; sin cambio** |
+
+La regulación Delegada (UE) 2025/1156, arts. 24–25, exige ficheros post-trade machine-readable compatibles con extracción automatizada. Esto no concede por sí solo licencia Non-Display, permiso para cualquier método de scraping ni retención histórica indefinida.
+
+**Conclusión:** no se ha encontrado una nueva fuente que cumpla todos los requisitos. No desarrollar adaptadores ni iniciar ingesta.
