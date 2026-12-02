@@ -950,3 +950,25 @@ La regulación Delegada (UE) 2025/1156, arts. 24–25, exige ficheros post-trade
 - Histórico comercializado mediante DataStore.
 - **Dictamen: DESCARTADO.**
 - Informe: docs/EUROPEAN_ALTERNATIVES_REVIEW_2026-12-02.md.
+
+
+## 26. Seguimiento Wiener Börse, Aquis y Spotlight — 02-12-2026
+
+Informe detallado: [EUROPEAN_CANDIDATES_FOLLOWUP_2026-12-02.md](EUROPEAN_CANDIDATES_FOLLOWUP_2026-12-02.md).
+
+- **Wiener Börse MiFID Post-Trade delayed:** la página oficial define el producto como último precio negociado neteado con tamaño, no como tape de ejecuciones individuales. El producto Cash Market Tick-by-Tick es distinto, con trades no neteados y precio mensual de €1.445,89 para Vienna, más SFTP €150/mes. El marco MDA de retención indefinida sólo se aplica a datos recibidos bajo contrato y para los fines pactados. No es una ruta gratuita adecuada para reconstruir OHLCV.
+- **Aquis Current/Previous:** la página Statistics confirma ficheros públicos machine-readable retrasados ≥15 min para AQXE/AQEU. La Technical Specification v4.2 describe feeds multicast en tiempo real, no el esquema de esos ficheros. Sus campos Trade, Security Definition y Trade Bust no se pueden atribuir al CSV público sin evidencia. La gratuidad MiFIR no resuelve la licencia Non-Display; el almacenamiento raw queda limitado y el histórico es de pago. **Condicionado — no aprobado.**
+- **Spotlight:** la política v2026.2 y la página Nasdaq describen ficheros CSV post-trade delayed cada minuto, con flags regulatorios y disponibilidad web de 48 h. La exención de uso interno delayed (5.3) debe conciliarse con la definición de Non-Display automatizado que incluye análisis/cálculo (4.1–4.5). No se ha encontrado esquema CSV versionado ni permiso de retención perpetua de delayed files/derivados. **Condicionado — no aprobado.**
+
+**Decisión:** ninguna fuente aprobada. No descargar, automatizar, contactar ni desarrollar adaptadores. La especificación Aquis v4.2 es feed multicast, no CSV público; el producto Wiener MiFID delayed no contiene el tape individual requerido.
+
+Fuentes oficiales:
+- https://www.wienerborse.at/en/market-data/market-data-sales/partner-exchanges-products/vienna/
+- https://www.wienerborse.at/uploads/u/cms/files/market-data/en-market-data-agreement-102026.pdf
+- https://www.aquis.eu/markets/statistics
+- https://www.aquis.eu/markets/documents
+- https://aqx-web-prod-s3-public-read.s3.eu-west-2.amazonaws.com/Production_Aquis_Market_Data_Technical_Specification_v4_2_a83557a9c6.pdf
+- https://aqx-web-prod-s3-public-read.s3.eu-west-2.amazonaws.com/Aquis_Exchange_Market_Data_Terms_and_Conditions_a8be62f3e0.pdf
+- https://aqx-web-prod-s3-public-read.s3.eu-west-2.amazonaws.com/Aquis_Exchange_Market_Data_Fee_Schedule_Effective_23_August_2026_ad000c593a.pdf
+- https://www.spotlightstockmarket.se/media/duljprpf/spotlights-market-data-policy-20262.pdf
+- https://tradereports.nasdaq.com/spotlight/trade-reports/post-trade
