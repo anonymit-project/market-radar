@@ -862,3 +862,29 @@ El CSV local validado en el piloto de Nokia (seis filas diarias; Date, Bid, Ask,
 La página Nordic End of Day Reports describe último/máximo/mínimo, volumen, turnover y mejor bid/ask al cierre; Nasdaq Member Rules define Average Traded Price como media ponderada de operaciones de un order book. Son referencias de contexto, no un diccionario de campos aplicable automáticamente al CSV. No inferir que Average price sea VWAP ni que los campos de volumen/turnover tengan unidad, moneda o cobertura conocidas.
 
 **Estado:** coherencia interna del fichero superada; procedencia, semántica y derechos específicos no identificados. No aprobar para señales basadas en volumen, automatización o retención histórica.
+
+
+## 24. Euronext Trades Files — revisión documental (02-12-2026)
+
+**Dictamen: NO APROBADO para ingesta automatizada persistente.** Euronext sigue siendo candidato prioritario, pero faltan pruebas del esquema CSV, permiso inequívoco para copia/archivo raw indefinido y autorización/documentación de descarga automatizada recurrente.
+
+Hechos oficiales:
+- Trades Files ofrece CSV generado bajo petición, retraso máximo de 15 minutos, timestamps UTC y disponibilidad mínima de 24 horas.
+- Selectores: Equities, ETFs & Funds, Warrants & Certificates, Fixed Income, Equity & Index Derivatives y Commodity Derivatives; ubicaciones Amsterdam, Brussels, Dublin, Lisbon, Milan, Oslo y Paris; ventanas últimos 15 minutos, última hora, sesión actual, desde la sesión anterior y sesión anterior.
+- Los términos específicos de Delayed Trade Data dicen que el uso es gratuito y no restringido salvo distribución. Es una base favorable para uso interno privado.
+- La misma página incluye un aviso de copyright que prohíbe copiar o redistribuir sin autorización. No hay cláusula clara de copia técnica sistemática ni retención raw perpetua.
+- No se ha localizado esquema CSV versionado, diccionario de campos, API soportada ni permiso explícito de automatización recurrente.
+- RTS 1 exige semántica post-trade (ISIN, timestamp de ejecución, precio, moneda, cantidad, MIC, transaction ID y flags CANC/AMND, entre otros), pero no prueba que el CSV descargable incluya dichos campos.
+- Los términos específicos no regulan expresamente retención perpetua de OHLCV derivados. El EMDA vigente desde 01-10-2026 define Non-Display Data y Original Created Works, pero sólo debe aplicarse a productos bajo EMDA; no trasladar automáticamente sus tarifas ni sus derechos a Trades Files gratuitos.
+- El acceso publicado es 0 €, pero la disponibilidad web de 24 h no equivale a derecho de archivo histórico.
+
+**Estado:** uso privado interno gratuito, confirmado en términos generales; copia/retención raw indefinida, automatización recurrente, esquema real, flags/correcciones y retención indefinida de derivados, no resueltos. No aprobar ni iniciar piloto/desarrollo hasta cerrar los puntos materiales.
+
+Informe completo: [EURONEXT_TRADES_FILES_RESEARCH_2026-12-02.md](EURONEXT_TRADES_FILES_RESEARCH_2026-12-02.md).
+
+Fuentes oficiales:
+- https://marketdata.euronext.com/data-reporting-service/trades-file
+- https://www.euronext.com/en/data/pricing-specs-agreements/mifid-ii-compliant-data
+- https://www.euronext.com/en/data/real-time-data/pricing-specs-agreements/market-data-pricing-policies
+- https://www.euronext.com/en/data/pricing-specs-agreements/data-agreements-types
+- https://eur-lex.europa.eu/eli/reg/2017/587
