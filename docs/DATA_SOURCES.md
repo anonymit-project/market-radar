@@ -926,3 +926,12 @@ Informe detallado: [docs/EUROPEAN_ALTERNATIVES_REVIEW_2026-12-02.md](EUROPEAN_AL
 La regulación Delegada (UE) 2025/1156, arts. 24–25, exige ficheros post-trade machine-readable compatibles con extracción automatizada. Esto no concede por sí solo licencia Non-Display, permiso para cualquier método de scraping ni retención histórica indefinida.
 
 **Conclusión:** no se ha encontrado una nueva fuente que cumpla todos los requisitos. No desarrollar adaptadores ni iniciar ingesta.
+
+
+### Aquis Exchange (AQXE/AQEU) — 02-12-2026
+- Publica ficheros Current (última sesión, ≥15 min delayed) y Previous (sesión anterior completa), machine-readable, divididos en grupos geográficos. Son trades de los MTF Aquis, no volumen consolidado de los mercados de listing.
+- El feed técnico v4.2 documenta Trade Message con securityID, quantity, price, tradeRef, timestamp, MIC, MMT flags, pubTimestamp; Security Reference con ISIN, currency y MIC; y Trade Bust Message. No se ha probado que esta especificación corresponda exactamente a los ficheros públicos de Statistics.
+- La Fee Schedule indica que los datos delayed 15 min son gratuitos por MiFIR, pero los términos requieren Order Form para productos/uso autorizado y la estructura de fees distingue Non-Display. No queda resuelto el coste/exención para análisis automatizado privado.
+- Los términos limitan el almacenamiento raw a auditoría, registros financieros internos y cumplimiento legal; prohíben que ese almacenamiento sustituya la licencia Historical Data. Histórico AQXE/AQEU: £5.000 one-off o £560/mes. La IP de Derived Works pertenece al Customer, pero no se confirma retención indefinida tras terminar la licencia.
+- **Dictamen: CONDICIONADO — NO APROBADO.** Faltan esquema específico de los ficheros públicos, autorización/coste non-display y retención indefinida de derivados.
+- Informe: docs/EUROPEAN_ALTERNATIVES_REVIEW_2026-12-02.md.
