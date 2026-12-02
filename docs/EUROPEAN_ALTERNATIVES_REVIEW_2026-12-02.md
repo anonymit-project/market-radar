@@ -2,14 +2,17 @@
 
 ## Dictamen ejecutivo
 
-**Ninguna alternativa nueva queda aprobada para Market Radar.** La investigación identifica una candidata adicional de interés (Spotlight Stock Market) y reexamina Cboe Europe, Warsaw Stock Exchange (GPW) y Deutsche Börse a la luz de la normativa europea de transparencia retrasada. El cuello de botella no es sólo conseguir un CSV: hay que acreditar automatización permitida, uso cuantitativo privado/non-display y retención indefinida de datos originales o derivados.
+**Ninguna alternativa nueva queda aprobada para Market Radar.** Se han examinado Spotlight, Aquis, Wiener Börse y sus mercados asociados, Cboe Europe, GPW, Deutsche Börse/Xetra y Borsa İstanbul. Las barreras principales siguen siendo el derecho a procesar datos delayed de forma automatizada/non-display, el esquema de los ficheros públicos y la retención histórica de datos raw o derivados.
 
 | Candidato | Datos / formato | Automatización | Uso privado cuantitativo | Retención indefinida | Dictamen |
 |---|---|---|---|---|---|
-| Spotlight Stock Market | Post-trade delayed, ficheros públicos; campos regulatorios y flags declarados | Formato regulatorio preparado para extracción automatizada; mecanismo recurrente concreto no documentado | Uso delayed interno gratuito en términos generales, pero interacción con non-display automatizado no queda inequívoca | No acreditada para ficheros delayed gratuitos; permiso de Historical Data corresponde a producto separado | **CONDICIONADO — NO APROBADO** |
-| Aquis Exchange | Ficheros públicos Current y Previous, machine-readable, retraso ≥15 min, divididos por grupos de mercados | Ficheros descargables; especificación técnica de feed disponible, pero no se ha probado que describa el formato de los ficheros públicos | Uso interno/non-display/Derived Works previsto bajo licencia y Order Form; coste/exención delayed para non-display no resuelto | Raw limitado a auditoría/registros internos/ley; no sustituye Historical Data. Retención indefinida de derivados no confirmada | **CONDICIONADO — NO APROBADO** |\n| Cboe Europe | CSV minuto a minuto y fichero diario agregado; esquema público antiguo disponible | La página legacy documentaba wget; está marcada como deprecated. La página actual no documenta el método recurrente | Disclaimer actual: sólo informativo, sin garantía y «not for trading or investment decisions» | No acreditada | **CONDICIONADO técnicamente; DESCARTADO como fuente primaria de señales** |
-| Warsaw Stock Exchange (GPW) | Producto B describe volumen de cada operación y métricas diarias; no se localizó un fichero público abierto con esquema | Sin interfaz pública gratuita/automatizable identificada | El acuerdo contempla uso non-display de información delayed/EOD bajo licencia; el uso privado requiere Subscriber Agreement | No acreditada | **DESCARTADO para la fase gratuita-first** |
-| Deutsche Börse / Xetra | JSON comprimido, retraso 15 min, actualización por minuto | Descarga de ficheros disponible; regulación exige extracción automatizable | Sigue sin resolverse el coste/encuadre del análisis cuantitativo non-display | Ventana pública hasta medianoche del siguiente día hábil; no es licencia de archivo | **DESCARTADO por bloqueo de licencia**, sin cambio respecto a la decisión previa |
+| Spotlight Stock Market | Post-trade delayed, ficheros públicos; campos regulatorios y flags declarados | Formato regulatorio preparado para extracción automatizada; mecanismo recurrente concreto no documentado | Uso delayed interno gratuito en términos generales, pero interacción con non-display automatizado no queda inequívoca | No acreditada para ficheros delayed gratuitos | **CONDICIONADO — NO APROBADO** |
+| Aquis Exchange | Ficheros Current/Previous públicos, machine-readable, ≥15 min, grupos geográficos; trades de sus MTF | Descargables; feed spec con campos de trades, pero no validado para los ficheros públicos | Uso non-display previsto bajo licencia/Order Form; coste/exención para delayed no resuelto | Raw limitado a auditoría/registros internos/ley; derivados no confirmados indefinidamente | **CONDICIONADO — NO APROBADO** |
+| Wiener Börse / partners | Productos delayed post-trade y ficheros tick-by-tick para Vienna, Prague, Ljubljana, Zagreb | SFTP y ficheros; esquema tick-by-tick no validado (enlace de descripción erróneo) | MDA permite non-display bajo acuerdo directo; sin fees non-display para delayed/EOD | Uso ilimitado tras terminar contrato para datos recibidos durante vigencia, en los fines pactados | **CONDICIONADO — opción de pago, no gratuita** |
+| Cboe Europe | CSV delayed por minuto y fichero diario agregado | Página legacy con wget deprecated; método vigente no documentado | Disclaimer actual desaconseja usarlo para decisiones de inversión | No acreditada | **DESCARTADO como fuente primaria de señales** |
+| Warsaw Stock Exchange (GPW) | Product B describe volumen por operación, pero no feed público abierto con esquema | Sin interfaz pública gratuita/automatizable identificada | Licencia/Subscriber Agreement para uso non-display | No acreditada | **DESCARTADO para fase gratuita-first** |
+| Deutsche Börse / Xetra | JSON comprimido, retraso 15 min, actualización por minuto | Ficheros descargables y extracción automatizable | Bloqueo Non-Display/Other Application Usage no resuelto | Ventana pública hasta medianoche del siguiente día hábil; no licencia de archivo | **DESCARTADO** |
+| Borsa İstanbul | CSV público diario/histórico de valor y volumen agregados; trades detallados sólo a distribuidores | Ficheros públicos agregados; no tape individual abierto | Distribución de trades mediante vendors licenciados | No acreditada | **DESCARTADO** |
 
 ## 1. Spotlight Stock Market
 
@@ -129,9 +132,14 @@ La transparencia gratuita de MiFIR y los derechos contractuales de almacenamient
 
 ## 6. Conclusión global
 
-La búsqueda no ha encontrado una fuente que cumpla simultáneamente todos los requisitos. Spotlight es la alternativa nueva más prometedora; Cboe es técnicamente interesante pero no adecuada como fuente primaria de señales; GPW no ofrece una ruta gratuita abierta acreditada; Xetra sigue bloqueado por Non-Display.
+La búsqueda no ha encontrado una fuente que cumpla simultáneamente todos los requisitos.
 
-**Resultado: no hay nueva fuente aprobada.** No iniciar adaptadores ni ingesta. El proyecto debe reconocer que todavía no existe una fuente europea gratuita documentada que permita con suficiente certeza extracción recurrente, análisis privado automatizado y retención indefinida raw o derivada.
+- **Spotlight** ofrece el acceso delayed gratuito más atractivo, pero no acredita retención histórica de los ficheros gratuitos y deja dudas sobre non-display automatizado.
+- **Aquis** ofrece ficheros públicos machine-readable Current/Previous y un feed técnico rico, pero la especificación no se ha vinculado al fichero público y el uso non-display/archivo raw queda condicionado por licencia.
+- **Wiener Börse** presenta el marco contractual más claro para retención: permite uso ilimitado tras finalizar el contrato de datos recibidos durante su vigencia y no cobra Non-Display Fees por delayed/EOD. Sin embargo, los ficheros tick-by-tick son productos de pago y su esquema no está validado; no es una solución gratuita-first.
+- **Cboe** no es adecuada como fuente primaria de señales; **GPW** no ofrece una ruta gratuita abierta acreditada; **Xetra** sigue bloqueado por licencia; **Borsa İstanbul** sólo ofrece públicamente CSV agregados, no un tape individual abierto.
+
+**Resultado: no hay nueva fuente aprobada.** No iniciar adaptadores ni ingesta. El proyecto debe reconocer que todavía no existe una fuente gratuita documentada que permita con suficiente certeza extracción recurrente, análisis privado automatizado y retención indefinida raw o derivada. Wiener Börse queda como alternativa contractual de pago si se autoriza presupuesto y se valida el esquema.
 
 ## Fuentes oficiales
 
