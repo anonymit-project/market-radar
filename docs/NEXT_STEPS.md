@@ -469,3 +469,13 @@ python tools/validate_nasdaq_daily_bars.py "C:\Users\crist\Downloads\nokia_20261
 - [ ] Encontrar una especificación concreta de los ficheros CSV/descargables Current/Previous y confirmar flags/correcciones.
 - [ ] Aclarar retención indefinida de OHLCV derivados no reversibles.
 **Estado:** Aquis es una candidata técnica importante, pero no está aprobada. No descargar, registrar cuenta, pedir licencia ni desarrollar adaptador.
+
+
+### Addendum — Wiener Börse y Borsa İstanbul (02-12-2026)
+- [x] Revisar Market Data Agreement WBAG v2.00, efectivo 01-10-2026, y Annex 1 de precios.
+- [x] Confirmar cláusula de uso ilimitado tras terminar el contrato para datos recibidos durante su vigencia y fines pactados.
+- [x] Confirmar ausencia de Non-Display Fees para delayed/EOD y requisito de acuerdo directo para Non-Display.
+- [x] Identificar precios de ficheros tick-by-tick y SFTP; no descargar muestras.
+- [x] Revisar Borsa İstanbul: CSV públicos agregados frente a ficheros transaccionales de distribuidores licenciados.
+- [ ] Si se considera un presupuesto de pago, estudiar documentalmente el producto WBAG MiFID Post-Trade frente al file tick-by-tick y obtener esquema oficial correcto (sin contacto ni cuenta por ahora).
+- [ ] Mantener sin aprobación cualquier fuente cuyo esquema y derechos de retención no estén claros.
