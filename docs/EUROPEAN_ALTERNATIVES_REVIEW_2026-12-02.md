@@ -7,7 +7,7 @@
 | Candidato | Datos / formato | Automatización | Uso privado cuantitativo | Retención indefinida | Dictamen |
 |---|---|---|---|---|---|
 | Spotlight Stock Market | Post-trade delayed, ficheros públicos; campos regulatorios y flags declarados | Formato regulatorio preparado para extracción automatizada; mecanismo recurrente concreto no documentado | Uso delayed interno gratuito en términos generales, pero interacción con non-display automatizado no queda inequívoca | No acreditada para ficheros delayed gratuitos; permiso de Historical Data corresponde a producto separado | **CONDICIONADO — NO APROBADO** |
-| Cboe Europe | CSV minuto a minuto y fichero diario agregado; esquema público antiguo disponible | La página legacy documentaba wget; está marcada como deprecated. La página actual no documenta el método recurrente | Disclaimer actual: sólo informativo, sin garantía y «not for trading or investment decisions» | No acreditada | **CONDICIONADO técnicamente; DESCARTADO como fuente primaria de señales** |
+| Aquis Exchange | Ficheros públicos Current y Previous, machine-readable, retraso ≥15 min, divididos por grupos de mercados | Ficheros descargables; especificación técnica de feed disponible, pero no se ha probado que describa el formato de los ficheros públicos | Uso interno/non-display/Derived Works previsto bajo licencia y Order Form; coste/exención delayed para non-display no resuelto | Raw limitado a auditoría/registros internos/ley; no sustituye Historical Data. Retención indefinida de derivados no confirmada | **CONDICIONADO — NO APROBADO** |\n| Cboe Europe | CSV minuto a minuto y fichero diario agregado; esquema público antiguo disponible | La página legacy documentaba wget; está marcada como deprecated. La página actual no documenta el método recurrente | Disclaimer actual: sólo informativo, sin garantía y «not for trading or investment decisions» | No acreditada | **CONDICIONADO técnicamente; DESCARTADO como fuente primaria de señales** |
 | Warsaw Stock Exchange (GPW) | Producto B describe volumen de cada operación y métricas diarias; no se localizó un fichero público abierto con esquema | Sin interfaz pública gratuita/automatizable identificada | El acuerdo contempla uso non-display de información delayed/EOD bajo licencia; el uso privado requiere Subscriber Agreement | No acreditada | **DESCARTADO para la fase gratuita-first** |
 | Deutsche Börse / Xetra | JSON comprimido, retraso 15 min, actualización por minuto | Descarga de ficheros disponible; regulación exige extracción automatizable | Sigue sin resolverse el coste/encuadre del análisis cuantitativo non-display | Ventana pública hasta medianoche del siguiente día hábil; no es licencia de archivo | **DESCARTADO por bloqueo de licencia**, sin cambio respecto a la decisión previa |
 
@@ -161,3 +161,58 @@ La búsqueda no ha encontrado una fuente que cumpla simultáneamente todos los r
 ## Limitaciones
 
 Investigación documental pública exclusivamente. No se han descargado ficheros, inspeccionado CSV/JSON, creado cuentas, ejecutado APIs, automatizado accesos, consumido cuotas ni contactado proveedores. No se ha emitido dictamen jurídico. Los campos del marco regulatorio no deben presentarse como esquema de fichero validado hasta disponer de una especificación oficial concreta y, si procede, una muestra autorizada.
+
+
+## 7. Aquis Exchange UK (AQXE) y Europe (AQEU)
+
+### 7.1 Acceso público y cobertura
+
+La página oficial Statistics publica datos de transparencia pre-trade y post-trade:
+- fichero Current del último día de negociación, retrasado al menos 15 minutos;
+- fichero Previous del día de negociación anterior, completo;
+- formato descrito como machine-readable;
+- AQXE: cuatro ficheros post-trade por grupos (UK/SWitzerland; Belgium/France/Netherlands/Portugal/Ireland; Germany/Austria/Czechia; Denmark/Finland/Italy/Norway/Spain/Sweden);
+- AQEU: tres ficheros post-trade por grupos (Belgium/France/Netherlands/Portugal/Ireland; Germany/Austria; Denmark/Finland/Italy/Norway/Spain/Sweden).
+
+Esto es una cobertura geográfica amplia de los instrumentos/mercados en los que Aquis publica transparencia, pero los datos son de las operaciones reportadas/ejecutadas en los MTF de Aquis, no de todas las operaciones del mercado de listing ni de un tape consolidado europeo. Cualquier OHLCV sería AQXE/AQEU venue-specific.
+
+### 7.2 Campos y correcciones: límite entre feed y ficheros públicos
+
+La especificación oficial Aquis Market Data Technical Specification v4.2 (agosto de 2026) describe el feed de market data:
+- Trade Message: securityID, tradeType, quantity, price, orderRef, tradeRef, timestamp, MIC de segmento, flags regulatorios Binary MMT, mdFlags y pubTimestamp.
+- Security reference data: securityID, UMTF code, ISIN, currency y MIC del mercado de listing.
+- Trade Bust Message: permite identificar una operación anulada, con cantidad, precio, tradeRef, timestamp y MMT flags.
+- Los tradeType distinguen operaciones continuas visibles/ocultas, Market at Close, LIS Cross, Benchmark Cross, Auction on Demand y VWAP Match.
+
+No se ha demostrado que el formato de esa especificación multicast coincida exactamente con los ficheros públicos de transparencia de la página Statistics. Por tanto, los campos anteriores son evidencia del feed técnico Aquis, no un esquema ya validado del fichero downloadable. La especificación identifica Trade Bust, pero no se ha encontrado un mensaje de enmienda de trade equivalente a AMND. El tradeRef es un identificador de operación, pero su unicidad/alcance temporal debe comprobarse en el esquema aplicable.
+
+### 7.3 Derechos, non-display y almacenamiento
+
+Los Market Data Terms and Conditions vigentes desde 23-08-2026:
+- conceden a Customers derechos de uso interno, Non-Display y creación/uso de Derived Works, pero sólo para los venues, productos, nivel y timing seleccionados en el Order Form;
+- definen Non-Display como uso que no es Display; Non-Display Trading Activities incluye cálculos/algoritmos que producen decisiones de trading;
+- indican que los derechos se conceden mediante una licencia limitada, revocable y no transferible;
+- restringen backup/almacenamiento de los datos originales a lo necesario para Market Data Audit Policy, registros financieros internos y cumplimiento legal; aclaran que el almacenamiento no puede sustituir una licencia de Historical Data;
+- establecen que los derechos de propiedad intelectual creados por el Customer sobre sus Derived Works pertenecen al Customer.
+
+La Fee Schedule efectiva 23-08-2026 declara que los datos retrasados 15 minutos están disponibles gratuitamente bajo MiFIR. Sin embargo, también contiene categorías/licencias por tipo de uso y fees para productos de market data, incluido Non-Display. No se puede concluir que la obligación de acceso público gratuito exima automáticamente el uso automatizado privado/non-display de un contrato o fee. La tabla distingue categorías y usos; el coste aplicable a un usuario individual que ingiere los ficheros públicos delayed para análisis no queda determinado de forma inequívoca.
+
+La Historical Data se define como datos de periodos anteriores al día hábil previo, archivados por Aquis. La tarifa publicada para AQXE/AQEU es £5.000 one-off o £560 rolling monthly. Esto refuerza que la ventana pública Current/Previous no debe convertirse en archivo histórico raw propio. Aunque la IP de Derived Works pertenece al Customer, no se ha encontrado una cláusula expresa que confirme retención perpetua de esos derivados tras terminar la licencia.
+
+### 7.4 Dictamen
+
+**CONDICIONADO — NO APROBADO.** Es un candidato técnicamente relevante: ficheros públicos machine-readable, Current/Previous, retraso de 15 minutos, cobertura de varios grupos europeos y una especificación de feed con ISIN, MIC, currency, timestamp, price, quantity, MMT y Trade Bust. Pero:
+1. no se ha acreditado que el esquema del feed v4.2 sea el de los ficheros públicos;
+2. las operaciones son sólo de AQXE/AQEU, no del mercado primario consolidado;
+3. no está resuelto el derecho/coste de Non-Display automatizado para un particular que usa los ficheros gratuitos;
+4. la retención raw para análisis histórico está limitada y no sustituye la licencia Historical Data;
+5. la retención indefinida de OHLCV derivados no queda expresamente confirmada.
+
+No descargar ficheros ni iniciar ingesta. No crear cuenta ni solicitar Order Form.
+
+Fuentes oficiales:
+- Statistics / Current & Previous trade transparency: https://www.aquis.eu/markets/statistics
+- Market Data Terms and Conditions, effective 23-08-2026: https://aqx-web-prod-s3-public-read.s3.eu-west-2.amazonaws.com/Aquis_Exchange_Market_Data_Terms_and_Conditions_a8be62f3e0.pdf
+- Market Data Fee Schedule, effective 23-08-2026: https://aqx-web-prod-s3-public-read.s3.eu-west-2.amazonaws.com/Aquis_Exchange_Market_Data_Fee_Schedule_Effective_23_August_2026_ad000c593a.pdf
+- Market Data Technical Specification v4.2, August 2026: https://aqx-web-prod-s3-public-read.s3.eu-west-2.amazonaws.com/Production_Aquis_Market_Data_Technical_Specification_v4_2_a83557a9c6.pdf
+- Documents / legal agreements and technical specifications: https://www.aquis.eu/markets/documents
