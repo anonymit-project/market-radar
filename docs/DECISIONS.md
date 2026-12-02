@@ -362,3 +362,10 @@ Registro: 26-11-2026.
 - Aunque la Fee Schedule indica acceso gratuito a delayed data por MiFIR, no se ha aclarado si eso exime del contrato/fee Non-Display para ingesta automatizada individual. La propiedad intelectual de Derived Works corresponde al Customer, pero no se confirma retención perpetua al terminar la licencia.
 - **Estado: CONDICIONADO — NO APROBADO.** No descargar ni desarrollar adaptador.
 - Informe: docs/EUROPEAN_ALTERNATIVES_REVIEW_2026-12-02.md.
+
+
+## Decisiones — Wiener Börse y Borsa İstanbul (02-12-2026)
+
+- **Wiener Börse / partner exchanges:** CONDICIONADO, no aprobado para gratuito-first. El MDA vigente 01-10-2026 permite uso ilimitado tras terminar el contrato de datos recibidos durante su vigencia para los fines pactados (cláusula 2.3); Non-Display Fees no se cobran por delayed/EOD y los derivados no reversibles/no sustitutivos quedan como propiedad del usuario (4.9.4). Pero exige acuerdo directo para Non-Display; los ficheros tick-by-tick cuestan €1.445,89/mes (Vienna), €660 (Ljubljana), €614,40 (Prague), €600 (Zagreb), más SFTP €150/mes. No se ha confirmado el esquema del fichero ni que el producto MiFID delayed sea un tape individual completo.
+- **Borsa İstanbul:** DESCARTADO. Ficheros CSV públicos son agregados (valor, volumen, número de contratos); el tape individual EOD con precio/cantidad está documentado para distribuidores contratados. Histórico comercializado por DataStore.
+- Informe: docs/EUROPEAN_ALTERNATIVES_REVIEW_2026-12-02.md.
