@@ -369,3 +369,12 @@ Registro: 26-11-2026.
 - **Wiener Börse / partner exchanges:** CONDICIONADO, no aprobado para gratuito-first. El MDA vigente 01-10-2026 permite uso ilimitado tras terminar el contrato de datos recibidos durante su vigencia para los fines pactados (cláusula 2.3); Non-Display Fees no se cobran por delayed/EOD y los derivados no reversibles/no sustitutivos quedan como propiedad del usuario (4.9.4). Pero exige acuerdo directo para Non-Display; los ficheros tick-by-tick cuestan €1.445,89/mes (Vienna), €660 (Ljubljana), €614,40 (Prague), €600 (Zagreb), más SFTP €150/mes. No se ha confirmado el esquema del fichero ni que el producto MiFID delayed sea un tape individual completo.
 - **Borsa İstanbul:** DESCARTADO. Ficheros CSV públicos son agregados (valor, volumen, número de contratos); el tape individual EOD con precio/cantidad está documentado para distribuidores contratados. Histórico comercializado por DataStore.
 - Informe: docs/EUROPEAN_ALTERNATIVES_REVIEW_2026-12-02.md.
+
+
+## Decisión — seguimiento documental Wiener Börse, Aquis y Spotlight (02-12-2026)
+
+- **Wiener Börse MiFID Post-Trade delayed: DESCARTADO como fuente de trades individuales.** La documentación oficial dice que ofrece el último precio negociado neteado con tamaño, no cada ejecución. El producto tick-by-tick es distinto, de pago y con esquema todavía no validado. La cláusula de retención ilimitada del MDA no transforma el producto MiFID en un tape completo.
+- **Aquis: CONDICIONADO — NO APROBADO.** Se confirma que Current/Previous son ficheros públicos machine-readable delayed. La especificación v4.2 documenta feeds multicast, no el formato de los ficheros públicos. No atribuir sus campos Trade/ISIN/MIC/MMT/Trade Bust a esos CSV. La gratuidad MiFIR no acredita exención Non-Display; raw storage limitado y derivados sin perpetuidad confirmada.
+- **Spotlight: CONDICIONADO — NO APROBADO.** La oferta delayed post-trade declara CSV, flags regulatorios y actualizaciones cada minuto; la página Nasdaq indica 48 h de disponibilidad. La política v2026.2 deja una tensión no resuelta entre uso interno delayed sin fee (5.3) y Non-Display automatizado para análisis/cálculo (4.1–4.5). No concede archivo perpetuo de delayed files ni derivados.
+- **Decisión global: ninguna fuente aprobada.** No iniciar adaptadores ni ingesta. No descargar datos, crear cuentas, ejecutar APIs/cuotas ni contactar proveedores.
+- Informe: docs/EUROPEAN_CANDIDATES_FOLLOWUP_2026-12-02.md.
