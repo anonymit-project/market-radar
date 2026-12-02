@@ -313,3 +313,19 @@ Registro: 26-11-2026.
 - El resultado del piloto se limita a coherencia estructural/aritmética básica. Nasdaq no queda aprobado para OHLCV de producción, señales basadas en volumen, automatización ni retención histórica.
 
 Registro: 26-11-2026.
+
+
+## Decisión — Euronext Trades Files tras revisión documental (02-12-2026)
+
+- **Estado: NO APROBADO** para ingesta automatizada persistente en Market Radar. Mantener como candidato prioritario, no descartado.
+- Los términos específicos de Delayed Trade Data confirman acceso gratuito y uso sin restricciones salvo distribución. Esto respalda el uso privado interno, pero la misma página incorpora un aviso que prohíbe copiar o redistribuir sin autorización.
+- No se ha encontrado permiso inequívoco para copia sistemática, archivo raw indefinido o retención indefinida de OHLCV derivados.
+- El servicio genera CSV bajo petición, con retraso máximo de 15 minutos, UTC y disponibilidad mínima de 24 h. No hay API soportada ni autorización pública explícita para descarga recurrente automatizada.
+- La página lista seis clases de producto y siete ubicaciones, pero no publica un universo exhaustivo de acciones ordinarias ni especificación del CSV.
+- RTS 1 define campos y flags regulatorios, incluidas cancelaciones CANC y enmiendas AMND; no demuestra que estén presentes en Trades Files.
+- No aplicar automáticamente tarifas/condiciones de Non-Display del EMDA a este producto gratuito. El EMDA 01-10-2026 y la nota Euronext de IA son referencias para productos bajo EMDA/EDSA, no una resolución de los términos específicos de Delayed Trade Data.
+- OHLCV venue-specific sería técnicamente posible sólo si el CSV contiene trades individuales y campos/flags suficientes; no está probado. No llamar consolidado al volumen de un venue.
+- No contactar, crear cuentas, descargar muestras, llamar APIs ni incurrir en costes dentro de esta investigación.
+- Informe: docs/EURONEXT_TRADES_FILES_RESEARCH_2026-12-02.md.
+
+**Condición para reconsiderar:** documentación oficial adicional que resuelva copia/retención de raw, retención de OHLCV derivado y automatización soportada, más especificación/muestra autorizada para validar el esquema y correcciones.
