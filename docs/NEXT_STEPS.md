@@ -405,3 +405,20 @@ python tools/validate_nasdaq_daily_bars.py "C:\Users\crist\Downloads\nokia_20261
 - [ ] No usar volumen/turnover para señales ni aprobar automatización/retención histórica.
 
 **Conclusión:** hipótesis más probable: exportación de histórico de precios de la ficha Nokia, no el CSV MiFID de operaciones. No se ha podido confirmar públicamente el producto upstream. No ampliar el piloto ni realizar nuevas descargas, llamadas o contactos.
+
+
+## Euronext Trades Files — cierre de revisión documental (02-12-2026)
+
+- [x] Leer la documentación vigente de la rama y comprobar el repositorio/branch antes de actuar.
+- [x] Revisar la página oficial Trades Files, sus términos específicos, la página MiFID II, la política general de market data y los tipos de acuerdos.
+- [x] Revisar EMDA vigente desde 01-10-2026 y la declaración Euronext sobre IA, distinguiendo su ámbito de los términos de Delayed Trade Data.
+- [x] Contrastar los campos y flags post-trade exigidos por RTS 1 (incluidos CANC/AMND) sin asumir que estén serializados en el CSV.
+- [x] Documentar clases de producto, ubicaciones, retraso, UTC, disponibilidad mínima y ventanas de descarga.
+- [x] Registrar dictamen: Euronext sigue como candidato prioritario, pero NO APROBADO para ingesta automatizada persistente.
+- [ ] Resolver mediante documentación oficial pública si se permite copia técnica sistemática y retención indefinida de los CSV originales.
+- [ ] Resolver si OHLCV/indicadores derivados pueden conservarse indefinidamente para uso privado.
+- [ ] Localizar una interfaz/API oficial soportada o autorización documental para descargas recurrentes automatizadas.
+- [ ] Obtener esquema oficial del CSV: ISIN, MIC, execution timestamp, precio, divisa, cantidad, transaction ID, flags, subastas y correcciones.
+- [ ] Sólo si los derechos quedan claros y el usuario autoriza expresamente, realizar una prueba limitada de una muestra; no descargar ni automatizar mientras tanto.
+
+**Restricciones vigentes:** no contactar con Euronext, crear cuentas, descargar ficheros, ejecutar APIs, consumir cuotas, asumir costes ni iniciar desarrollo. Informe: docs/EURONEXT_TRADES_FILES_RESEARCH_2026-12-02.md.
