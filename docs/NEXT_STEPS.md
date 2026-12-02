@@ -493,3 +493,20 @@ python tools/validate_nasdaq_daily_bars.py "C:\Users\crist\Downloads\nokia_20261
 - [ ] Si se decide considerar una opción de pago, comparar primero coste total y esquema real del producto tick-by-tick WBAG frente a otras fuentes, sin contacto ni contratación hasta autorización expresa.
 
 **Estado:** ninguna fuente aprobada. La búsqueda documental actual no identifica una fuente gratuita que cumpla todos los requisitos. Se mantiene bloqueado cualquier descarga, cuenta, API, cuota, contacto y adaptador.
+
+## Investigación LSEG, Cboe Europe y SIX — cierre documental 02-12-2026
+
+- [x] Verificar HEAD y divergencia de la rama de investigación antes de trabajar.
+- [x] Revisar documentación oficial de LSEG DMD y avisos de formato TRADEcho EU/Turquoise 2025–2026.
+- [x] Separar esquema TRADEcho EU de los ficheros de XLON, TGHL, TGHE y ECHO.
+- [x] Revisar Cboe Europe Data Policy efectiva 01-08-2026 y disclaimer de su página pública delayed.
+- [x] Revisar SIX Historical Prices: diferenciar cierres de acciones de tablas de trades individuales de bonos CHF.
+- [x] Reconfirmar la oferta delayed de Deutsche Börse sin reabrir su dictamen previo.
+- [x] Registrar dictámenes en docs/EUROPEAN_LSEG_CBOE_SIX_RESEARCH_2026-12-02.md, DATA_SOURCES y DECISIONS.
+- [ ] Única comprobación documental opcional: determinar si LSEG permite de forma inequívoca automatización privada y retención indefinida raw o de derivados OHLCV.
+- [ ] Si no se acredita ese derecho en documentación oficial pública, cerrar la vía gratuita-first de tapes europeos.
+- [ ] Mantener bloqueados contacto, cuentas, descargas, APIs, cuotas, automatización operativa y adaptadores hasta autorización expresa.
+
+**Estado:** ninguna fuente europea gratuita aprobada. LSEG es el candidato técnico más prometedor, pero no supera el requisito de retención. Cboe no es adecuado para señales mientras su disclaimer prohíba el uso para decisiones de inversión. SIX no proporciona el tape de acciones requerido.
+
+**Siguiente decisión esperada:** autorizar una última revisión documental limitada a LSEG o cerrar definitivamente la búsqueda de tapes europeos gratuitos.
