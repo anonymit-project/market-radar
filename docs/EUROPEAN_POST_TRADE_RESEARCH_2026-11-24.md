@@ -356,3 +356,18 @@ La guía general MiFID II consultada indica que los ficheros están disponibles 
 Fuentes: https://www.nasdaq.com/market-regulation/nordic/mifid-ii y https://tradereports.nasdaq.com/shares/trade-reports/post-trade.
 
 El usuario autorizó una única muestra, pero la ficha de Nokia accesible no mostró datos ni enlace de descarga; no se descargó ningún fichero ni se usó API. Detalle y límites: docs/NASDAQ_NORDIC_PILOT_PLAN_2026-11-25.md.
+
+## Actualización 02-12-2026 — NGM Market Data Policy v1.5
+
+La investigación anterior citaba NGM Market Data Policy v1.4 (01-01-2026). El Resource Center oficial publica una v1.5 efectiva 01-10-2026, que sustituye compromisos anteriores (cláusula 23). La página oficial Delayed Market Data sigue confirmando CSV post-trade con 15 minutos de retraso, disponibilidad 72 h, timestamps UTC/fechas Europe/Stockholm y uso no comercial gratuito.
+
+La v1.5 permite crear/usar Derived Information (7.2), pero 7.3 exige relación contractual directa y notificación previa para Derived Information; 9.6 incluye cualquier uso de Derived Information entre los supuestos de notificación mensual. La sección 8 aclara que no se requiere Order Form separado si el destinatario sólo recibe Delayed/EOD, con independencia del método, pero la interacción entre esta exención y 7.3/9.6 para derivados delayed no queda resuelta de forma inequívoca. 15.7/15.8 eximen del pago por Display de delayed/EOD salvo comercialización; no son una exención inequívoca para todo análisis cuantitativo privado. 25.5 sólo permite Display perpetuo de datos recibidos y pagados; no acredita retención raw gratuita indefinida. 12.1 exige conservar registros de uso/reporting, no los datos de mercado.
+
+**Decisión actualizada:** NGM sigue condicionado y NO APROBADO para ingesta automatizada persistente. No se ha encontrado esquema CSV versionado, permiso explícito de automatización recurrente ni derecho de retención raw/derivada indefinida. No se ha contactado ni descargado nada.
+
+Informe detallado: [NGM_MARKET_DATA_POLICY_REVIEW_2026-12-02.md](NGM_MARKET_DATA_POLICY_REVIEW_2026-12-02.md).
+
+Fuentes oficiales:
+- https://www.ngm.se/en/the-exchange/market-data/delayed
+- https://www.ngm.se/en/resource-center
+- https://7433279.fs1.hubspotusercontent-eu1.net/hubfs/7433279/Market%20Data%20Policy%20ver%201.5%20%28effective%201%20Oct_2026%29.pdf
