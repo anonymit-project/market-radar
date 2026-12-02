@@ -479,3 +479,17 @@ python tools/validate_nasdaq_daily_bars.py "C:\Users\crist\Downloads\nokia_20261
 - [x] Revisar Borsa İstanbul: CSV públicos agregados frente a ficheros transaccionales de distribuidores licenciados.
 - [ ] Si se considera un presupuesto de pago, estudiar documentalmente el producto WBAG MiFID Post-Trade frente al file tick-by-tick y obtener esquema oficial correcto (sin contacto ni cuenta por ahora).
 - [ ] Mantener sin aprobación cualquier fuente cuyo esquema y derechos de retención no estén claros.
+
+
+## Seguimiento documental Wiener Börse, Aquis y Spotlight — cierre 02-12-2026
+
+- [x] Verificar la naturaleza del producto Wiener Börse MiFID II Post-Trade delayed: último precio neteado y tamaño, no tape individual.
+- [x] Diferenciar el producto WBAG Cash Market Tick-by-Tick (de pago) del MiFID delayed y registrar la falta de esquema de fichero validado.
+- [x] Abrir la especificación Aquis v4.2 y confirmar que documenta feeds multicast, no los CSV públicos Current/Previous.
+- [x] Revisar las cláusulas Aquis de licencia, Non-Display, almacenamiento raw e Historical Data; mantener la duda de exención delayed automatizada sin resolver.
+- [x] Reexaminar Spotlight v2026.2: CSV post-trade delayed, flags, frecuencia de actualización y disponibilidad web; documentar la tensión Non-Display/uso interno y la falta de retención perpetua.
+- [x] Publicar el informe docs/EUROPEAN_CANDIDATES_FOLLOWUP_2026-12-02.md y actualizar README, DATA_SOURCES y DECISIONS.
+- [ ] No realizar más trabajo técnico sobre estos candidatos hasta que aparezca documentación pública nueva que resuelva el esquema de los ficheros y los derechos de uso/archivo.
+- [ ] Si se decide considerar una opción de pago, comparar primero coste total y esquema real del producto tick-by-tick WBAG frente a otras fuentes, sin contacto ni contratación hasta autorización expresa.
+
+**Estado:** ninguna fuente aprobada. La búsqueda documental actual no identifica una fuente gratuita que cumpla todos los requisitos. Se mantiene bloqueado cualquier descarga, cuenta, API, cuota, contacto y adaptador.
