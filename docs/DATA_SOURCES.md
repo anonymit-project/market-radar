@@ -888,3 +888,25 @@ Fuentes oficiales:
 - https://www.euronext.com/en/data/real-time-data/pricing-specs-agreements/market-data-pricing-policies
 - https://www.euronext.com/en/data/pricing-specs-agreements/data-agreements-types
 - https://eur-lex.europa.eu/eli/reg/2017/587
+
+## 25. NGM — revisión de Market Data Policy v1.5 (02-12-2026)
+
+**Dictamen: NO APROBADO para ingesta automatizada persistente.** La investigación anterior se basaba en v1.4; la versión vigente localizada es v1.5, efectiva 01-10-2026, que sustituye compromisos anteriores (cláusula 23).
+
+- La página oficial Delayed Market Data confirma post-trade CSV, retraso 15 min, disponibilidad 72 h, timestamps UTC/fechas Europe/Stockholm y uso no comercial gratuito.
+- La v1.5 define Derived Information incluyendo procesamiento matemático e IA/ML (si el output no es idéntico total o parcialmente a Market Data). 7.2 permite crear/usar/mostrar/distribuir derivados; 7.3 exige relación contractual directa y notificación previa para Non-Display y Derived Information.
+- La sección 8 limita el requisito de Order Form separado para ciertos usos Real-Time y aclara que no se requiere Order Form separado cuando el destinatario sólo recibe Delayed/EOD, con independencia del método, ya que el Vendor puede reportar y pagar el uso. No resuelve inequívocamente las obligaciones de 7.3/9.6 para derivados delayed.
+- 9.6 incluye cualquier Derived Information usage entre los supuestos que el Corporate Client debe notificar; 9.7 prevé reporte mensual. La introducción de la sección 9 limita el reporte directo a Corporate Clients que hayan firmado Order Form.
+- 15.7 exime del pago por Display de Delayed/EOD salvo comercialización; 15.8 define comercialización como distribución por tarifa o uso en servicios de valor añadido ofrecidos a clientes/terceros por tarifa. No es una exención inequívoca para todo cálculo cuantitativo privado.
+- 25.5 sólo permite Display perpetuo de datos recibidos y pagados conforme a la política. No acredita archivo indefinido de CSV gratuitos. 12.1 exige conservar durante al menos tres años registros de uso/reporting para auditoría, no los datos de mercado.
+- No se ha localizado esquema CSV versionado, cobertura completa de acciones ordinarias, permiso explícito de automatización recurrente ni retención raw/derivada indefinida.
+
+**Conclusión:** mantener NGM como candidato condicionado, pero NO APROBADO. No adaptar, automatizar ni retener históricos hasta resolver Derived Information sobre delayed data, automatización, retención y esquema. No se ha contactado al proveedor ni descargado datos.
+
+Informe: [NGM_MARKET_DATA_POLICY_REVIEW_2026-12-02.md](NGM_MARKET_DATA_POLICY_REVIEW_2026-12-02.md).
+
+Fuentes oficiales:
+- https://www.ngm.se/en/the-exchange/market-data/delayed
+- https://www.ngm.se/en/resource-center
+- https://7433279.fs1.hubspotusercontent-eu1.net/hubfs/7433279/Market%20Data%20Policy%20ver%201.5%20%28effective%201%20Oct_2026%29.pdf
+- https://www.ngm.se/hubfs/Market%20Data%20Policy%20ver%201.4%20-%20Final.pdf (versión sustituida)
