@@ -216,3 +216,53 @@ Fuentes oficiales:
 - Market Data Fee Schedule, effective 23-08-2026: https://aqx-web-prod-s3-public-read.s3.eu-west-2.amazonaws.com/Aquis_Exchange_Market_Data_Fee_Schedule_Effective_23_August_2026_ad000c593a.pdf
 - Market Data Technical Specification v4.2, August 2026: https://aqx-web-prod-s3-public-read.s3.eu-west-2.amazonaws.com/Production_Aquis_Market_Data_Technical_Specification_v4_2_a83557a9c6.pdf
 - Documents / legal agreements and technical specifications: https://www.aquis.eu/markets/documents
+
+
+## 8. Wiener Börse / partner exchanges (Austria, Prague, Ljubljana, Zagreb, etc.)
+
+### 8.1 Productos y formato
+
+El portal oficial de contratos/documentos ofrece file descriptions y sample files para:
+- Vienna Stock Exchange cash market tick-by-tick (sample .bz2);
+- Prague Stock Exchange cash market tick-by-tick (sample .bz2);
+- Ljubljana Stock Exchange cash market tick-by-tick (sample .bz2);
+- Zagreb Stock Exchange cash market tick-by-tick (sample .bz2);
+- además de ficheros EOD para otros mercados asociados (Belgrade, Banja Luka, Macedonia, etc.).
+
+El Annex 1 del Market Data Agreement vigente desde 01-10-2026 lista productos de fichero tick-by-tick con precios mensuales: Vienna €1,445.89; Ljubljana €660; Prague €614.40; Zagreb €600. El acceso SFTP para productos de fichero tiene un coste adicional de €150/mes (incluye dos accesos). El producto MiFID II Disaggregated Post-Trade delayed tiene licencias de proveedor publicadas de Vienna €400.72/mes, Prague €143.52/mes, Ljubljana €123.41/mes y Zagreb €135/mes. Son importes de licencia de producto/proveedor; no deben confundirse con el coste final de un usuario particular.
+
+El portal lista muestras y descripciones, pero el enlace de File description tick-by-tick consultado resuelve actualmente a un manual T7 EOBI de Deutsche Börse, no a una especificación de fichero WBAG. No se ha podido confirmar columna por columna el esquema del producto file. El producto Level 1 genérico se describe como último precio negociado con tamaño, mejor bid/ask y otros datos; no acredita por sí mismo un tape completo de operaciones individuales.
+
+### 8.2 Derechos y retención
+
+El Market Data Agreement v2.00, aplicable desde 01-10-2026, es especialmente relevante:
+- concede derechos de Display y Non-Display bajo licencia y usos pactados;
+- define Non-Display Data Use como software que procesa/consume datos fuera de display; el acuerdo requiere un contrato directo WBAG para Non-Display;
+- el Annex 1 indica que no se cobran Non-Display Fees por Delayed y End-of-Day Market Data; sí hay Non-Display Fees para Real-Time;
+- la cláusula 2.3 permite, incluso después de la disolución del acuerdo, utilizar por tiempo ilimitado los datos recibidos durante la vigencia del acuerdo, para los fines contractualmente acordados;
+- la cláusula 4.9.4 establece que WBAG no reclama derechos de propiedad intelectual sobre datos derivados mediante Non-Display cuando los valores originales no pueden reconstruirse y el derivado no sustituye al Market Data, a un índice ni a una parte de ellos;
+- el uso por un non-professional User se limita al uso personal relacionado con la gestión de sus activos personales, sin beneficio para terceros.
+
+Esto es una base contractual de retención raw y derivados más clara que la encontrada en Spotlight o Aquis, pero sólo para datos efectivamente recibidos bajo un acuerdo y para el uso contratado. No convierte las muestras públicas en licencia general ni permite asumir que el uso sin contrato está autorizado.
+
+### 8.3 Dictamen
+
+**CONDICIONADO — NO APROBADO para el modelo gratuito-first.** Es la alternativa más clara en retención contractual: uso ilimitado tras terminar el acuerdo y ausencia de fees Non-Display para delayed/EOD. Pero la ruta de datos tick-by-tick es de pago (cientos o más de mil euros al mes, más SFTP), el esquema oficial del fichero no está correctamente documentado en el enlace consultado y no se ha demostrado que el producto MiFID delayed gratuito/low-cost sea un tape individual completo. Para avanzar haría falta un acuerdo directo y licencia de producto; no se ha contactado ni se ha solicitado.
+
+## 9. Borsa İstanbul
+
+La página oficial Market Data ofrece ficheros CSV diarios/históricos de valor negociado, volumen y número de contratos, ranking de miembros y estadísticas mensuales. Estos son agregados, no un registro público de cada ejecución con timestamp, precio y cantidad.
+
+Borsa İstanbul declara que los datos de mercado real-time, delayed y EOD se distribuyen a través de vendors licenciados. Un documento oficial de 2019 para sharing de ficheros de broker ID describe un CSV EOD con segmento, código de instrumento, tipo de operación, precio, cantidad, identificador de miembro y fecha, pero el propio documento limita el sharing a Data Distributors contratados. No constituye una fuente pública gratuita para un usuario individual. El histórico se vende mediante DataStore.
+
+**Dictamen: DESCARTADO para esta fase.** Hay datos CSV públicos agregados y ficheros transaccionales destinados a distribuidores licenciados, pero no se ha encontrado un tape de trades individual público y gratuito con derechos de automatización y archivo para uso personal. Además, Turquía no forma parte del marco MiFIR de la UE aplicable a las fuentes europeas reguladas.
+
+Fuentes oficiales:
+- Vienna Stock Exchange Contracts & Documents: https://www.wienerborse.at/en/market-data/market-data-sales/contracts-documents/
+- Market Data Agreement valid from 01-10-2026: https://www.wienerborse.at/uploads/u/cms/files/market-data/en-market-data-agreement-102026.pdf
+- Annex 1 Product and Price List valid from 01-10-2026: https://www.wienerborse.at/uploads/u/cms/files/market-data/en-annex1-market-data-agreement-102026.pdf
+- VSE Market Data Policy October 2026: https://www.wienerborse.at/uploads/u/cms/files/market-data/market-data-policy-vse-102026.pdf
+- Borsa İstanbul Market Data: https://www.borsaistanbul.com/en/market-data
+- Borsa İstanbul Data Dissemination: https://www.borsaistanbul.com/en/data/data-dissemination
+- Borsa İstanbul Historical Data Sales: https://www.borsaistanbul.com/en/data/historical-data-sales
+- Borsa İstanbul File Sharing Guidelines (2019): https://www.borsaistanbul.com/files/file-sharing-guidelines1AB68DFE8245.pdf
