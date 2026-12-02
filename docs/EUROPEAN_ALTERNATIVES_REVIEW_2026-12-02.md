@@ -234,7 +234,7 @@ Fuentes oficiales:
 - Borsa İstanbul Historical Data Sales: https://www.borsaistanbul.com/en/data/historical-data-sales
 - Borsa İstanbul File Sharing Guidelines (2019): https://www.borsaistanbul.com/files/file-sharing-guidelines1AB68DFE8245.pdf
 
-## 6. Conclusión global
+## 10. Conclusión global
 
 La búsqueda no ha encontrado una fuente que cumpla simultáneamente todos los requisitos.
 
@@ -245,7 +245,25 @@ La búsqueda no ha encontrado una fuente que cumpla simultáneamente todos los r
 
 **Resultado: no hay nueva fuente aprobada.** No iniciar adaptadores ni ingesta. El proyecto debe reconocer que todavía no existe una fuente gratuita documentada que permita con suficiente certeza extracción recurrente, análisis privado automatizado y retención indefinida raw o derivada. Wiener Börse queda como alternativa contractual de pago si se autoriza presupuesto y se valida el esquema.
 
-## Fuentes oficiales
+## 11. Fuentes oficiales
+
+### Aquis
+- Statistics / Current & Previous trade transparency: https://www.aquis.eu/markets/statistics
+- Market Data Terms and Conditions, effective 23-08-2026: https://aqx-web-prod-s3-public-read.s3.eu-west-2.amazonaws.com/Aquis_Exchange_Market_Data_Terms_and_Conditions_a8be62f3e0.pdf
+- Market Data Fee Schedule, effective 23-08-2026: https://aqx-web-prod-s3-public-read.s3.eu-west-2.amazonaws.com/Aquis_Exchange_Market_Data_Fee_Schedule_Effective_23_August_2026_ad000c593a.pdf
+- Market Data Technical Specification v4.2, August 2026: https://aqx-web-prod-s3-public-read.s3.eu-west-2.amazonaws.com/Production_Aquis_Market_Data_Technical_Specification_v4_2_a83557a9c6.pdf
+
+### Wiener Börse
+- Contracts & Documents: https://www.wienerborse.at/en/market-data/market-data-sales/contracts-documents/
+- Market Data Agreement valid from 01-10-2026: https://www.wienerborse.at/uploads/u/cms/files/market-data/en-market-data-agreement-102026.pdf
+- Annex 1 Product and Price List valid from 01-10-2026: https://www.wienerborse.at/uploads/u/cms/files/market-data/en-annex1-market-data-agreement-102026.pdf
+- VSE Market Data Policy October 2026: https://www.wienerborse.at/uploads/u/cms/files/market-data/market-data-policy-vse-102026.pdf
+
+### Borsa İstanbul
+- Market Data: https://www.borsaistanbul.com/en/market-data
+- Data Dissemination: https://www.borsaistanbul.com/en/data/data-dissemination
+- Historical Data Sales: https://www.borsaistanbul.com/en/data/historical-data-sales
+- File Sharing Guidelines (2019): https://www.borsaistanbul.com/files/file-sharing-guidelines1AB68DFE8245.pdf
 
 ### Spotlight
 - Política Market Data v2026.2, efectiva 05-11-2026: https://www.spotlightstockmarket.com/media/duljprpf/spotlights-market-data-policy-20262.pdf
@@ -270,6 +288,6 @@ La búsqueda no ha encontrado una fuente que cumpla simultáneamente todos los r
 - Reglamento Delegado (UE) 2025/1156: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32025R1156
 - Reglamento Delegado (UE) 2017/587 (RTS 1): https://eur-lex.europa.eu/eli/reg/2017/587
 
-## Limitaciones
+## 12. Limitaciones
 
 Investigación documental pública exclusivamente. No se han descargado ficheros, inspeccionado CSV/JSON, creado cuentas, ejecutado APIs, automatizado accesos, consumido cuotas ni contactado proveedores. No se ha emitido dictamen jurídico. Los campos del marco regulatorio no deben presentarse como esquema de fichero validado hasta disponer de una especificación oficial concreta y, si procede, una muestra autorizada.
