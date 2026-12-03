@@ -1,3 +1,11 @@
+> **Dirección vigente añadida el 03-12-2026:** Market Radar debe aplicar IA a datos reales de mercado y a noticias/resultados para identificar oportunidades de compra, espera o venta/evitar. La salida central es una señal explicable con precio observado y frescura, zona de entrada, máximo aceptable, objetivo, invalidación/stop, horizonte, catalizadores, riesgos, confianza y fuentes. Si no hay evidencia suficiente, debe abstenerse.
+>
+> Los precios y niveles numéricos deben proceder de datos reales y cálculos reproducibles; el LLM no puede inventar cotizaciones, soportes ni objetivos. La IA estructura hechos, interpretaciones e hipótesis de noticias y explica su posible impacto. El motor determinista combina esa evidencia con indicadores y reglas versionadas. El sistema conservará todas las señales y medirá posteriormente qué ocurrió.
+>
+> El coste total de servicios, datos, APIs, modelos, hosting y automatización debe ser 0 €. La cobertura se ampliará por etapas: comenzar con pocos activos reales donde haya fuente gratuita apta, sin bloquear el producto por la cobertura europea completa. El prototipo visual existente es la base de interfaz.
+
+---
+
 # Product Specification
 
 ## 1. Propósito y límites
