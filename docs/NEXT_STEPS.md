@@ -88,3 +88,19 @@ El prototipo `prototype/` solicitado por el usuario es la base visual del produc
 
 **Próxima tarea concreta:** inspeccionar el prototipo completo y su estructura; después implementar el primer flujo real de precios EOD para un activo USA usando una fuente gratuita validada, sin tocar `main`.
 
+
+
+## Estado de ejecución — 03-12-2026
+
+### Vertical slice 1 implementado en código (pendiente de activar con claves del titular)
+
+- [x] Inspección de HTML, CSS, JS y README del prototipo; se conserva la interfaz original.
+- [x] Adaptador Alpaca IEX para barras diarias de NVDA, con una única petición y sin paginación automática.
+- [x] Normalización OHLCV y validación de orden, duplicados, OHLC, volumen, histórico mínimo y frescura.
+- [x] Cálculo determinista de SMA20/SMA50, RSI14, ATR14, volatilidad anualizada 20d y variación diaria.
+- [x] Servidor local sin persistencia de barras y caché sólo en memoria de 15 minutos.
+- [x] Pruebas Node.js sin dependencias para normalización, calidad e indicadores.
+- [ ] Activar la cuenta Paper Only del titular y añadir claves localmente en `.env.local`.
+- [ ] Ejecutar y verificar la consulta real de NVDA en el ordenador del titular.
+
+**Siguiente entregable:** activar y verificar la consulta real de NVDA; después incorporar MSFT, META y AMZN en una petición agrupada, sólo tras revisar derechos y límites.

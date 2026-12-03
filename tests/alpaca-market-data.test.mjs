@@ -1,0 +1,9 @@
+import test from "node:test";import assert from "node:assert/strict";
+import{normalizeAlpacaBars,validateBars,calculateIndicators}from"../src/market-data/alpaca.mjs";
+function fixture(n=70){return Array.from({length:n},(_,i)=>{const c=100+i*.4+Math.sin(i/3),d=new Date(Date.UTC(2026,0,1+i)).toISOString().slice(0,10);return{t:d+"T05:00:00Z",o:c-.2,h:c+1,l:c-1,c,v:100000+i};});}
+test("normaliza OHLCV y fecha",()=>{const raw=fixture(2),b=normalizeAlpacaBars(raw);assert.equal(b[0].date,"2026-01-01");assert.equal(b[0].close,raw[0].c);assert.equal(b[0].volume,100000);});
+test("rechaza timestamp y números inválidos",()=>{assert.throws(()=>normalizeAlpacaBars([{t:"bad",o:1,h:1,l:1,c:1,v:1}]),/Timestamp inválido/);assert.throws(()=>normalizeAlpacaBars([{t:"2026-01-01T00:00:00Z",o:"x",h:1,l:1,c:1,v:1}]),/Valor numérico inválido/);});
+test("acepta barras completas y ordenadas",()=>{const r=validateBars(normalizeAlpacaBars(fixture()),{minBars:60,maxAgeDays:30,now:new Date("2026-04-01T12:00:00Z")});assert.equal(r.valid,true);assert.deepEqual(r.issues,[]);});
+test("detecta duplicados y OHLC incoherente",()=>{const b=normalizeAlpacaBars(fixture());b[10].h=b[10].l-1;b[11].date=b[10].date;const r=validateBars(b,{minBars:60,maxAgeDays:30,now:new Date("2026-04-01T12:00:00Z")});assert.equal(r.valid,false);assert.ok(r.issues.some(x=>x.includes("duplicada")));assert.ok(r.issues.some(x=>x.includes("OHLC")));});
+test("rechaza histórico corto",()=>{const r=validateBars(normalizeAlpacaBars(fixture(10)),{minBars:60,now:new Date("2026-04-01T12:00:00Z")});assert.equal(r.valid,false);assert.ok(r.issues.some(x=>x.includes("insuficiente")));});
+test("calcula indicadores finitos",()=>{const r=calculateIndicators(normalizeAlpacaBars(fixture()));for(const v of Object.values(r))assert.ok(Number.isFinite(v));assert.ok(r.sma50>0);assert.ok(r.rsi14>=0&&r.rsi14<=100);assert.ok(r.atr14>0);});

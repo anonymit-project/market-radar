@@ -37,3 +37,32 @@ Los controles son únicamente demostrativos. Algunos cambian de vista, filtran o
 - No hay APIs, backend, base de datos, login, persistencia ni conexión con proveedores.
 - No se implementa lógica de inversión, cálculo de señales ni actualización de precios.
 - No se incluye gestor de cartera: el foco del producto es el radar y la evaluación objetiva de sus señales. El histórico es también una maqueta con resultados ficticios, no un backtest real.
+
+
+## Datos EOD reales — primera integración
+
+La ficha de NVDA consulta barras EOD reales de Alpaca IEX. Los demás activos y las pantallas Radar/Histórico/Noticias siguen siendo ejemplos ficticios. La ficha NVDA no muestra niveles ni señales simuladas.
+
+### Requisitos y claves
+
+- Node.js 18 o superior (sin dependencias externas).
+- Una cuenta Paper Only gratuita de Alpaca creada por el titular y sus claves Paper. No hace falta operar ni depositar dinero. Si el alta solicita tarjeta o cualquier compromiso de pago, detenerse.
+- Copiar `.env.local.example` a `.env.local` en la raíz y completar `ALPACA_API_KEY` y `ALPACA_API_SECRET`. Nunca compartirlas ni subirlas a GitHub.
+
+### Arranque
+
+Desde la raíz del repositorio:
+
+```powershell
+node scripts/market-radar-server.mjs
+```
+
+Abrir `http://127.0.0.1:8787`, entrar en Universo de activos y seleccionar NVDA. La consulta se realiza al abrir esa ficha. El servidor escucha sólo en localhost, mantiene caché en memoria 15 minutos y no escribe barras ni claves a disco. El feed IEX es parcial, no consolidado. Si faltan credenciales o los datos no superan los controles, la ficha se abstiene.
+
+### Pruebas
+
+```powershell
+node --test tests/alpaca-market-data.test.mjs
+```
+
+Las pruebas usan barras sintéticas sólo para probar normalización, calidad e indicadores; no se muestran como cotizaciones.

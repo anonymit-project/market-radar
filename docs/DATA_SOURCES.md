@@ -982,3 +982,30 @@ Informe: [EUROPEAN_LSEG_CBOE_SIX_RESEARCH_2026-12-02.md](EUROPEAN_LSEG_CBOE_SIX_
 - **SIX:** descartado para tape gratuito de acciones. La página pública es de cierres/turnover; los trades individuales delayed mencionados corresponden a bonos CHF.
 - **Deutsche Börse:** mantiene el dictamen anterior; JSON.gz delayed y técnicamente automatizable, pero sin nueva evidencia de derechos de retención/uso que cambie la conclusión.
 - **Dictamen global:** ninguna fuente europea gratuita aprobada. Cerrar la búsqueda genérica; sólo mantener una comprobación documental final y acotada sobre derechos de LSEG TRADEcho EU.
+
+
+## 12. Fuente implementada: Alpaca Basic / IEX (piloto NVDA, 03-12-2026)
+
+**Estado:** integración preparada; la primera consulta real queda pendiente de las claves Paper aportadas localmente por el titular. No se han creado cuentas, usado claves ni consumido cuota durante esta sesión.
+
+- **Cuenta:** Paper Only gratuita; Alpaca documenta que cualquier persona globalmente puede abrirla con email. No hace falta operar ni depositar fondos. Si el alta solicita tarjeta, depósito o compromiso de pago, cancelar.
+- **Cuota:** Basic documenta 200 llamadas históricas/minuto. La aplicación hace una petición por consulta, sin paginación/reintentos automáticos; caché sólo en memoria 15 minutos.
+- **Endpoint:** `GET https://data.alpaca.markets/v2/stocks/NVDA/bars`, `timeframe=1Day`, `feed=iex`, `adjustment=split`.
+- **Uso/retención:** uso individual/no profesional del titular, sin redistribución ni publicación. Barras sólo en memoria del servidor local en `127.0.0.1`; no se escriben a disco ni se envían a IA. La caché desaparece al cerrar el proceso.
+- **Calidad:** IEX es un solo venue, no SIP consolidado; aproximadamente 2,5 % del volumen USA. No presentar su volumen como total de mercado. Los ajustes son por splits, no dividendos.
+- **Controles:** mínimo 60 barras, fechas ordenadas/únicas/no futuras, precios positivos, OHLC coherente, volumen no negativo y última barra con antigüedad máxima de 7 días.
+- **Indicadores:** SMA20, SMA50, RSI14 (media simple de cambios), ATR14 (media simple de true range), volatilidad de 20 sesiones anualizada con raíz de 252 y variación diaria. Son descriptivos; no son señales.
+
+### Fuentes oficiales
+
+- Basic y límites: https://docs.alpaca.markets/us/v1.4.2/docs/about-market-data-api
+- Feed IEX e histórico: https://docs.alpaca.markets/us/v1.4.2/docs/historical-stock-data-1
+- Histórico de barras: https://docs.alpaca.markets/us/reference/stockbars
+- Cuenta Paper Only: https://docs.alpaca.markets/us/v1.1/docs/paper-trading
+- Acuerdos: https://alpaca.markets/disclosures
+
+### Candidatos descartados para este slice
+
+- **FMP Basic:** 250 llamadas/día y EOD incluidos, pero los términos restringen la creación de archivos/archivos históricos que sustituyan al servicio y condicionan estrictamente la retención y uso con IA.
+- **Alpha Vantage:** 25 llamadas/día; los términos definen de forma muy amplia el uso comercial e incluyen actividades que exceden el uso personal individual.
+- **Stooq/Yahoo Finance:** no se aprueba scraping ni endpoints no oficiales sin permiso verificable de automatización y retención.

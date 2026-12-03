@@ -395,3 +395,14 @@ Registro: 26-11-2026.
 - **Deutsche Börse/Xetra:** mantiene el dictamen anterior; no hay evidencia documental nueva que resuelva Non-Display y retención indefinida.
 - **Decisión global:** ninguna fuente europea gratuita cumple los requisitos demostrados. Cerrar la búsqueda genérica de tapes gratuitos. Sólo se justifica una última comprobación documental focalizada en LSEG para derechos de automatización privada y archivo indefinido; si no se acredita, cerrar la vía europea gratuita-first.
 - Informe: docs/EUROPEAN_LSEG_CBOE_SIX_RESEARCH_2026-12-02.md.
+
+
+## Decisión técnica — primera fuente USA EOD (03-12-2026)
+
+- **Aprobada para piloto privado:** Alpaca Trading API / Market Data API, feed `iex`, barras diarias de NVDA.
+- **Plan:** Basic gratuito asociado a una cuenta Paper Only; Alpaca documenta que Paper Only es global y gratuito. No se requiere operar ni depositar fondos. No se autoriza ninguna activación de plan de pago; si el alta exige tarjeta, depósito o compromiso económico, detenerse.
+- **Cuota:** Basic indica 200 llamadas históricas/minuto. La aplicación hace una petición por consulta de NVDA, sin paginación ni polling, y cachea 15 minutos en memoria.
+- **Calidad/alcance:** IEX es un único venue y representa aproximadamente el 2,5 % del volumen estadounidense; no es SIP ni volumen consolidado. Se etiqueta siempre como IEX. Barras ajustadas por splits, no dividendos.
+- **Términos y retención:** uso individual/no profesional del titular, sin redistribución. Las claves no llegan al navegador ni a GitHub. Las barras no se almacenan en disco ni se envían a IA; el servidor local las mantiene en memoria durante 15 minutos.
+- **No aprobados:** Alpha Vantage (ambigüedad/alcance de uso personal y 25 llamadas diarias) y FMP Basic (restricciones a archivo/almacenamiento y condiciones específicas de IA incompatibles con el ledger de datos brutos).
+- **Resultado:** esta integración sólo proporciona precio EOD e indicadores descriptivos. No genera recomendación, entrada, objetivo ni stop; se abstiene hasta que exista un motor cuantitativo versionado y validado.

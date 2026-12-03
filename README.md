@@ -64,3 +64,14 @@ Los informes de proveedores europeos y el piloto Nasdaq Nordic se conservan como
 
 ## Regla de evidencia y seguridad
 Cobertura, cuotas, timestamps, ajustes, licencias y permisos deben verificarse en documentación oficial o pruebas reproducibles. No publicar datos crudos ni credenciales. Los resultados son hipótesis informativas, no garantías de rentabilidad ni asesoramiento financiero.
+
+
+## Primer vertical slice funcional
+
+Se ha preparado la conexión de la ficha de **NVDA** a Alpaca Market Data API (EOD, feed IEX) mediante un servidor local Node.js sin dependencias. Normaliza y valida OHLCV/frescura y calcula SMA20/SMA50, RSI14, ATR14 y volatilidad anualizada de 20 sesiones. No genera todavía señales ni niveles de entrada/salida.
+
+- Fuente y condiciones: [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
+- Configuración y ejecución: [prototype/README.md](prototype/README.md).
+- Pruebas: `node --test tests/alpaca-market-data.test.mjs`.
+- El servidor escucha sólo en `127.0.0.1`; barras en memoria, sin almacenamiento ni publicación.
+- La primera consulta real requiere claves Paper aportadas localmente por el titular. El resto de activos y vistas continúan siendo demo.

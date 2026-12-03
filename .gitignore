@@ -1,3 +1,4 @@
 # Local provider-test credentials and generated reports
 .env.local
 validation-results/
+\n# Local-only secrets and runtime artifacts\n.env\n.env.*\n!.env.local.example\n

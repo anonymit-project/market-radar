@@ -35,18 +35,104 @@
     ETH:{name:"Ethereum",sub:"ETH/USD · CRYPTO · USD · Cripto",price:"3.180 $",score:"69",signal:"Vigilancia",explanation:"Volatilidad alta y recuperación incompleta. Se mantiene en observación a la espera de una estructura más clara."}
   };
 
-  function openAsset(symbol) {
+  let nvdaData = null;
+  let nvdaRequest = null;
+
+  function setDetailMeta(message) {
+    document.getElementById("detailDataMeta").textContent = message;
+  }
+  function setIndicator(selector, value) {
+    const node = document.querySelector(selector);
+    if (node) node.textContent = value;
+  }
+  function renderChart(bars) {
+    const svg = document.querySelector(".detail-chart svg");
+    if (!svg || !bars?.length) return;
+    const values = bars.slice(-90).map(bar => bar.close);
+    const min = Math.min(...values), span = Math.max(...values) - min || 1;
+    const points = values.map((value, i) => [(i * 760 / Math.max(1, values.length - 1)).toFixed(1), (190 - (value - min) / span * 170).toFixed(1)]);
+    const line = "M " + points.map(p => p.join(" ")).join(" L ");
+    const paths = svg.querySelectorAll("path");
+    if (paths[0]) paths[0].setAttribute("d", line + " L 760 210 L 0 210 Z");
+    if (paths[1]) paths[1].setAttribute("d", line);
+  }
+  function renderNvdaData() {
+    const latest = nvdaData.bars.at(-1);
+    const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
+    document.getElementById("detailPrice").textContent = money.format(latest.close);
+    document.getElementById("detailSignal").textContent = "Sin señal";
+    document.getElementById("detailSignal").className = "signal-tag neutral";
+    document.getElementById("detailScore").textContent = "—";
+    document.querySelector(".detail-score span").textContent = "Indicadores descriptivos · sin recomendación";
+    document.getElementById("detailExplanation").textContent = "Datos EOD reales del feed IEX de Alpaca. Esta primera integración calcula indicadores, pero todavía no existe un motor de señales validado; por tanto, no emite compra, venta ni niveles de entrada.";
+    document.getElementById("detailLevels").hidden = true;
+    const change = nvdaData.indicators.change1dPct, changeNode = document.getElementById("detailChange");
+    changeNode.textContent = (change > 0 ? "▲ " : change < 0 ? "▼ " : "") + Math.abs(change).toFixed(2).replace(".", ",") + "% vs. cierre anterior";
+    changeNode.className = change > 0 ? "positive" : change < 0 ? "negative" : "";
+    document.getElementById("detailPriceBadge").textContent = "EOD REAL · IEX";
+    setDetailMeta("Fuente: Alpaca · Feed IEX (no consolidado) · Cierre observado: " + nvdaData.observedAt + " · Consultado: " + new Date(nvdaData.fetchedAt).toLocaleString("es-ES") + " · " + nvdaData.freshnessLabel + " · Calidad: válida · " + nvdaData.quality.bars + " barras");
+    setIndicator("#detailRsi", nvdaData.indicators.rsi14.toFixed(1).replace(".", ","));
+    setIndicator("#detailSma50", money.format(nvdaData.indicators.sma50));
+    setIndicator("#detailAtr", money.format(nvdaData.indicators.atr14));
+    setIndicator("#detailVolatility", nvdaData.indicators.volatility20AnnualizedPct.toFixed(1).replace(".", ",") + "%");
+    renderChart(nvdaData.bars);
+  }
+  async function loadNvdaData() {
+    if (nvdaData) return nvdaData;
+    if (nvdaRequest) return nvdaRequest;
+    nvdaRequest = fetch("/api/nvda", { cache: "no-store" }).then(async response => {
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "No se pudieron cargar datos reales.");
+      nvdaData = payload;
+      return payload;
+    }).finally(() => { nvdaRequest = null; });
+    return nvdaRequest;
+  }
+  async function openAsset(symbol) {
     const asset = assets[symbol];
     if (!asset) return;
     document.getElementById("detailName").textContent = asset.name;
     document.getElementById("detailSub").textContent = asset.sub;
-    document.getElementById("detailPrice").textContent = asset.price;
     document.getElementById("detailScore").textContent = asset.score;
     document.getElementById("detailSignal").textContent = asset.signal;
     document.getElementById("detailExplanation").textContent = asset.explanation;
     const signal = document.getElementById("detailSignal");
     signal.className = "signal-tag " + (asset.signal.toLowerCase().includes("compra") ? "buy" : asset.signal.toLowerCase().includes("vig") ? "watch" : "neutral");
+    document.getElementById("detailLevels").hidden = false;
+    document.getElementById("detailPriceBadge").textContent = "DATOS DE DEMO";
+    document.getElementById("detailPrice").textContent = asset.price;
+    document.getElementById("detailChange").textContent = "Variación ilustrativa";
+    document.getElementById("detailChange").className = "";
+    setDetailMeta("Datos ficticios del prototipo. No utilizar para decisiones de inversión.");
+    const eventPanel = document.querySelector("#page-asset-detail > article.panel");
+    if (eventPanel) eventPanel.hidden = symbol === "NVDA";
     navigate("asset-detail");
+    if (symbol !== "NVDA") return;
+    if (!nvdaData) {
+      document.getElementById("detailPrice").textContent = "—";
+      document.getElementById("detailPriceBadge").textContent = "ESPERANDO DATOS REALES";
+      document.getElementById("detailSignal").textContent = "Sin señal";
+      document.getElementById("detailSignal").className = "signal-tag neutral";
+      document.getElementById("detailScore").textContent = "—";
+      document.querySelector(".detail-score span").textContent = "Sin análisis cuantitativo";
+      document.getElementById("detailExplanation").textContent = "Solicitando barras EOD reales de NVDA a Alpaca IEX. Si faltan credenciales o los datos no superan los controles, no se mostrará ningún precio ficticio como real.";
+      document.getElementById("detailLevels").hidden = true;
+      setIndicator("#detailRsi", "—"); setIndicator("#detailSma50", "—");
+      setIndicator("#detailAtr", "—"); setIndicator("#detailVolatility", "—");
+      const paths = document.querySelectorAll(".detail-chart svg path");
+      paths.forEach(path => path.setAttribute("d", ""));
+      setDetailMeta("Fuente: Alpaca IEX · Estado: pendiente de consulta · No se emiten señales.");
+    }
+    try { await loadNvdaData(); renderNvdaData(); }
+    catch (error) {
+      document.getElementById("detailPrice").textContent = "—";
+      document.getElementById("detailPriceBadge").textContent = "DATOS NO DISPONIBLES";
+      document.getElementById("detailExplanation").textContent = error.message;
+      document.getElementById("detailSignal").textContent = "Sin señal";
+      document.getElementById("detailSignal").className = "signal-tag neutral";
+      setDetailMeta("No se han cargado datos reales. Comprueba la configuración local; no se muestran valores simulados.");
+      showToast("NVDA sin datos reales: " + error.message);
+    }
   }
 
   document.addEventListener("click", event => {
