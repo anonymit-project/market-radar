@@ -18,7 +18,7 @@ export function validateBars(bars,o={}){
   if(!(b.open>0&&b.high>0&&b.low>0&&b.close>0))issues.push("Precio no positivo en "+b.date);
   if(b.low>Math.min(b.open,b.close)||b.high<Math.max(b.open,b.close)||b.low>b.high)issues.push("Relación OHLC incoherente en "+b.date);
   if(b.volume<0)issues.push("Volumen negativo en "+b.date);
-  if(Date.parse(b.date+"T00:00:00Z")>now.getTime()+86400000)issues.push("Fecha futura: "+b.date);
+  if(b.date>now.toISOString().slice(0,10))issues.push("Fecha futura: "+b.date);
  }
  const last=bars.at(-1)?.date;
  if(last){const age=Math.floor((Date.parse(now.toISOString().slice(0,10)+"T00:00:00Z")-Date.parse(last+"T00:00:00Z"))/86400000);if(age>maxAge)issues.push("Última barra obsoleta: "+age+" días");}
