@@ -1,3 +1,9 @@
+> **Autorización vigente (03-12-2026):** el usuario autoriza pruebas, descargas y consumo de APIs/servicios únicamente si el coste total es 0 €. No utilizar tarjeta, trials con riesgo de conversión, servicios facturables, planes de pago ni exceder cuotas gratuitas. No crear cuentas en su nombre, contactar proveedores ni pedir/mostrar credenciales. Comprobar siempre que el tier gratuito no implique cargos y que sus términos permitan el uso previsto. La autorización gratuita no elimina controles de licencia, automatización, retención y uso con IA.
+>
+> La prioridad operativa es producir una versión funcional con datos reales sobre el prototipo ya existente. Se permite empezar por una muestra pequeña de acciones USA y ampliar Europa progresivamente. No dedicar sesiones enteras a investigación documental abierta si no desbloquea una implementación concreta. Cada sesión sustancial debe dejar código, una prueba reproducible o una decisión operativa útil.
+
+---
+
 # Protocolo de trabajo y continuidad
 
 ## Objetivo
