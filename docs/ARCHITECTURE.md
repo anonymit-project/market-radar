@@ -1,66 +1,100 @@
-# Architecture
+# Architecture — primera versión incremental
 
-## 1. Principios
-Separar adquisición de datos, normalización, interpretación de eventos, análisis cuantitativo, decisión determinista, persistencia y presentación. Toda señal debe ser reproducible con los datos disponibles en su instante de emisión. Diseñar para abstención y trazabilidad.
+## 1. Objetivo
 
-## 2. Componentes lógicos
-1. Universe Discovery e Instrument Master.
-2. Market Data Ingestion (adaptadores por proveedor y mercado).
-3. Fundamentals & Filings Ingestion.
-4. News & Corporate Events Ingestion.
-5. Normalization, Entity Resolution y Data Quality.
-6. Screening / Feature Engine.
-7. Candidate Ranking.
-8. Deep Analyst para candidatos.
-9. Signal Engine determinista y abstención.
-10. Immutable Signal Ledger.
-11. Evaluation & Backtesting.
-12. Persistencia, scheduler y observabilidad.
-13. Presentación y notificaciones, sólo después de validar fuentes y arquitectura.
+Convertir el prototipo visual existente en un radar privado funcional, sin esperar a resolver de antemano toda la cobertura USA/Europa. La arquitectura debe permitir entregar una primera vertical real y ampliar fuentes/modelos sin rehacer el producto.
 
-## 3. Flujo
-Fuentes → ingesta → normalización → datos de mercado y eventos → análisis cuantitativo → reglas deterministas → ledger inmutable → dashboard/notificaciones → evaluación posterior.
+## 2. Flujo funcional
 
-## 4. Arquitectura cloud candidata (no aprobada)
-- Scheduler gestionado: GitHub Actions u otra alternativa.
-- Persistencia: Supabase/Postgres u otro Postgres gestionado.
-- Frontend: PWA estática.
-- Telegram Bot API.
-- Email gratuito o SMTP autorizado.
+Fuentes gratuitas autorizadas → ingesta EOD/noticias → normalización y control de calidad → features cuantitativas → interpretación de eventos con IA → reglas de señal y abstención → ledger histórico → interfaz del radar → evaluación posterior.
 
-No fijar proveedor antes de comprobar cuotas, suspensión por inactividad, cron, límites de ejecución, almacenamiento, backups, observabilidad y coste real.
+Separar claramente:
+- datos observados (precio, volumen, timestamp, proveedor);
+- features calculadas;
+- hechos extraídos de fuentes;
+- interpretaciones/hipótesis del modelo;
+- decisiones deterministas;
+- resultados posteriores.
 
-## 5. Frecuencia objetivo
-- Primera versión: escaneo EOD diario después del cierre correspondiente de cada mercado.
-- Segunda comprobación opcional sólo para eventos/noticias materiales; no volver a descargar todas las series de precios.
-- Sin intradía ni WebSockets.
-- Respetar calendarios, festivos, zonas horarias y retrasos publicados.
-- Objetivo de 1–2 resúmenes/alertas al día como máximo, sólo si hay cambios relevantes.
-- No consultar todo el universo con mayor frecuencia sin justificar cuotas, coste y licencias.
+## 3. Componentes por orden de implementación
 
-## 6. Persistencia y trazabilidad
-Guardar datos fuente con proveedor, endpoint, hora de adquisición, hora de publicación/observación, zona horaria, licencia/retención aplicable y checksum o referencia estable. Separar datos brutos, normalizados, eventos, relaciones, señales y resultados de evaluación. No actualizar retrospectivamente la evidencia original de una señal.
+1. **Instrument Master:** ticker, emisor, clase, mercado/MIC, ISIN cuando exista, moneda, zona horaria y vigencia del símbolo.
+2. **Market Data Adapter:** un proveedor por adaptador; contrato normalizado OHLCV y metadatos de calidad/frescura.
+3. **News/Event Adapter:** GDELT y fuentes primarias públicas; URL, título, publisher, timestamps y metadatos permitidos.
+4. **Normalizer & Quality Gate:** fechas, moneda, duplicados, huecos, OHLC, volumen, ajustes y frescura.
+5. **Feature Engine:** indicadores deterministas y niveles de precio versionados.
+6. **Event Intelligence:** IA para clasificar y estructurar noticias; siempre conserva fuente y fragmento/cita permitido.
+7. **Signal Engine:** reglas deterministas combinan features y eventos; el LLM no fija precios ni decide por sí solo comprar/vender.
+8. **Signal Ledger:** registro append-only con snapshot, explicación, versiones y motivo de abstención.
+9. **Evaluation:** seguimiento point-in-time y métricas sin sesgos retrospectivos.
+10. **UI:** el prototipo existente se conecta a contratos reales progresivamente.
 
-## 7. Riesgos técnicos
-- Retrasos o ejecuciones perdidas del scheduler.
-- Suspensión/limitaciones de servicios gratuitos.
-- Límites de APIs, cuotas por endpoint y costes por símbolo.
-- Diferencias de calendario, divisa, splits y dividendos.
-- Identificadores/tickers ambiguos y cambios corporativos.
-- Secretos expuestos en logs o repositorio.
-- Retención y redistribución no autorizadas.
-- Datos corregidos posteriormente que introduzcan look-ahead bias.
-- Ingesta duplicada, retrasada o incompleta.
-- Dependencia de un solo proveedor.
+## 4. Estrategia de entrega
 
-## 8. Decisiones pendientes
-Scheduler, base de datos, hosting, proveedor de mercado, noticias, autenticación, email, observabilidad, política de retención y licencias. No implementar antes de superar pruebas de fuentes y un diseño respaldado por costes y restricciones documentadas.
+### Vertical slice 1
+Un activo USA con datos EOD reales:
+- descarga acotada mediante fuente gratuita autorizada;
+- normalización y validación;
+- cálculo de indicadores básicos;
+- presentación en la ficha del activo;
+- fuente, timestamp y frescura visibles.
 
+### Vertical slice 2
+Añadir noticias reales de ese emisor:
+- metadatos/enlaces de fuentes permitidas;
+- extracción estructurada con IA gratuita/local;
+- separación de hechos e interpretación;
+- explicación de posible impacto y horizonte.
 
-## 9. Explorador de acciones (diseño propuesto)
+### Vertical slice 3
+Emitir señal completa:
+- compra/espera/evitar;
+- zona de entrada y máximo aceptable;
+- objetivo e invalidación;
+- tesis, riesgos, confianza y fuentes;
+- abstención explícita cuando falten datos.
 
-El diseño detallado se mantiene en [docs/EXPLORER_DESIGN.md](EXPLORER_DESIGN.md). El explorador debe separar catálogo de instrumentos, precios, fundamentales, noticias y eventos. El ticker no será clave primaria: se normalizarán emisor, clase de acción, ISIN, FIGI, LEI/CIK, MIC, moneda y vigencia de cada símbolo.
+### Vertical slice 4
+Persistencia del ledger y evaluación histórica, después ampliar activos y mercados.
 
-Pipeline: descubrimiento de universo → elegibilidad y deduplicación → validación de datos → filtros de liquidez → features cuantitativas → catalizadores/eventos → ranking explicable → análisis profundo de candidatos. El LLM no decide señales ni altera puntuaciones deterministas.
+## 5. Restricciones económicas y de datos
 
-**Bloqueo vigente:** no se ha identificado una fuente gratuita paneuropea de OHLCV EOD que combine cobertura amplia, automatización, almacenamiento histórico y derechos claros. No iniciar desarrollo del escáner amplio hasta resolverlo. Massive es sólo candidato técnico USA y no proveedor aprobado.
+- Coste total: 0 €. Sólo planes gratuitos permanentes o acceso público gratuito sin riesgo de facturación.
+- Excluir pruebas gratuitas que exijan tarjeta, créditos promocionales con caducidad o activación que pueda facturar.
+- No utilizar servicios de pago ni exceder cuotas gratuitas.
+- Verificar términos de automatización, almacenamiento, derivados, uso con IA y retención antes de integrar.
+- No asumir que una web pública autoriza scraping. Preferir APIs oficiales, descargas oficialmente soportadas y fuentes primarias.
+- Si no existe fuente europea apta, marcar el instrumento como no cubierto; no inventar ni sustituir silenciosamente el dato.
+- No guardar claves en el repositorio ni imprimirlas en logs.
+
+## 6. Arquitectura técnica provisional
+
+Prioridad a ejecución local reproducible y despliegue estático/gratuito posterior. No seleccionar backend, base de datos, scheduler o proveedor LLM hasta demostrar que son necesarios y gratuitos dentro de límites reales.
+
+- Frontend: mantener HTML/CSS/JS del prototipo inicialmente; evitar migración de framework sin beneficio concreto.
+- Ingesta: scripts pequeños y testeables, con adaptadores desacoplados.
+- Persistencia inicial: archivos estructurados o almacenamiento local sólo si cubre el uso individual y la trazabilidad; diseñar migración sin acoplar la UI.
+- Automatización: GitHub Actions u otra opción gratuita sólo tras comprobar límites y disponibilidad.
+- IA: preferencia por modelo local open-source; endpoint externo sólo si el tier es gratuito sin tarjeta y los términos permiten el uso.
+- Notificaciones: posponer hasta que señales y evaluación funcionen.
+
+## 7. Calidad y reproducibilidad
+
+Cada observación debe incluir provider, endpoint, fetched_at, observed_at, timezone, currency, adjustment_basis y quality_status. No mezclar precios raw y adjusted en una misma serie. Detectar duplicados, fechas ausentes, OHLC incoherente, volumen negativo, stale data y cambios de símbolo.
+
+Cada señal debe conservar el snapshot original y las versiones de reglas/modelo. No reescribir resultados pasados con información posterior.
+
+## 8. Riesgos
+
+- Cambios o suspensión de planes gratuitos.
+- Cobertura incompleta y cuotas demasiado pequeñas.
+- Feed IEX no equivalente a SIP consolidado.
+- Datos europeos de venue-specific confundidos con mercado consolidado.
+- Sesgos de survivorship/look-ahead y corporate actions.
+- Alucinaciones del LLM, noticias duplicadas o antiguas.
+- Límites de hosting gratuito y ejecuciones programadas no garantizadas.
+- Retención o uso de datos fuera de licencia.
+
+## 9. Decisiones pendientes
+
+Primera fuente EOD USA, primera fuente europea apta, proveedor/modelo de IA gratuito, almacenamiento y automatización. Resolver cada decisión mediante una prueba acotada y un entregable funcional, no mediante investigación abierta sin criterio de salida.
