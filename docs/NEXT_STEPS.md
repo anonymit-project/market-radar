@@ -19,7 +19,7 @@ Un radar privado para un único usuario que:
 - proponga zona de entrada, máximo aceptable, objetivo, invalidación/stop y horizonte, o se abstenga;
 - registre cada señal antes de conocer su resultado y evalúe posteriormente aciertos y errores.
 
-El prototipo `prototype/` solicitado por el usuario es la base visual del producto, no un entregable nuevo ni una aplicación funcional.
+El prototipo `prototype/` solicitado por el usuario es la base visual del producto. Ya contiene el primer vertical slice local de NVDA con Alpaca IEX, pendiente de activación por el titular; no se rehace la interfaz. El resto de pantallas y activos continúa siendo demo.
 
 ## Orden de ejecución
 
@@ -86,7 +86,7 @@ El prototipo `prototype/` solicitado por el usuario es la base visual del produc
 - [ ] Implementar el primer activo real de extremo a extremo.
 - [ ] Actualizar este documento al terminar cada hito, no crear informes de investigación sin entregable funcional.
 
-**Próxima tarea concreta:** inspeccionar el prototipo completo y su estructura; después implementar el primer flujo real de precios EOD para un activo USA usando una fuente gratuita validada, sin tocar `main`.
+**Próxima tarea concreta:** el titular configura las claves Paper de Alpaca en `.env.local`, arranca el servidor local y verifica el primer cierre real de NVDA. Después se amplía a MSFT, META y AMZN en una petición agrupada, sin tocar `main`.
 
 
 

@@ -1,12 +1,12 @@
 # Market Radar — prototipo visual
 
-Prototipo estático e independiente. **No es la aplicación y no contiene funcionalidades financieras reales.** Todos los precios, indicadores, señales, noticias, alertas, cifras y fechas mostrados son ficticios.
+Prototipo de interfaz independiente con un primer vertical slice local. **Sólo la ficha de NVDA puede mostrar datos EOD reales de Alpaca IEX cuando se configuran las claves Paper; el resto de activos y pantallas siguen siendo ficticios.** No se emiten señales ni recomendaciones.
 
 ## Abrir en escritorio
 
 1. Descarga el repositorio (Code → Download ZIP) o clónalo.
 2. Abre la carpeta `prototype/`.
-3. Haz doble clic en `index.html`. Se abre en el navegador; no necesita instalación, dependencias, API ni servidor.
+3. Para revisar únicamente el diseño, abre `index.html` directamente. Para consultar NVDA con datos reales, sigue la sección «Datos EOD reales» y arranca el servidor Node local; abrir el archivo directamente sólo muestra el prototipo demo.
 
 ## Revisar el diseño móvil
 
@@ -33,9 +33,9 @@ Los controles son únicamente demostrativos. Algunos cambian de vista, filtran o
 
 ## Límites deliberados
 
-- HTML, CSS y JavaScript estáticos; sin framework ni dependencias.
-- No hay APIs, backend, base de datos, login, persistencia ni conexión con proveedores.
-- No se implementa lógica de inversión, cálculo de señales ni actualización de precios.
+- Interfaz HTML, CSS y JavaScript sin framework. Un servidor Node local sirve la interfaz y consulta Alpaca para NVDA.
+- No hay base de datos, login ni persistencia. La única conexión de datos es Alpaca IEX para NVDA y se ejecuta localmente.
+- Se normalizan barras y se calculan indicadores descriptivos para NVDA; todavía no hay lógica de inversión ni cálculo de señales.
 - No se incluye gestor de cartera: el foco del producto es el radar y la evaluación objetiva de sus señales. El histórico es también una maqueta con resultados ficticios, no un backtest real.
 
 

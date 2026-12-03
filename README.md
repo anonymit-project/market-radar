@@ -18,7 +18,7 @@ La IA interpreta y estructura evidencia; no inventa precios ni sustituye el moto
 
 ## Estado actual y dirección
 
-**Cambio de prioridad: construir producto funcional.** El prototipo de `prototype/` es la base visual solicitada por el usuario; sigue siendo una maqueta estática con datos ficticios. El trabajo inmediato consiste en convertirlo progresivamente en una aplicación conectada a datos reales.
+**Cambio de prioridad: construir producto funcional.** El prototipo de `prototype/` sigue siendo la base visual. Ya incorpora una integración local preparada para consultar NVDA con Alpaca IEX y calcular indicadores; falta activarla con las claves Paper del titular. El resto de activos, tarjetas, noticias e histórico continúa siendo demo. Todavía no se emiten señales.
 
 **Restricción económica absoluta: 0 €.** Todo proveedor, API, modelo, hosting, almacenamiento, automatización y canal de alertas debe poder utilizarse gratuitamente. No tarjetas, pruebas de pago, cargos automáticos ni contratación. La gratuidad no sustituye la revisión de términos, licencias y derechos de automatización/retención.
 
