@@ -1,6 +1,6 @@
 import http from"node:http";import{readFile}from"node:fs/promises";import path from"node:path";import{fileURLToPath}from"node:url";
 import{normalizeAlpacaBars,validateBars,calculateIndicators}from"../src/market-data/alpaca.mjs";
-const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../prototype"),PORT=Number(process.env.PORT||8787),HOST="127.0.0.1";
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../prototype"),PORT=Number(process.env.PORT||8787),HOST="127.0.0.1";\nlet requestWindow=Date.now(),requestCount=0;
 async function loadEnv(){try{const s=await readFile(path.resolve(ROOT,"../.env.local"),"utf8");for(const raw of s.split(/\r?\n/)){const l=raw.trim();if(!l||l.startsWith("#"))continue;const i=l.indexOf("=");if(i<1)continue;const k=l.slice(0,i).trim();let v=l.slice(i+1).trim();if((v.startsWith('"')&&v.endsWith('"'))||(v.startsWith("'")&&v.endsWith("'")))v=v.slice(1,-1);if(/^[A-Z][A-Z0-9_]*$/.test(k)&&!process.env[k])process.env[k]=v;}}catch(e){if(e.code!=="ENOENT")throw e;}}
 function json(res,status,obj){res.writeHead(status,{"content-type":"application/json; charset=utf-8","cache-control":"no-store"});res.end(JSON.stringify(obj));}
 function marketDate(){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),o=Object.fromEntries(p.map(x=>[x.type,x.value]));return o.year+"-"+o.month+"-"+o.day;}
@@ -20,7 +20,7 @@ async function nvda(){
 }
 const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml"};
 const server=http.createServer(async(req,res)=>{const pathname=new URL(req.url,"http://"+HOST).pathname;if(req.method!=="GET")return json(res,405,{error:"Método no permitido"});if(pathname==="/api/nvda"){try{return json(res,200,await nvda());}catch(e){return json(res,e.status||500,{error:e.message});}}
- const requested=pathname==="/ "||pathname==="/"? "index.html":decodeURIComponent(pathname).replace(/^\/+/, ""),file=path.resolve(ROOT,requested);
+ const requested=pathname==="/" ? "index.html":decodeURIComponent(pathname).replace(/^\/+/, ""),file=path.resolve(ROOT,requested);
  if(!file.startsWith(ROOT+path.sep)&&file!==path.join(ROOT,"index.html"))return json(res,403,{error:"Ruta no permitida"});
  try{const body=await readFile(file);res.writeHead(200,{"content-type":mime[path.extname(file)]||"application/octet-stream","cache-control":"no-store"});res.end(body);}catch{return json(res,404,{error:"Recurso no encontrado"});}
 });

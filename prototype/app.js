@@ -72,10 +72,13 @@
     document.getElementById("detailPriceBadge").textContent = "EOD REAL · IEX";
     setDetailMeta("Fuente: Alpaca · Feed IEX (no consolidado) · Cierre observado: " + nvdaData.observedAt + " · Consultado: " + new Date(nvdaData.fetchedAt).toLocaleString("es-ES") + " · " + nvdaData.freshnessLabel + " · Calidad: válida · " + nvdaData.quality.bars + " barras");
     setIndicator("#detailRsi", nvdaData.indicators.rsi14.toFixed(1).replace(".", ","));
+    setIndicator("#detailRsiFoot", nvdaData.indicators.rsi14 >= 70 ? "Zona de sobrecompra" : nvdaData.indicators.rsi14 <= 30 ? "Zona de sobreventa" : "Zona neutral");
     setIndicator("#detailSma50", money.format(nvdaData.indicators.sma50));
+    setIndicator("#detailSmaFoot", latest.close >= nvdaData.indicators.sma50 ? "Precio sobre SMA50" : "Precio bajo SMA50");
     setIndicator("#detailAtr", money.format(nvdaData.indicators.atr14));
     setIndicator("#detailVolatility", nvdaData.indicators.volatility20AnnualizedPct.toFixed(1).replace(".", ",") + "%");
     renderChart(nvdaData.bars);
+    document.getElementById("detailDisclaimer").textContent = "NVDA: barras EOD reales de Alpaca IEX e indicadores calculados localmente. No hay señal de compra/venta ni niveles operativos. IEX no representa el volumen consolidado.";
   }
   async function loadNvdaData() {
     if (nvdaData) return nvdaData;
@@ -104,10 +107,17 @@
     document.getElementById("detailChange").textContent = "Variación ilustrativa";
     document.getElementById("detailChange").className = "";
     setDetailMeta("Datos ficticios del prototipo. No utilizar para decisiones de inversión.");
+    document.getElementById("detailDisclaimer").textContent = "Ficha de demostración. Precios, puntuaciones y señales ilustrativos; no utilizar para decisiones de inversión.";
     const eventPanel = document.querySelector("#page-asset-detail > article.panel");
     if (eventPanel) eventPanel.hidden = symbol === "NVDA";
     navigate("asset-detail");
-    if (symbol !== "NVDA") return;
+    if (symbol !== "NVDA") {
+      setIndicator("#detailRsi", "—"); setIndicator("#detailRsiFoot", "Datos demo no calculados");
+      setIndicator("#detailSma50", "—"); setIndicator("#detailSmaFoot", "Datos demo no calculados");
+      setIndicator("#detailAtr", "—"); setIndicator("#detailVolatility", "—");
+      document.querySelectorAll(".detail-chart svg path").forEach(path => path.setAttribute("d", ""));
+      return;
+    }
     if (!nvdaData) {
       document.getElementById("detailPrice").textContent = "—";
       document.getElementById("detailPriceBadge").textContent = "ESPERANDO DATOS REALES";
@@ -117,7 +127,8 @@
       document.querySelector(".detail-score span").textContent = "Sin análisis cuantitativo";
       document.getElementById("detailExplanation").textContent = "Solicitando barras EOD reales de NVDA a Alpaca IEX. Si faltan credenciales o los datos no superan los controles, no se mostrará ningún precio ficticio como real.";
       document.getElementById("detailLevels").hidden = true;
-      setIndicator("#detailRsi", "—"); setIndicator("#detailSma50", "—");
+      setIndicator("#detailRsi", "—"); setIndicator("#detailRsiFoot", "Pendiente");
+      setIndicator("#detailSma50", "—"); setIndicator("#detailSmaFoot", "Pendiente");
       setIndicator("#detailAtr", "—"); setIndicator("#detailVolatility", "—");
       const paths = document.querySelectorAll(".detail-chart svg path");
       paths.forEach(path => path.setAttribute("d", ""));
