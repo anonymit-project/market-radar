@@ -98,7 +98,7 @@ El prototipo `prototype/` solicitado por el usuario es la base visual del produc
 - [x] Adaptador Alpaca IEX para barras diarias de NVDA, con una única petición y sin paginación automática.
 - [x] Normalización OHLCV y validación de orden, duplicados, OHLC, volumen, histórico mínimo y frescura.
 - [x] Cálculo determinista de SMA20/SMA50, RSI14, ATR14, volatilidad anualizada 20d y variación diaria.
-- [x] Servidor local sin persistencia de barras y caché sólo en memoria de 15 minutos.
+- [x] Servidor local sin persistencia de barras y sin caché ni persistencia.
 - [x] Pruebas Node.js sin dependencias para normalización, calidad e indicadores.
 - [ ] Activar la cuenta Paper Only del titular y añadir claves localmente en `.env.local`.
 - [ ] Ejecutar y verificar la consulta real de NVDA en el ordenador del titular.

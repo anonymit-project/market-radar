@@ -73,5 +73,5 @@ Se ha preparado la conexión de la ficha de **NVDA** a Alpaca Market Data API (E
 - Fuente y condiciones: [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 - Configuración y ejecución: [prototype/README.md](prototype/README.md).
 - Pruebas: `node --test tests/alpaca-market-data.test.mjs`.
-- El servidor escucha sólo en `127.0.0.1`; barras en memoria, sin almacenamiento ni publicación.
+- El servidor escucha sólo en `127.0.0.1`; barras en memoria durante la respuesta, sin caché ni almacenamiento persistente ni publicación.
 - La primera consulta real requiere claves Paper aportadas localmente por el titular. El resto de activos y vistas continúan siendo demo.

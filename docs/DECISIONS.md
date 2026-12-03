@@ -401,7 +401,7 @@ Registro: 26-11-2026.
 
 - **Aprobada para piloto privado:** Alpaca Trading API / Market Data API, feed `iex`, barras diarias de NVDA.
 - **Plan:** Basic gratuito asociado a una cuenta Paper Only; Alpaca documenta que Paper Only es global y gratuito. No se requiere operar ni depositar fondos. No se autoriza ninguna activación de plan de pago; si el alta exige tarjeta, depósito o compromiso económico, detenerse.
-- **Cuota:** Basic indica 200 llamadas históricas/minuto. La aplicación hace una petición por consulta de NVDA, sin paginación ni polling, y cachea 15 minutos en memoria.
+- **Cuota:** Basic indica 200 llamadas históricas/minuto. La aplicación hace una petición por consulta de NVDA, sin paginación ni polling, y no mantiene caché ni persistencia.
 - **Calidad/alcance:** IEX es un único venue y representa aproximadamente el 2,5 % del volumen estadounidense; no es SIP ni volumen consolidado. Se etiqueta siempre como IEX. Barras ajustadas por splits, no dividendos.
 - **Términos y retención:** uso individual/no profesional del titular, sin redistribución. Las claves no llegan al navegador ni a GitHub. Las barras no se almacenan en disco ni se envían a IA; el servidor local las mantiene en memoria durante 15 minutos.
 - **No aprobados:** Alpha Vantage (ambigüedad/alcance de uso personal y 25 llamadas diarias) y FMP Basic (restricciones a archivo/almacenamiento y condiciones específicas de IA incompatibles con el ledger de datos brutos).

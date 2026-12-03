@@ -57,7 +57,7 @@ Desde la raíz del repositorio:
 node scripts/market-radar-server.mjs
 ```
 
-Abrir `http://127.0.0.1:8787`, entrar en Universo de activos y seleccionar NVDA. La consulta se realiza al abrir esa ficha. El servidor escucha sólo en localhost, mantiene caché en memoria 15 minutos y no escribe barras ni claves a disco. El feed IEX es parcial, no consolidado. Si faltan credenciales o los datos no superan los controles, la ficha se abstiene.
+Abrir `http://127.0.0.1:8787`, entrar en Universo de activos y seleccionar NVDA. La consulta se realiza al abrir esa ficha. El servidor escucha sólo en localhost, no mantiene caché ni escribe barras ni claves a disco. El feed IEX es parcial, no consolidado. Si faltan credenciales o los datos no superan los controles, la ficha se abstiene.
 
 ### Pruebas
 

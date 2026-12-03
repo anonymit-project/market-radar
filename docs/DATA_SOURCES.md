@@ -989,7 +989,7 @@ Informe: [EUROPEAN_LSEG_CBOE_SIX_RESEARCH_2026-12-02.md](EUROPEAN_LSEG_CBOE_SIX_
 **Estado:** integración preparada; la primera consulta real queda pendiente de las claves Paper aportadas localmente por el titular. No se han creado cuentas, usado claves ni consumido cuota durante esta sesión.
 
 - **Cuenta:** Paper Only gratuita; Alpaca documenta que cualquier persona globalmente puede abrirla con email. No hace falta operar ni depositar fondos. Si el alta solicita tarjeta, depósito o compromiso de pago, cancelar.
-- **Cuota:** Basic documenta 200 llamadas históricas/minuto. La aplicación hace una petición por consulta, sin paginación/reintentos automáticos; caché sólo en memoria 15 minutos.
+- **Cuota:** Basic documenta 200 llamadas históricas/minuto. La aplicación hace una petición por consulta, sin paginación/reintentos automáticos; sin caché ni persistencia.
 - **Endpoint:** `GET https://data.alpaca.markets/v2/stocks/NVDA/bars`, `timeframe=1Day`, `feed=iex`, `adjustment=split`.
 - **Uso/retención:** uso individual/no profesional del titular, sin redistribución ni publicación. Barras sólo en memoria del servidor local en `127.0.0.1`; no se escriben a disco ni se envían a IA. La caché desaparece al cerrar el proceso.
 - **Calidad:** IEX es un solo venue, no SIP consolidado; aproximadamente 2,5 % del volumen USA. No presentar su volumen como total de mercado. Los ajustes son por splits, no dividendos.
