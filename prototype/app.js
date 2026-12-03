@@ -97,6 +97,7 @@
     document.getElementById("detailName").textContent = asset.name;
     document.getElementById("detailSub").textContent = asset.sub;
     document.getElementById("detailScore").textContent = asset.score;
+    document.querySelector(".detail-score span").textContent = "/100 · Calidad ilustrativa";
     document.getElementById("detailSignal").textContent = asset.signal;
     document.getElementById("detailExplanation").textContent = asset.explanation;
     const signal = document.getElementById("detailSignal");
