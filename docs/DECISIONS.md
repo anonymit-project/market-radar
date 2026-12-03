@@ -1,3 +1,11 @@
+> **Decisión vigente añadida el 03-12-2026 — prevalece sobre restricciones históricas incompatibles:** el usuario autoriza avanzar con datos reales y consumir APIs/servicios exclusivamente cuando el uso sea completamente gratuito. Coste máximo absoluto: 0 €. No tarjetas, trials que puedan convertirse en pago, cargos automáticos, planes de pago ni cuotas de pago. La autorización no incluye crear cuentas en nombre del usuario, contactar proveedores ni compartir credenciales. Mantener el producto para un único usuario privado.
+>
+> Se cambia la prioridad: construir una versión funcional sobre el prototipo existente. No esperar a cerrar la cobertura europea completa. Empezar con pocos activos reales, idealmente USA EOD, y añadir Europa por mercados sólo cuando haya fuente gratuita técnicamente apta y con términos compatibles. La IA interpretará noticias/resultados y explicará catalizadores; los precios y niveles procederán de datos observados y reglas deterministas. Cada señal incluirá rango de entrada, máximo aceptable, objetivo, invalidación, horizonte, evidencia y opción de abstención.
+>
+> La investigación europea masiva queda pausada. Los informes existentes se conservan como histórico y se consultan sólo para resolver una integración concreta. El prototipo `prototype/` fue solicitado por el usuario y es la base visual del producto.
+
+---
+
 # Decisions Log
 
 ## Confirmadas
