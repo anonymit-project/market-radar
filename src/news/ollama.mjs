@@ -111,7 +111,7 @@ export function applyNewsRiskGate(signal, newsContext, symbol) {
     Array.isArray(item.primarySourceFor) &&
     item.primarySourceFor.includes(symbol)
   );
-  if (relevant.length && signal.status !== "abstain") {
+  if (relevant.length) {
     return {
       ...signal, status: "avoid", label: "Evitar", levels: null, newsStatus: "risk_block",
       reasons: [...(signal.reasons || []), "Compra bloqueada / señal activa invalidada por catalizador negativo material de fuente primaria: " + relevant.map(item => item.factSummary).join("; ")]
