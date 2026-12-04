@@ -31,11 +31,11 @@ test("SEC returns recent material filings as primary metadata only", async () =>
       return new Response(JSON.stringify(payload), { status: 200 });
     }
   });
-  assert.equal(calls, 5);
+  assert.equal(calls, 10);
   assert.equal(result.status, "ready");
   assert.equal(result.filings.length, 5);
   assert.equal(result.filings[0].sourceType, "sec_primary_filing");
   assert.deepEqual(result.filings[0].primarySourceFor, ["NVDA"]);
   assert.match(result.filings[0].url, /sec\.gov\/Archives\/edgar\/data/);
-  assert.equal("content" in result.filings[0], false);
+  assert.equal(result.filings[0].sourceText.includes("Revenue increased."), true);
 });
