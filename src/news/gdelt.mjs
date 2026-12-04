@@ -60,8 +60,8 @@ export async function fetchGdeltNews({ fetchImpl = fetch, now = new Date(), endp
   for (const raw of Array.isArray(payload.articles) ? payload.articles : []) {
     const title = String(raw.title || "").trim();
     const articleUrl = String(raw.url || "").trim();
-    const publishedAt = parseSeenDate(raw.seendate);
-    if (!title || !articleUrl || !publishedAt || publishedAt.getTime() > now.getTime() || publishedAt.getTime() < cutoff) continue;
+    const seenAt = parseSeenDate(raw.seendate);
+    if (!title || !articleUrl || !seenAt || seenAt.getTime() > now.getTime() || seenAt.getTime() < cutoff) continue;
     let parsed;
     try { parsed = new URL(articleUrl); } catch { continue; }
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") continue;
@@ -74,7 +74,7 @@ export async function fetchGdeltNews({ fetchImpl = fetch, now = new Date(), endp
     const primarySymbols = related.filter(asset => asset.primaryDomains.includes(domain)).map(asset => asset.symbol);
     articles.push({
       id: "gdelt-" + articles.length, title, url: articleUrl, domain,
-      publishedAt: publishedAt.toISOString(), language: String(raw.language || ""),
+      seenAt: seenAt.toISOString(), language: String(raw.language || ""),
       sourceCountry: String(raw.sourcecountry || ""), symbols: related.map(asset => asset.symbol),
       primarySourceFor: primarySymbols, sourceType: primarySymbols.length ? "potential_primary" : "secondary_or_unknown"
     });
