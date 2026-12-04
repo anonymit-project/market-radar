@@ -10,9 +10,9 @@ const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 function extractExcerpt(html) {
   return String(html || "")
-    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
-    .replace(/<!--[\\s\\S]*?-->/g, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&")
@@ -20,9 +20,9 @@ function extractExcerpt(html) {
     .replace(/&gt;/gi, ">")
     .replace(/&quot;/gi, '"')
     .replace(/&#39;/gi, "'")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim()
-    .slice(0, 5000);
+    .slice(0, 3000);
 }
 
 export async function fetchSecFilings({ userAgent = process.env.SEC_USER_AGENT, fetchImpl = fetch, now = new Date(), timeoutMs = 10000 } = {}) {
@@ -32,7 +32,10 @@ export async function fetchSecFilings({ userAgent = process.env.SEC_USER_AGENT, 
   const cutoff = now.getTime() - MAX_AGE_MS;
   const filings = [];
   const failures = [];
+  let requests = 0;
+  const pace = async () => { if (requests++ > 0) await new Promise(resolve => setTimeout(resolve, 125)); };
   for (const issuer of ISSUERS) {
+    await pace();
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     let response;
@@ -68,6 +71,7 @@ export async function fetchSecFilings({ userAgent = process.env.SEC_USER_AGENT, 
       if (Number.isNaN(date.getTime()) || date.getTime() > now.getTime() || date.getTime() < cutoff) continue;
       const accessionPath = accession.replace(/-/g, "");
       const url = "https://www.sec.gov/Archives/edgar/data/" + Number(issuer.cik) + "/" + accessionPath + "/" + encodeURIComponent(primaryDocument);
+      await pace();
       const documentController = new AbortController();
       const documentTimer = setTimeout(() => documentController.abort(), timeoutMs);
       let documentResponse;
