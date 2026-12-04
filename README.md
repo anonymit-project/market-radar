@@ -25,13 +25,13 @@ Radar privado de oportunidades de inversión para un único usuario. La interfaz
 - Ledger local `data/radar-history.json`, ignorado por Git: registra señales y retornos porcentuales observados; no persiste barras OHLCV.
 - Seguimiento de objetivos/invalidación y evaluaciones a 1/5/10/30/90 sesiones, siempre que el servidor permanezca encendido y observe cada sesión.
 - La interfaz muestra datos reales del universo piloto y elimina las tarjetas ficticias del radar/histórico.
-- **Pendiente:** IA de noticias, benchmark, backtesting histórico serio, alertas externas y automatización cuando el ordenador está apagado.
+- **Noticias/IA (integración inicial):** GDELT descubre titulares recientes y Ollama local los clasifica con JSON Schema; sólo se envían titulares y metadatos, nunca el texto completo. La IA no crea compras ni precios. Si no hay noticias/modelo, bloquea nuevas compras; un riesgo negativo sólo invalida señales si el modelo lo atribuye con alta confianza a una fuente primaria potencial del emisor. Esta capa aún no está validada.
 
-El feed IEX no es consolidado. Las señales actuales son experimentales y no deben tratarse como recomendaciones fiables hasta superar validación fuera de muestra.
+El feed IEX no es consolidado. Las señales actuales son experimentales y no deben tratarse como recomendaciones fiables hasta superar validación fuera de muestra. La clasificación de titulares por el modelo local tampoco equivale a verificación factual.
 
 ## Arranque local
 
-Requisitos: Node.js 18+ y claves Paper de Alpaca en `.env.local` (nunca compartirlas ni subirlas).
+Requisitos: Node.js 18+, claves Paper de Alpaca en `.env.local` (nunca compartirlas ni subirlas) y Ollama instalado localmente con el modelo `qwen2.5:3b` descargado. No se descarga automáticamente; si falta, el radar se abstiene de emitir compras. Puedes cambiarlo con `OLLAMA_MODEL`.
 
 Desde la raíz del repositorio:
 
