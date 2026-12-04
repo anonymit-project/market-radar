@@ -122,6 +122,11 @@ async function fetchBars() {
 
 async function runRadarScan() {
   const { payload, end } = await fetchBars();
+  // One bounded GDELT request per EOD scan; articles and model output stay in memory only.
+  const discoveredNews = await fetchGdeltNews();
+  const analyzedNews = discoveredNews.status === "ready" && discoveredNews.articles.length
+    ? await analyzeNewsWithOllama({ articles: discoveredNews.articles })
+    : { status: discoveredNews.status === "ready" ? "no_articles" : "unavailable", analyses: [], error: discoveredNews.error };
   const snapshots = [];
   const failures = [];
   for (const asset of UNIVERSE) {
