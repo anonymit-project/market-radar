@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <title>Market Radar — Demo visual</title>
+  <title>Market Radar — Radar EOD</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="demo-ribbon"><span class="pulse"></span> PROTOTIPO HÍBRIDO <b>· NVDA: EOD REAL IEX SI SE CONFIGURA · RESTO: DEMO</b></div>
+  <div class="demo-ribbon"><span class="pulse"></span> RADAR EOD · CARGANDO DATOS REALES IEX</div>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#" aria-label="Market Radar inicio">
@@ -17,15 +17,15 @@
       </a>
       <div class="workspace-label">ESPACIO PERSONAL</div>
       <nav class="side-nav" aria-label="Navegación principal">
-        <button class="nav-item active" data-page="radar"><span class="nav-icon">◎</span> Radar de oportunidades <em class="nav-count">4</em></button>
+        <button class="nav-item active" data-page="radar"><span class="nav-icon">◎</span> Radar de oportunidades</button>
         <button class="nav-item" data-page="history"><span class="nav-icon">◷</span> Histórico de señales</button>
         <button class="nav-item" data-page="assets"><span class="nav-icon">⌕</span> Universo de activos</button>
-        <button class="nav-item" data-page="news"><span class="nav-icon">◷</span> Noticias y alertas <em class="nav-count muted">3</em></button>
+        <button class="nav-item" data-page="news" hidden><span class="nav-icon">◷</span> Noticias y alertas</button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="market-status"><span class="status-dot"></span><span><b>Mercado USA</b><small>Sesión simulada · Abierta</small></span></div>
+        <div class="market-status"><span class="status-dot"></span><span><b>Mercado USA</b><small>Datos EOD · Feed IEX</small></span></div>
         <div class="profile"><div class="avatar">CR</div><span><b>Mi espacio</b><small>Cuenta personal</small></span><span class="profile-dots">···</span></div>
-        <p class="sidebar-disclaimer">Prototipo de diseño. No contiene datos de mercado ni recomendaciones reales.</p>
+        <p class="sidebar-disclaimer">Señales experimentales basadas en cierres EOD. Sin ejecución de órdenes.</p>
       </div>
     </aside>
 
@@ -33,7 +33,7 @@
       <header class="topbar">
         <button class="mobile-menu" id="menuToggle" aria-label="Abrir menú">☰</button>
         <div class="breadcrumb"><span>Market Radar</span><b>/</b><strong id="breadcrumbCurrent">Radar de oportunidades</strong></div>
-        <div class="top-actions"><span class="demo-chip">DEMO</span><button class="icon-button" data-page="news" aria-label="Notificaciones">♧<i></i></button><div class="top-avatar">CR</div></div>
+        <div class="top-actions"><span class="demo-chip">EOD REAL</span><button class="icon-button" data-page="news" aria-label="Notificaciones">♧<i></i></button><div class="top-avatar">CR</div></div>
       </header>
 
       <div class="page-wrap">
@@ -42,7 +42,7 @@
           <div class="scan-scope"><div><b>Universo real conectado</b><span>EE. UU. · Acciones · Datos EOD</span></div><p>La cobertura es deliberadamente pequeña mientras validamos la calidad de las señales. Los activos sin datos reales no aparecen como oportunidades.</p><em>COBERTURA PILOTO</em></div>
           <div class="filter-row"><div class="filter-pills"><button class="filter active" data-signal-filter="all">Todas</button><button class="filter" data-signal-filter="buy">Compra</button><button class="filter" data-signal-filter="wait">Esperar</button><button class="filter" data-signal-filter="avoid">Evitar</button></div><div class="select-like" id="radarUpdatedAt">Pendiente de actualización</div></div>
           <div class="radar-cards" id="radarCards"><article class="panel radar-card"><div class="radar-card-top"><div class="asset-heading"><span class="asset-logo logo-nvda">N</span><span><b>NVIDIA</b><small>NVDA · NASDAQ · USD</small></span></div><span class="signal-tag neutral">Cargando datos reales</span></div><p>El radar está consultando el último cierre disponible. No se mostrarán señales hasta validar los datos.</p></article></div>
-          <div class="bottom-disclaimer">Motor técnico experimental v0.1. La puntuación mide cumplimiento de reglas, no probabilidad de beneficio. Sólo genera candidatos; no hay estrategia validada ni ejecución de órdenes.</div>
+          <div class="bottom-disclaimer">Señales técnicas experimentales. El radar no incorpora todavía interpretación de noticias ni estrategia validada; no ejecutar operaciones basándose únicamente en estas señales.</div>
         </section>
 
         <section class="page" id="page-history">
