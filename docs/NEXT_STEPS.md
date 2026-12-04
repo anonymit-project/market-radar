@@ -50,7 +50,7 @@ La IA interpretará noticias/resultados y aportará contexto, pero los precios y
 - [x] Integración Ollama local mediante JSON Schema y validación adicional en código; modelo por defecto `qwen2.5:3b`, sin descarga automática.
 - [x] Extraer símbolo, resumen, sentimiento, tipo de catalizador, materialidad, horizonte, confianza, fecha del hecho si aparece explícita, rumores, necesidad de confirmación primaria y riesgos.
 - [x] Deduplicación por URL, filtrado temporal y clasificación de dominios primarios potenciales.
-- [x] Las noticias positivas nunca activan compra; un riesgo negativo material de dominio primario potencial puede bloquear compra o invalidar una señal activa.
+- [x] Las noticias positivas nunca activan compra; BUY exige evidencia primaria del mismo emisor (confianza ≥0,65, sin rumor ni confirmación pendiente). Riesgo negativo alto ≥0,8 invalida señal activa; negativo alto con confianza menor bloquea nuevas compras.
 - [x] Si GDELT/Ollama falla o no hay noticias asociadas al activo, las compras técnicas quedan degradadas a ESPERAR.
 - [ ] Configurar `SEC_USER_AGENT` local con identificador y correo propio; sin ello SEC se omite.
 - [ ] Instalar Ollama y descargar el modelo en el ordenador del usuario; comprobar rendimiento real y calidad en español/inglés.
