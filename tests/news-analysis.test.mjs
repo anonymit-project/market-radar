@@ -51,6 +51,8 @@ test("news cannot create a BUY and unavailable news downgrades technical BUY", (
   assert.equal(negative.levels, null);
   const activeRisk = applyNewsRiskGate({ ...buy, status: "wait" }, { status: "ready", analyses: [{ symbol: "NVDA", sentiment: "negative", materiality: "high", confidence: 0.91, rumorOrUnconfirmed: false, requiresPrimaryConfirmation: false, sourceType: "potential_primary", primarySourceFor: ["NVDA"], factSummary: "Guidance cut" }] }, "NVDA");
   assert.equal(activeRisk.status, "avoid");
-  const positive = applyNewsRiskGate({ ...buy, status: "wait", label: "Esperar" }, { status: "ready", analyses: [{ symbol: "NVDA", sentiment: "positive" }] });
-  assert.equal(positive.status, "wait");
+  const unconfirmed = applyNewsRiskGate(buy, { status: "ready", analyses: [{ symbol: "NVDA", sentiment: "positive", confidence: 0.95, rumorOrUnconfirmed: false, requiresPrimaryConfirmation: true, sourceType: "secondary_or_unknown", primarySourceFor: [] }] }, "NVDA");
+  assert.equal(unconfirmed.status, "wait");
+  const primaryPositive = applyNewsRiskGate(buy, { status: "ready", analyses: [{ symbol: "NVDA", sentiment: "positive", confidence: 0.8, rumorOrUnconfirmed: false, requiresPrimaryConfirmation: false, sourceType: "sec_primary_filing", primarySourceFor: ["NVDA"] }] }, "NVDA");
+  assert.equal(primaryPositive.status, "buy");
 });
