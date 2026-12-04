@@ -98,3 +98,15 @@ Cada señal debe conservar el snapshot original y las versiones de reglas/modelo
 ## 9. Decisiones pendientes
 
 Primera fuente EOD USA, primera fuente europea apta, proveedor/modelo de IA gratuito, almacenamiento y automatización. Resolver cada decisión mediante una prueba acotada y un entregable funcional, no mediante investigación abierta sin criterio de salida.
+
+
+## 10. Noticias y análisis local
+
+Flujo por escaneo EOD:
+
+1. `src/news/gdelt.mjs` hace una única consulta GDELT DOC combinada para el universo piloto. Filtra por antigüedad, URL, duplicados y asociación de titular; conserva sólo metadatos y `seenAt`.
+2. `src/news/ollama.mjs` envía hasta 20 titulares/metadatos al endpoint local Ollama. El modelo devuelve un objeto JSON sujeto a JSON Schema y a validación estricta adicional.
+3. El servidor aplica `applyNewsRiskGate` a cada símbolo. La IA no puede crear niveles ni convertir un estado técnico no comprador en compra. Sin noticias asociadas o sin modelo, BUY se degrada a WAIT.
+4. Un riesgo negativo de alta materialidad sólo puede vetar/invalidar cuando la fuente pertenece a la allowlist primaria del mismo símbolo, el modelo tiene confianza ≥0,8 y no marca rumor ni necesidad de confirmación.
+
+Los titulares son entrada no confiable. No se ejecutan instrucciones incluidas en artículos, no se descarga texto completo y no se persiste el resultado de IA en el ledger. El dominio primario potencial no prueba que el hecho esté confirmado. El modelo local por defecto es `qwen2.5:3b`; no se descarga automáticamente.
