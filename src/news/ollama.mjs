@@ -102,7 +102,7 @@ export function applyNewsRiskGate(signal, newsContext) {
   if (newsContext?.status !== "ready" || !Array.isArray(newsContext.analyses) || newsContext.analyses.length === 0) {
     return { ...signal, status: "wait", label: "Esperar", levels: null, newsStatus: newsContext?.status || "unavailable", reasons: [...signal.reasons, "Compra bloqueada: análisis de noticias no disponible o sin evidencia reciente"] };
   }
-  const relevant = newsContext.analyses.filter(item => item.symbol && item.sentiment === "negative" && item.materiality === "high" && item.confidence >= 0.8 && !item.rumorOrUnconfirmed);
+  const relevant = newsContext.analyses.filter(item => item.symbol && item.sentiment === "negative" && item.materiality === "high" && item.confidence >= 0.8 && !item.rumorOrUnconfirmed && !item.requiresPrimaryConfirmation && item.sourceType === "potential_primary");
   if (relevant.length) {
     return { ...signal, status: "avoid", label: "Evitar", levels: null, newsStatus: "risk_block", reasons: [...signal.reasons, "Compra bloqueada por catalizador negativo material: " + relevant.map(item => item.factSummary).join("; ")] };
   }
