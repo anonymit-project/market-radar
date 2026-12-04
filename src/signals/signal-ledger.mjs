@@ -36,22 +36,26 @@ export async function recordRadarSnapshot(file, snapshot) {
   if (observations.at(-1)?.date !== observedAt) observations.push(point);
   state.observations[symbol] = observations;
 
-  const active = state.active[symbol];
-  if (active && observations.length) {
-    const sinceEntry = observations.filter(item => item.date > active.signalDate);
-    const latest = sinceEntry.at(-1);
-    if (latest) {
-      for (const horizon of HORIZONS) {
-        const existing = state.evaluations.some(item => item.eventId === active.eventId && item.horizon === horizon);
-        if (!existing && sinceEntry.length >= horizon) {
-          const close = sinceEntry[horizon - 1].close;
-          state.evaluations.push({
-            eventId: active.eventId, symbol, horizon, evaluatedAt: sinceEntry[horizon - 1].date,
-            referencePrice: active.referencePrice, observedPrice: close,
-            returnPct: Number(((close / active.referencePrice - 1) * 100).toFixed(2))
-          });
-        }
+  // Evaluate every historical BUY independently, even after its active setup has closed.
+  for (const event of state.events.filter(item => item.symbol === symbol && item.side === "BUY")) {
+    const sinceEntry = observations.filter(item => item.date > event.signalDate);
+    for (const horizon of HORIZONS) {
+      const existing = state.evaluations.some(item => item.eventId === event.id && item.horizon === horizon);
+      if (!existing && sinceEntry.length >= horizon) {
+        const close = sinceEntry[horizon - 1].close;
+        state.evaluations.push({
+          eventId: event.id, symbol, horizon, evaluatedAt: sinceEntry[horizon - 1].date,
+          referencePrice: event.referencePrice, observedPrice: close,
+          returnPct: Number(((close / event.referencePrice - 1) * 100).toFixed(2))
+        });
       }
+    }
+  }
+
+  const active = state.active[symbol];
+  if (active) {
+    const latest = observations.filter(item => item.date > active.signalDate).at(-1);
+    if (latest) {
       let exit = null;
       // If both target and stop occur in one daily candle, assume the stop happened first.
       if (latest.low <= active.stopPrice) exit = { reason: "stop", price: active.stopPrice };
@@ -81,7 +85,7 @@ export async function recordRadarSnapshot(file, snapshot) {
       };
       state.events.push(event);
       state.active[symbol] = {
-        eventId: id, signalDate: observedAt, referencePrice: signal.observedPrice,
+        eventId: id, signalDate: observedAt, referencePrice: signal.observedPrice, limitPrice: signal.levels.maxEntry,
         targetPrice: signal.levels.target, stopPrice: signal.levels.invalidation
       };
     }
