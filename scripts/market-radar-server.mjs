@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { normalizeAlpacaBars, validateBars, calculateIndicators } from "../src/market-data/alpaca.mjs";
+import { evaluateTechnicalSignal } from "../src/signals/technical-engine.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../prototype");
 const PORT = Number(process.env.PORT || 8787);
@@ -127,6 +128,7 @@ async function getNvdaSnapshot() {
     freshnessLabel: ageDays === 0 ? "Último cierre disponible" : "Cierre de hace " + ageDays + " días naturales",
     quality: { status: "valid", issues: [], bars: bars.length },
     indicators: calculateIndicators(bars),
+    signal: evaluateTechnicalSignal({ bars, indicators: calculateIndicators(bars), quality: { status: "valid" }, provider: "Alpaca", feed: "IEX", observedAt: last.date }),
     bars
   };
 }
