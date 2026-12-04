@@ -114,6 +114,8 @@ async function getNvdaSnapshot() {
   }
 
   const last = bars.at(-1);
+  const indicators = calculateIndicators(bars);
+  const signal = evaluateTechnicalSignal({ bars, indicators, quality: { status: "valid" }, provider: "Alpaca", feed: "IEX", observedAt: last.date });
   const ageDays = Math.max(0, Math.floor((Date.parse(end + "T00:00:00Z") - Date.parse(last.date + "T00:00:00Z")) / 86400000));
   return {
     symbol: "NVDA",
@@ -127,8 +129,8 @@ async function getNvdaSnapshot() {
     freshnessDays: ageDays,
     freshnessLabel: ageDays === 0 ? "Último cierre disponible" : "Cierre de hace " + ageDays + " días naturales",
     quality: { status: "valid", issues: [], bars: bars.length },
-    indicators: calculateIndicators(bars),
-    signal: evaluateTechnicalSignal({ bars, indicators: calculateIndicators(bars), quality: { status: "valid" }, provider: "Alpaca", feed: "IEX", observedAt: last.date }),
+    indicators,
+    signal,
     bars
   };
 }
