@@ -49,7 +49,7 @@ function validAnalysis(item, article) {
 
 export async function analyzeNewsWithOllama({ articles, model = process.env.OLLAMA_MODEL || "qwen2.5:3b", fetchImpl = fetch, endpoint = DEFAULT_URL, timeoutMs = 45000 } = {}) {
   if (!Array.isArray(articles) || articles.length === 0) return { status: "no_articles", analyses: [], model };
-  const batch = articles.slice(0, 20).map(article => ({ id: article.id, title: article.title, publishedAt: article.publishedAt, domain: article.domain, symbols: article.symbols, sourceType: article.sourceType }));
+  const batch = articles.slice(0, 20).map(article => ({ id: article.id, title: article.title, seenAt: article.seenAt, domain: article.domain, symbols: article.symbols, primarySourceFor: article.primarySourceFor, sourceType: article.sourceType }));
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   let response;
