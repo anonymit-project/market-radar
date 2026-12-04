@@ -124,6 +124,7 @@ export function applyNewsRiskGate(signal, newsContext, symbol) {
   const assetAnalyses = analyses.filter(item => item.symbol === symbol);
   const reliablePrimaryContext = assetAnalyses.some(item =>
     item.confidence >= 0.65 &&
+    !(item.sentiment === "negative" && item.materiality === "high") &&
     !item.rumorOrUnconfirmed &&
     !item.requiresPrimaryConfirmation &&
     ["potential_primary", "sec_primary_filing"].includes(item.sourceType) &&
