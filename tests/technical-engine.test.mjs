@@ -22,7 +22,7 @@ test("espera si el precio supera el máximo aceptable",()=>{
  assert.ok(extended.reasons.some(reason=>reason.includes("no perseguir")));
 });
 test("evita si tendencia y momentum son débiles",()=>{
- const result=evaluateTechnicalSignal({bars:setupBars,indicators:{sma20:110,sma50:120,rsi14:39,atr14:4},quality});
+ const result=evaluateTechnicalSignal({bars:[...setupBars.slice(0,-1),{...setupBars.at(-1),close:100}],indicators:{sma20:110,sma50:120,rsi14:39,atr14:4},quality});
  assert.equal(result.status,"avoid");
  assert.equal(result.levels,null);
 });
