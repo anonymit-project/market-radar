@@ -29,25 +29,28 @@ La IA interpretará noticias/resultados y aportará contexto, pero los precios y
 - Los retornos forward se miden desde el cierre observado al emitir la señal; no equivalen a rentabilidad ejecutable ni garantizan que una orden limitada se hubiera llenado.
 - El histórico avanza sólo cuando el servidor consulta y observa una nueva sesión. Si el ordenador está apagado o el proceso se detiene, se pierden observaciones de esos días.
 - Alpaca IEX es un feed parcial, no el volumen consolidado.
-- Todavía no hay interpretación de noticias con IA, benchmark, alertas Telegram/email ni ejecución en la nube.
+- La capa GDELT/Ollama está integrada en código, pero no se ha ejecutado localmente ni validado semánticamente. Sólo interpreta titulares; no lee el contenido de noticias, filings ni comunicados.
+- No hay benchmark, alertas Telegram/email ni ejecución en la nube.
 - El motor actual es técnico; no presentar sus señales como fiables hasta completar validación y análisis de eventos.
 
 ## Próximos hitos
 
 ### 1. Verificación de la integración
-- [ ] Ejecutar `node --test` con los nuevos tests de ledger.
+- [ ] Ejecutar `node --test` con todos los tests, incluidos los nuevos de noticias.
 - [ ] Arrancar el servidor y comprobar que el endpoint `/api/radar` devuelve datos de los cinco símbolos.
 - [ ] Revisar el ledger generado localmente, sin subirlo al repositorio.
 - [ ] Confirmar los términos aplicables de Alpaca para automatización y conservación de derivados.
+- [ ] Probar GDELT y Ollama desde el ordenador local, sin compartir claves ni datos.
 
 ### 2. Inteligencia de noticias con IA local gratuita
-- [ ] Fuente de descubrimiento: GDELT y fuentes primarias públicas, sin scrapear texto protegido.
-- [ ] Evaluar un modelo local gratuito (p. ej. Ollama) sin depender de un endpoint con facturación o tarjeta.
-- [ ] Extraer JSON validado: empresa/ticker, fecha del hecho y publicación, hecho confirmado, catalizador/riesgo, dirección, horizonte, materialidad, confianza, fuente y URL.
-- [ ] Separar noticia original, hecho verificado e interpretación del modelo.
-- [ ] Deduplicar y detectar noticias antiguas, rumores, artículos sindicados y relaciones indirectas.
-- [ ] Una noticia positiva no puede activar compra por sí sola; un evento material negativo puede bloquear una compra o cerrar una señal.
-- [ ] Si el modelo local no está disponible o no supera controles, marcar contexto de noticias como no disponible y no inventar una lectura.
+- [x] Fuente de descubrimiento inicial: GDELT DOC 2.0, una consulta combinada por escaneo, máximo 50 resultados, ventana 7 días y sin reintentos ante 429.
+- [x] Integración Ollama local mediante JSON Schema y validación adicional en código; modelo por defecto `qwen2.5:3b`, sin descarga automática.
+- [x] Extraer símbolo, resumen, sentimiento, tipo de catalizador, materialidad, horizonte, confianza, fecha del hecho si aparece explícita, rumores, necesidad de confirmación primaria y riesgos.
+- [x] Deduplicación por URL, filtrado temporal y clasificación de dominios primarios potenciales.
+- [x] Las noticias positivas nunca activan compra; un riesgo negativo material de dominio primario potencial puede bloquear compra o invalidar una señal activa.
+- [x] Si GDELT/Ollama falla o no hay noticias asociadas al activo, las compras técnicas quedan degradadas a ESPERAR.
+- [ ] Instalar Ollama y descargar el modelo en el ordenador del usuario; comprobar rendimiento real y calidad en español/inglés.
+- [ ] Verificar hechos en documentos primarios completos; por ahora se analizan titulares/metadatos, no el contenido de filings o comunicados.
 
 ### 3. Motor combinado y validación
 - [ ] Versionar la estrategia combinada técnico + eventos.
