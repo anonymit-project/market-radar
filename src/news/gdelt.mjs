@@ -15,7 +15,8 @@ function parseSeenDate(value) {
   if (!match) return null;
   const [, y, mo, d, h, mi, s] = match;
   const date = new Date(Date.UTC(+y, +mo - 1, +d, +h, +mi, +s));
-  return Number.isNaN(date.getTime()) ? null : date;
+  if (Number.isNaN(date.getTime()) || date.getUTCFullYear() !== +y || date.getUTCMonth() !== +mo - 1 || date.getUTCDate() !== +d || date.getUTCHours() !== +h || date.getUTCMinutes() !== +mi || date.getUTCSeconds() !== +s) return null;
+  return date;
 }
 
 function cleanDomain(value) {
@@ -58,14 +59,14 @@ export async function fetchGdeltNews({ fetchImpl = fetch, now = new Date(), endp
   const seen = new Set();
   const articles = [];
   for (const raw of Array.isArray(payload.articles) ? payload.articles : []) {
-    const title = String(raw.title || "").trim();
+    const title = String(raw.title || "").trim().slice(0, 500);
     const articleUrl = String(raw.url || "").trim();
     const seenAt = parseSeenDate(raw.seendate);
     if (!title || !articleUrl || !seenAt || seenAt.getTime() > now.getTime() || seenAt.getTime() < cutoff) continue;
     let parsed;
     try { parsed = new URL(articleUrl); } catch { continue; }
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") continue;
-    const domain = cleanDomain(raw.domain || parsed.hostname);
+    const domain = cleanDomain(parsed.hostname);
     const key = articleUrl.toLowerCase().replace(/[?#].*$/, "") || (title.toLowerCase() + domain);
     if (seen.has(key)) continue;
     seen.add(key);
