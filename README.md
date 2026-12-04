@@ -31,7 +31,7 @@ El feed IEX no es consolidado. Las señales actuales son experimentales y no deb
 
 ## Arranque local
 
-Requisitos: Node.js 18+, claves Paper de Alpaca en `.env.local` (nunca compartirlas ni subirlas) y Ollama instalado localmente con el modelo `qwen2.5:3b` descargado. No se descarga automáticamente; si falta, el radar se abstiene de emitir compras. Puedes cambiarlo con `OLLAMA_MODEL`.
+Requisitos: Node.js 18+, claves Paper de Alpaca en `.env.local` (nunca compartirlas ni subirlas), Ollama local con `qwen2.5:3b` descargado y, opcionalmente, `SEC_USER_AGENT` con un identificador y correo de contacto propio para consultar EDGAR. Si falta `SEC_USER_AGENT`, SEC se omite; GDELT sigue disponible. El modelo no se descarga automáticamente y puede cambiarse con `OLLAMA_MODEL`.
 
 Desde la raíz del repositorio:
 
