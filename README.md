@@ -25,7 +25,7 @@ Radar privado de oportunidades de inversión para un único usuario. La interfaz
 - Ledger local `data/radar-history.json`, ignorado por Git: registra señales y retornos porcentuales observados; no persiste barras OHLCV.
 - Seguimiento de objetivos/invalidación y evaluaciones a 1/5/10/30/90 sesiones, siempre que el servidor permanezca encendido y observe cada sesión.
 - La interfaz muestra datos reales del universo piloto y elimina las tarjetas ficticias del radar/histórico.
-- **Noticias/IA (integración inicial):** GDELT descubre titulares recientes y Ollama local los clasifica con JSON Schema; sólo se envían titulares y metadatos, nunca el texto completo. La IA no crea compras ni precios. Si no hay noticias/modelo, bloquea nuevas compras; un riesgo negativo sólo invalida señales si el modelo lo atribuye con alta confianza a una fuente primaria potencial del emisor. Esta capa aún no está validada.
+- **Noticias/IA (integración inicial):** GDELT descubre titulares recientes y Ollama local los clasifica con JSON Schema; sólo se envían titulares y metadatos, nunca el texto completo. La IA no crea compras ni precios. Si no hay noticias/modelo o falta evidencia primaria reciente (confianza ≥0,65, sin rumor ni confirmación pendiente), bloquea nuevas compras. Un riesgo negativo de alta materialidad sólo invalida señales si supera el umbral alto de confianza y procede de una fuente primaria potencial del mismo emisor. Esta capa aún no está validada.
 
 El feed IEX no es consolidado. Las señales actuales son experimentales y no deben tratarse como recomendaciones fiables hasta superar validación fuera de muestra. La clasificación de titulares por el modelo local tampoco equivale a verificación factual.
 
