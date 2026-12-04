@@ -40,8 +40,7 @@
         const signal = signalFor(item);
         const tag = signal.status === "buy" ? "buy" : ["avoid", "sell"].includes(signal.status) ? "neutral" : "watch";
         const levels = signal.buyPrice ? '<div class="levels"><div><small>COMPRAR HASTA</small><b>' + money(signal.buyPrice) + '</b></div><div><small>VENDER OBJETIVO</small><b>' + money(signal.sellPrice) + '</b></div><div><small>INVALIDACIÓN</small><b>' + money(signal.stopPrice) + '</b></div></div>' : signal.sellPrice ? '<div class="levels"><div><small>VENDER OBJETIVO</small><b>' + money(signal.sellPrice) + '</b></div><div><small>INVALIDACIÓN</small><b>' + money(signal.stopPrice) + '</b></div></div>' : "";
-        const reasons = item.signal.reasons?.slice(0, 2).map(esc).join(" · ") || "Sin condiciones suficientes para emitir señal.";
-        return '<article class="panel radar-card"><div class="radar-card-top"><div class="asset-heading"><span class="asset-logo">' + esc(item.symbol.slice(0, 1)) + '</span><span><b>' + esc(item.name) + '</b><small>' + esc(item.symbol) + ' · ' + esc(item.market) + ' · Alpaca IEX</small></span></div><span class="signal-tag ' + tag + '">' + signal.label + '</span></div><div class="score-line"><div><strong>' + esc(item.signal.score ?? "—") + '</strong><small>/100 reglas</small></div><div class="score-track"><i style="width:' + esc(item.signal.score ?? 0) + '%"></i></div></div><p>' + reasons + '</p>' + levels + '<div class="radar-card-foot"><span>Último cierre: <b>' + esc(item.observedAt) + '</b></span><button class="text-link" data-asset="' + esc(item.symbol) + '">Ver ficha →</button></div></article>';
+        return '<article class="panel radar-card"><div class="radar-card-top"><div class="asset-heading"><span class="asset-logo">' + esc(item.symbol.slice(0, 1)) + '</span><span><b>' + esc(item.name) + '</b><small>' + esc(item.symbol) + ' · ' + esc(item.market) + '</small></span></div><span class="signal-tag ' + tag + '">' + signal.label + '</span></div><div class="levels"><div><small>PRECIO OBSERVADO</small><b>' + money(item.signal.observedPrice) + '</b></div></div>' + levels + '<div class="radar-card-foot"><span>Último cierre: <b>' + esc(item.observedAt) + '</b></span><button class="text-link" data-asset="' + esc(item.symbol) + '">Ver ficha →</button></div></article>';
       }).join("");
     }
     const meta = document.getElementById("radarUpdatedAt");
@@ -74,6 +73,8 @@
     if (performance) performance.hidden = true;
     const ledger = document.querySelector(".history-ledger tbody");
     if (!ledger) return;
+    const header = document.querySelector(".history-ledger thead tr");
+    if (header) header.innerHTML = "<th>FECHA</th><th>ACTIVO</th><th>SEÑAL</th><th>PRECIO REF.</th><th>PRECIO OBJETIVO</th><th>1D</th><th>5D</th><th>10D</th><th>30D</th><th>90D</th>";
     const evaluations = new Map();
     for (const item of state.history.evaluations) {
       if (!evaluations.has(item.eventId)) evaluations.set(item.eventId, {});
@@ -82,8 +83,8 @@
     ledger.innerHTML = state.history.events.length ? state.history.events.map(event => {
       const result = evaluations.get(event.id) || {};
       const date = new Date(event.createdAt).toLocaleString("es-ES");
-      const levels = event.side === "BUY" ? "Compra ≤ " + money(event.limitPrice) + " · Venta " + money(event.targetPrice) : "Venta " + money(event.limitPrice);
-      return '<tr><td>' + esc(date) + '</td><td><b>' + esc(event.symbol) + ' · ' + esc(event.side) + '</b><small>' + esc(event.strategyVersion) + '</small></td><td>' + money(event.referencePrice) + '</td><td><small>' + esc(levels) + '</small></td><td>—</td><td><span class="signal-tag ' + (event.side === "BUY" ? "buy" : "neutral") + '">' + (event.side === "BUY" ? "Registrada" : "Cerrada") + '</span></td>' + [1,5,10,30,90].map(h => '<td>' + (result[h] === undefined ? "Pendiente" : (result[h] > 0 ? "+" : "") + result[h] + "%") + '</td>').join("") + '</tr>';
+      const target = event.side === "BUY" ? money(event.targetPrice) : money(event.limitPrice);
+      return '<tr><td>' + esc(date) + '</td><td><b>' + esc(event.symbol) + '</b></td><td><span class="signal-tag ' + (event.side === "BUY" ? "buy" : "neutral") + '">' + esc(event.side) + '</span></td><td>' + money(event.referencePrice) + '</td><td>' + esc(target) + '</td>' + [1,5,10,30,90].map(h => '<td>' + (result[h] === undefined ? "Pendiente" : (result[h] > 0 ? "+" : "") + result[h] + "%") + '</td>').join("") + '</tr>';
     }).join("") : '<tr><td colspan="11">Todavía no se han generado señales de compra o venta. Las esperas no se registran como operaciones.</td></tr>';
     const badge = document.querySelector("#page-history .page-heading .demo-chip");
     if (badge) badge.textContent = "HISTÓRICO REAL";
@@ -120,6 +121,7 @@
     document.getElementById("detailVolatility").textContent = ind.volatility20AnnualizedPct + "%";
     document.getElementById("detailDisclaimer").textContent = "Señal técnica experimental. No incorpora todavía análisis de noticias ni backtesting validado.";
     document.querySelectorAll("#page-asset-detail > article.panel").forEach(panel => panel.hidden = true);
+    document.querySelector("#page-asset-detail .chart-panel").hidden = true;
     document.querySelector("#page-asset-detail .detail-grid").hidden = false;
     navigate("asset-detail");
   }
