@@ -56,6 +56,7 @@ function marketEndDate() {
   let daysBack = afterClose ? 0 : 1;
   if (weekday === 0) daysBack = 2;
   if (weekday === 6) daysBack = 1;
+  if (weekday === 1 && !afterClose) daysBack = 3;
   today.setUTCDate(today.getUTCDate() - daysBack);
   return today.toISOString().slice(0, 10);
 }
