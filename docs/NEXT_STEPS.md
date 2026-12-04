@@ -81,18 +81,18 @@ El prototipo `prototype/` solicitado por el usuario es la base visual del produc
 - [x] Usuario autoriza avanzar con datos reales y consumo de servicios/APIs únicamente gratuitos.
 - [x] Se confirma coste cero como restricción absoluta, no como preferencia.
 - [x] Investigación de fuentes europeas queda en pausa salvo desbloqueo concreto.
-- [ ] Revisar estructura y comportamiento completo de `prototype/`.
-- [ ] Diseñar el primer vertical slice y elegir la primera fuente gratuita con derechos y cuota verificables.
-- [ ] Implementar el primer activo real de extremo a extremo.
+- [x] Revisar estructura y comportamiento completo de `prototype/`.
+- [x] Diseñar el primer vertical slice con Alpaca IEX para el piloto NVDA.
+- [x] Implementar el primer activo real de extremo a extremo (NVDA).
 - [ ] Actualizar este documento al terminar cada hito, no crear informes de investigación sin entregable funcional.
 
-**Próxima tarea concreta:** el titular configura las claves Paper de Alpaca en `.env.local`, arranca el servidor local y verifica el primer cierre real de NVDA. Después se amplía a MSFT, META y AMZN en una petición agrupada, sin tocar `main`.
+**Próxima tarea concreta:** validar el motor técnico experimental y ejecutar los tests localmente; después, investigar una fuente gratuita apta para ampliar a 3–5 acciones USA. No ampliar tickers usando la fuente actual sin revisar cuotas y términos.
 
 
 
 ## Estado de ejecución — 03-12-2026
 
-### Vertical slice 1 implementado en código (pendiente de activar con claves del titular)
+### Vertical slice 1 implementado y activado por el titular
 
 - [x] Inspección de HTML, CSS, JS y README del prototipo; se conserva la interfaz original.
 - [x] Adaptador Alpaca IEX para barras diarias de NVDA, con una única petición y sin paginación automática.
@@ -100,8 +100,8 @@ El prototipo `prototype/` solicitado por el usuario es la base visual del produc
 - [x] Cálculo determinista de SMA20/SMA50, RSI14, ATR14, volatilidad anualizada 20d y variación diaria.
 - [x] Servidor local sin persistencia de barras y sin caché ni persistencia.
 - [x] Pruebas Node.js sin dependencias para normalización, calidad e indicadores.
-- [ ] Activar la cuenta Paper Only del titular y añadir claves localmente en `.env.local`.
-- [ ] Ejecutar y verificar la consulta real de NVDA en el ordenador del titular.
+- [x] El titular ha activado Alpaca Paper y configurado las claves localmente en `.env.local`.
+- [x] El titular ha confirmado que ve datos reales de NVDA e indicadores en la interfaz.
 
 **Siguiente entregable:** ejecutar las pruebas locales del motor y validar el primer resultado de NVDA con datos reales. Después, revisar un feed gratuito apto para varios tickers y ampliar el universo a 3–5 acciones USA. No añadir IA de noticias hasta disponer de una fuente de eventos con términos y límites compatibles.
 \n\n## Estado de ejecución — 04-12-2026\n\n- [x] Primer motor técnico determinista experimental `technical-v0.1` creado en `src/signals/technical-engine.mjs`.\n- [x] Estados `buy`, `wait`, `avoid` y `abstain`; la puntuación representa cumplimiento de reglas, no probabilidad de éxito.\n- [x] El endpoint local `/api/nvda` incorpora la señal y sus razones; niveles sólo se publican para un candidato de compra.\n- [x] El radar principal deja de presentar las cuatro tarjetas ficticias como oportunidades: muestra sólo NVDA real y permite filtrar el estado.\n- [x] Tests unitarios añadidos en `tests/technical-engine.test.mjs`; pendientes de ejecución local.\n- [ ] Validar la lógica con histórico fuera de muestra y costes realistas antes de considerar cualquier señal operativa.\n- [ ] Añadir más tickers sólo cuando se confirme fuente gratuita, cuota y términos de uso.\n- [ ] Ingerir noticias/resultados y estructurarlos con IA gratuita/local después de validar la fuente.\n
