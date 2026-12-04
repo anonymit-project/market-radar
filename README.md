@@ -47,7 +47,7 @@ Abrir http://127.0.0.1:8787. El servidor realiza un escaneo al arrancar y vuelve
 node --test
 ```
 
-Las pruebas usan datos sintéticos únicamente para verificar el código. No son un backtest ni validan rentabilidad.
+Las pruebas usan datos sintéticos y mocks; no son un backtest ni validan rentabilidad. La suite de 22 tests pasó en un harness Node 22 aislado con los contenidos recuperados de esta rama; falta repetir `node --test` en el checkout local y hacer pruebas de integración con Ollama/SEC/GDELT.
 
 ## Documentación
 
