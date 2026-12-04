@@ -4,7 +4,7 @@ import { evaluateTechnicalSignal } from "../src/signals/technical-engine.mjs";
 
 const bars=Array.from({length:80},(_,i)=>({date:new Date(Date.UTC(2026,0,1+i)).toISOString().slice(0,10),close:100+i,high:102+i,low:99+i}));
 const setupBars=[...bars.slice(0,-1),{...bars.at(-1),close:150,high:152,low:149}];
-const indicators={sma20:150,sma50:140,rsi14:58,atr14:4};
+const indicators={sma20:149,sma50:140,rsi14:58,atr14:4};
 const quality={status:"valid"};
 
 test("emite compra potencial sólo con tendencia, momentum y precio en rango",()=>{
