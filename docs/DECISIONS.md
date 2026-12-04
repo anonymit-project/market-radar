@@ -430,3 +430,13 @@ NVDA, MSFT, META, AMZN y CNI (Canadian National Railway, ticker estadounidense).
 - El motor técnico `technical-v0.1` no está validado con backtesting.
 - La capa de noticias/IA todavía no está implementada.
 - El proceso local debe permanecer encendido para registrar nuevas sesiones. Aún no hay alertas externas ni ejecución en nube.
+
+## Integración inicial de noticias — 04-12-2026
+
+- Se implementa GDELT DOC como descubridor de titulares/metadatos y Ollama local como extractor JSON estructurado.
+- Una petición GDELT por escaneo EOD; sin reintentos, sin descarga de cuerpo completo y sin persistencia de noticias.
+- Modelo provisional `qwen2.5:3b`, configurable, no descargado automáticamente. La calidad del modelo y su rendimiento en el equipo del titular están pendientes.
+- La IA no propone precios, no activa compras por noticias positivas y no puede sustituir las reglas deterministas. Si falta contexto de noticias, se bloquean nuevas compras técnicas.
+- Sólo se permite invalidación por riesgo negativo de alta materialidad/confianza y procedencia de dominio primario potencial para el mismo emisor. No se declara el hecho verificado: se requiere validación externa.
+- El histórico de señales continúa guardando únicamente datos derivados; ni OHLCV ni texto de noticias se persisten.
+- Esta es una integración experimental, no una estrategia validada ni una señal fiable.
