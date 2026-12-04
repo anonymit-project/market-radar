@@ -46,3 +46,19 @@ test("evaluates forward returns only after observed sessions", async () => {
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("closes an active signal with an explicit news-risk reason", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "market-radar-news-exit-"));
+  const target = path.join(dir, "history.json");
+  try {
+    await recordRadarSnapshot(target, makeSnapshot("2026-01-02", 100, 101, 99, "buy"));
+    const riskSnapshot = makeSnapshot("2026-01-05", 98, 99, 95, "avoid");
+    riskSnapshot.signal.newsStatus = "risk_block";
+    await recordRadarSnapshot(target, riskSnapshot);
+    const history = await readRadarHistory(target);
+    assert.equal(history.events.at(-1).side, "SELL");
+    assert.equal(history.events.at(-1).reason, "news_risk_invalidation");
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
