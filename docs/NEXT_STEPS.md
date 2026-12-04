@@ -21,7 +21,7 @@ La IA interpretará noticias/resultados y aportará contexto, pero los precios y
 - [x] Cierre de señal simulado al tocar objetivo/stop o invalidarse la condición técnica. Si una vela diaria toca objetivo y stop, se asume primero el stop.
 - [x] Evaluación forward a 1/5/10/30/90 observaciones posteriores.
 - [x] La interfaz deja de presentar oportunidades e histórico ficticios.
-- [x] Tests unitarios para motor y ledger añadidos.
+- [x] Tests unitarios para motor, ledger, GDELT, Ollama y SEC añadidos.
 
 ### Limitaciones actuales que no deben ocultarse
 
@@ -36,11 +36,13 @@ La IA interpretará noticias/resultados y aportará contexto, pero los precios y
 ## Próximos hitos
 
 ### 1. Verificación de la integración
-- [ ] Ejecutar `node --test` con todos los tests, incluidos los nuevos de noticias.
+- [x] Auditoría y ejecución aislada de 22 tests unitarios: 22/22 pasan con Node 22 usando los módulos y tests recuperados de esta rama.
+- [ ] Repetir `node --test` en el checkout local para verificar el árbol completo.
 - [ ] Arrancar el servidor y comprobar que el endpoint `/api/radar` devuelve datos de los cinco símbolos.
 - [ ] Revisar el ledger generado localmente, sin subirlo al repositorio.
 - [ ] Confirmar los términos aplicables de Alpaca para automatización y conservación de derivados.
 - [ ] Probar GDELT y Ollama desde el ordenador local, sin compartir claves ni datos.
+- [ ] Probar el endpoint `/api/radar` completo con el modelo local y revisar el comportamiento de las cinco acciones.
 
 ### 2. Inteligencia de noticias con IA local gratuita
 - [x] Fuente de descubrimiento inicial: GDELT DOC 2.0, una consulta combinada por escaneo, máximo 50 resultados, ventana 7 días y sin reintentos ante 429.
