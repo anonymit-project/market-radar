@@ -19,7 +19,7 @@ Radar privado de oportunidades de inversión para un único usuario. La interfaz
 
 ## Estado funcional actual
 
-- Servidor Node local, sin dependencias externas, en `127.0.0.1:8787`.
+- Servidor Node local, sin paquetes npm adicionales, en `127.0.0.1:8787`; consulta GDELT y Ollama local para noticias.
 - Escaneo EOD piloto de NVDA, MSFT, META, AMZN y CNI mediante una petición multi-símbolo de Alpaca IEX por sesión.
 - Motor técnico experimental `technical-v0.1`; todavía no validado con backtesting.
 - Ledger local `data/radar-history.json`, ignorado por Git: registra señales y retornos porcentuales observados; no persiste barras OHLCV.
