@@ -131,7 +131,7 @@ async function runRadarScan() {
     .slice(0, 20);
   const analyzedNews = combinedArticles.length
     ? await analyzeNewsWithOllama({ articles: combinedArticles })
-    : { status: discoveredNews.status === "unavailable" && primaryFilings.status === "unavailable" ? "unavailable" : "no_articles", analyses: [], error: discoveredNews.error || primaryFilings.error };
+    : { status: discoveredNews.status === "unavailable" && ["unavailable", "skipped"].includes(primaryFilings.status) ? "unavailable" : "no_articles", analyses: [], error: discoveredNews.error || primaryFilings.error || null };
   const snapshots = [];
   const failures = [];
   for (const asset of UNIVERSE) {
@@ -165,10 +165,11 @@ async function runRadarScan() {
     provider: "Alpaca", feed: "IEX (no consolidado)", universe: UNIVERSE.length,
     snapshots, failures, history,
     news: {
-      status: analyzedNews.status, articlesDiscovered: discoveredNews.articles?.length ?? 0,
-      analyses: analyzedNews.analyses.length, model: analyzedNews.model || null,
-      attribution: discoveredNews.attribution || "GDELT Project",
-      error: analyzedNews.error || discoveredNews.error || null
+      status: analyzedNews.status, articlesDiscovered: combinedArticles.length,
+      gdeltArticles: discoveredNews.articles?.length ?? 0, secFilings: primaryFilings.filings.length,
+      secStatus: primaryFilings.status, analyses: analyzedNews.analyses.length, model: analyzedNews.model || null,
+      attribution: "GDELT Project / SEC EDGAR",
+      error: analyzedNews.error || discoveredNews.error || primaryFilings.failures?.join("; ") || null
     }
   };
 }
