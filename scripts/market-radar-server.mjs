@@ -6,6 +6,7 @@ import { normalizeAlpacaBars, validateBars, calculateIndicators } from "../src/m
 import { evaluateTechnicalSignal } from "../src/signals/technical-engine.mjs";
 import { readRadarHistory, recordRadarSnapshot } from "../src/signals/signal-ledger.mjs";
 import { fetchGdeltNews } from "../src/news/gdelt.mjs";
+import { fetchSecFilings } from "../src/news/sec-filings.mjs";
 import { analyzeNewsWithOllama, applyNewsRiskGate } from "../src/news/ollama.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../prototype");
@@ -123,10 +124,14 @@ async function fetchBars() {
 async function runRadarScan() {
   const { payload, end } = await fetchBars();
   // One bounded GDELT request per EOD scan; articles and model output stay in memory only.
-  const discoveredNews = await fetchGdeltNews();
-  const analyzedNews = discoveredNews.status === "ready" && discoveredNews.articles.length
-    ? await analyzeNewsWithOllama({ articles: discoveredNews.articles })
-    : { status: discoveredNews.status === "ready" ? "no_articles" : "unavailable", analyses: [], error: discoveredNews.error };
+  const [discoveredNews, primaryFilings] = await Promise.all([fetchGdeltNews(), fetchSecFilings()]);
+  // Prioritize official SEC filing metadata, then fill the batch with GDELT headlines.
+  const combinedArticles = [...primaryFilings.filings, ...discoveredNews.articles]
+    .filter((article, index, all) => all.findIndex(item => item.url === article.url) === index)
+    .slice(0, 20);
+  const analyzedNews = combinedArticles.length
+    ? await analyzeNewsWithOllama({ articles: combinedArticles })
+    : { status: discoveredNews.status === "unavailable" && primaryFilings.status === "unavailable" ? "unavailable" : "no_articles", analyses: [], error: discoveredNews.error || primaryFilings.error };
   const snapshots = [];
   const failures = [];
   for (const asset of UNIVERSE) {
