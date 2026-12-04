@@ -110,3 +110,8 @@ Flujo por escaneo EOD:
 4. Un riesgo negativo de alta materialidad sólo puede vetar/invalidar cuando la fuente pertenece a la allowlist primaria del mismo símbolo, el modelo tiene confianza ≥0,8 y no marca rumor ni necesidad de confirmación.
 
 Los titulares son entrada no confiable. No se ejecutan instrucciones incluidas en artículos, no se descarga texto completo y no se persiste el resultado de IA en el ledger. El dominio primario potencial no prueba que el hecho esté confirmado. El modelo local por defecto es `qwen2.5:3b`; no se descarga automáticamente.
+
+
+### 10.1 Filings primarios SEC
+
+Si existe `SEC_USER_AGENT` local con identificador y email, `src/news/sec-filings.mjs` consulta secuencialmente los metadatos de los cinco emisores y descarga como máximo un documento principal reciente por empresa. Las peticiones se espacian; no hay reintentos. Se extraen hasta 3.000 caracteres, sólo en memoria, y se pasan al modelo local junto a los titulares GDELT. Sin configuración SEC se omite esa fuente sin afectar al resto del radar. El extracto no representa una lectura íntegra del filing.
