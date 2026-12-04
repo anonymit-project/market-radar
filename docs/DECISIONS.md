@@ -448,3 +448,10 @@ NVDA, MSFT, META, AMZN y CNI (Canadian National Railway, ticker estadounidense).
 - La consulta requiere `SEC_USER_AGENT` local identificable con correo de contacto; no se inventa ni se comparte dicho dato. Sin configuración, no se realizan llamadas SEC.
 - Se analiza un extracto inicial limitado a 3.000 caracteres del documento principal del último filing material reciente por emisor. No se archiva ni persiste el documento.
 - El análisis sigue siendo preliminar: un extracto parcial y un LLM local no certifican que el evento esté completo ni verificado. La validación factual y semántica sigue pendiente.
+
+
+### Umbrales de evidencia para el filtro de noticias — 04-12-2026
+
+- Una señal técnica BUY sólo supera el filtro de noticias si existe evidencia primaria potencial del mismo emisor, confianza del modelo ≥0,65, sin rumor y sin confirmación pendiente.
+- Un catalizador negativo de alta materialidad con confianza ≥0,8 y fuente primaria invalida la señal activa. Si la confianza está entre 0,65 y 0,8, bloquea una nueva compra pero no fuerza la salida de una señal activa.
+- Estos umbrales son controles conservadores iniciales, no probabilidades calibradas. Deben revisarse con ejemplos etiquetados y seguimiento prospectivo.
