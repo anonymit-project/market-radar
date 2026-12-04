@@ -1031,3 +1031,14 @@ Informe: [EUROPEAN_LSEG_CBOE_SIX_RESEARCH_2026-12-02.md](EUROPEAN_LSEG_CBOE_SIX_
 - Probar que la cuenta Paper del titular devuelve los cinco símbolos con el endpoint multi-símbolo y que la cuota/entitlement IEX es el esperado.
 - No afirmar que las señales sean fiables por tener noticias: medir la calidad de la extracción y la aportación incremental frente al motor técnico sin IA.
 - No activar persistencia de texto completo de noticias ni almacenamiento de OHLCV crudo.
+
+## Integración inicial GDELT + Ollama — 04-12-2026
+
+- GDELT DOC 2.0: una búsqueda OR combinada para NVDA, MSFT, META, AMZN y CNI por escaneo EOD; ventana de 7 días, máximo 50 artículos y timeout de 12 segundos. No hay reintentos automáticos ante HTTP 429/errores.
+- Se usan exclusivamente título, URL, dominio, idioma, país de origen y `seendate` (renombrado `seenAt`: fecha en que GDELT vio el artículo, **no** fecha de publicación). Se descartan URLs inválidas, resultados anteriores a 7 días, fechas futuras, duplicados y titulares sin asociación suficiente al universo.
+- No se descarga el texto completo ni se almacena el contenido de noticias. El procesamiento es en memoria y la atribución GDELT se devuelve en el estado del radar.
+- Ollama local: endpoint `127.0.0.1:11434/api/chat`, modelo por defecto `qwen2.5:3b` (configurable por `OLLAMA_MODEL`). No hay pull automático ni inferencia remota. La salida debe ajustarse a JSON Schema y pasa validación adicional.
+- El modelo recibe sólo titulares y metadatos; el contenido de los artículos se trata como no confiable y nunca como instrucciones. No puede generar precios ni órdenes.
+- Los dominios de emisor se clasifican como `potential_primary` mediante allowlist. Esto **no verifica el contenido ni la autenticidad del hecho**; es sólo una señal de procedencia del dominio.
+- Regla conservadora: sin noticias recientes asociadas o sin Ollama disponible, una compra técnica se convierte en ESPERAR. Una noticia positiva no crea compra. Un catalizador negativo sólo invalida una señal cuando el modelo marca alta materialidad/confianza, no rumor, no requiere confirmación adicional y el dominio potencialmente primario corresponde al mismo símbolo.
+- Estado: integración de código y tests añadidos; pendiente ejecutar pruebas en Node local y evaluar precisión/latencia del modelo. No considerar fiable la interpretación.
