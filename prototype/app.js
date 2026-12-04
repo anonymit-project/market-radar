@@ -39,7 +39,7 @@
       host.innerHTML = items.map(item => {
         const signal = signalFor(item);
         const tag = signal.status === "buy" ? "buy" : ["avoid", "sell"].includes(signal.status) ? "neutral" : "watch";
-        const levels = signal.buyPrice ? '<div class="levels"><div><small>COMPRAR HASTA</small><b>' + money(signal.buyPrice) + '</b></div><div><small>VENDER OBJETIVO</small><b>' + money(signal.sellPrice) + '</b></div><div><small>INVALIDACIÓN</small><b>' + money(signal.stopPrice) + '</b></div></div>' : signal.sellPrice ? '<div class="levels"><div><small>VENDER OBJETIVO</small><b>' + money(signal.sellPrice) + '</b></div><div><small>INVALIDACIÓN</small><b>' + money(signal.stopPrice) + '</b></div></div>' : "";
+        const levels = signal.buyPrice ? '<div class="levels"><div><small>COMPRAR HASTA</small><b>' + money(signal.buyPrice) + '</b></div><div><small>VENDER OBJETIVO</small><b>' + money(signal.sellPrice) + '</b></div><div><small>INVALIDACIÓN</small><b>' + money(signal.stopPrice) + '</b></div></div>' : signal.sellPrice ? '<div class="levels"><div><small>VENDER OBJETIVO</small><b>' + money(signal.sellPrice) + '</b></div>' + (signal.stopPrice ? '<div><small>INVALIDACIÓN</small><b>' + money(signal.stopPrice) + '</b></div>' : '') + '</div>' : "";
         return '<article class="panel radar-card"><div class="radar-card-top"><div class="asset-heading"><span class="asset-logo">' + esc(item.symbol.slice(0, 1)) + '</span><span><b>' + esc(item.name) + '</b><small>' + esc(item.symbol) + ' · ' + esc(item.market) + '</small></span></div><span class="signal-tag ' + tag + '">' + signal.label + '</span></div><div class="levels"><div><small>PRECIO OBSERVADO</small><b>' + money(item.signal.observedPrice) + '</b></div></div>' + levels + '<div class="radar-card-foot"><span>Último cierre: <b>' + esc(item.observedAt) + '</b></span><button class="text-link" data-asset="' + esc(item.symbol) + '">Ver ficha →</button></div></article>';
       }).join("");
     }
@@ -111,7 +111,7 @@
     const levels = document.getElementById("detailLevels");
     levels.hidden = !(s.buyPrice || s.sellPrice);
     if (s.buyPrice) levels.innerHTML = '<div><small>COMPRAR HASTA</small><b>' + money(s.buyPrice) + '</b></div><div><small>VENDER OBJETIVO</small><b>' + money(s.sellPrice) + '</b></div><div><small>INVALIDACIÓN</small><b>' + money(s.stopPrice) + '</b></div>';
-    else if (s.sellPrice) levels.innerHTML = '<div><small>VENDER OBJETIVO</small><b>' + money(s.sellPrice) + '</b></div><div><small>INVALIDACIÓN</small><b>' + money(s.stopPrice) + '</b></div>';
+    else if (s.sellPrice) levels.innerHTML = '<div><small>VENDER OBJETIVO</small><b>' + money(s.sellPrice) + '</b></div>' + (s.stopPrice ? '<div><small>INVALIDACIÓN</small><b>' + money(s.stopPrice) + '</b></div>' : '');
     const ind = item.indicators;
     document.getElementById("detailRsi").textContent = ind.rsi14;
     document.getElementById("detailRsiFoot").textContent = "RSI 14";
