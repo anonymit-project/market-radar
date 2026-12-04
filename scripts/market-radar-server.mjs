@@ -188,6 +188,8 @@ const server = http.createServer(async (req, res) => {
 
 await loadEnv();
 server.listen(PORT, HOST, () => {
-  process.stdout.write("Market Radar local: http://" + HOST + ":" + PORT + "\n");
-  process.stdout.write("Radar EOD: 5 acciones USA · una petición Alpaca IEX por sesión · histórico local de señales.\n");
+  process.stdout.write("Market Radar local: http://" + HOST + ":" + PORT + "\\n");
+  process.stdout.write("Radar EOD: 5 acciones USA · una petición Alpaca IEX por sesión · histórico local de señales.\\n");
+  getRadar().catch(error => process.stderr.write("Primer escaneo pendiente: " + error.message + "\\n"));
+  setInterval(() => getRadar().catch(error => process.stderr.write("Escaneo EOD fallido: " + error.message + "\\n")), 30 * 60 * 1000);
 });
