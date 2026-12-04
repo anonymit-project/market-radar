@@ -73,6 +73,8 @@
     setDetailMeta("Fuente: Alpaca · Feed IEX (no consolidado) · Cierre observado: " + nvdaData.observedAt + " · Consultado: " + new Date(nvdaData.fetchedAt).toLocaleString("es-ES") + " · " + nvdaData.freshnessLabel + " · Calidad: válida · " + nvdaData.quality.bars + " barras");
     setIndicator("#detailRsi", nvdaData.indicators.rsi14.toFixed(1).replace(".", ","));
     setIndicator("#detailRsiFoot", nvdaData.indicators.rsi14 >= 70 ? "Zona de sobrecompra" : nvdaData.indicators.rsi14 <= 30 ? "Zona de sobreventa" : "Zona neutral");
+    setIndicator("#detailSma20", money.format(nvdaData.indicators.sma20));
+    setIndicator("#detailSma20Foot", latest.close >= nvdaData.indicators.sma20 ? "Precio sobre SMA20" : "Precio bajo SMA20");
     setIndicator("#detailSma50", money.format(nvdaData.indicators.sma50));
     setIndicator("#detailSmaFoot", latest.close >= nvdaData.indicators.sma50 ? "Precio sobre SMA50" : "Precio bajo SMA50");
     setIndicator("#detailAtr", money.format(nvdaData.indicators.atr14));
@@ -114,6 +116,7 @@
     navigate("asset-detail");
     if (symbol !== "NVDA") {
       setIndicator("#detailRsi", "—"); setIndicator("#detailRsiFoot", "Datos demo no calculados");
+      setIndicator("#detailSma20", "—"); setIndicator("#detailSma20Foot", "Datos demo no calculados");
       setIndicator("#detailSma50", "—"); setIndicator("#detailSmaFoot", "Datos demo no calculados");
       setIndicator("#detailAtr", "—"); setIndicator("#detailVolatility", "—");
       document.querySelectorAll(".detail-chart svg path").forEach(path => path.setAttribute("d", ""));
@@ -129,6 +132,7 @@
       document.getElementById("detailExplanation").textContent = "Solicitando barras EOD reales de NVDA a Alpaca IEX. Si faltan credenciales o los datos no superan los controles, no se mostrará ningún precio ficticio como real.";
       document.getElementById("detailLevels").hidden = true;
       setIndicator("#detailRsi", "—"); setIndicator("#detailRsiFoot", "Pendiente");
+      setIndicator("#detailSma20", "—"); setIndicator("#detailSma20Foot", "Pendiente");
       setIndicator("#detailSma50", "—"); setIndicator("#detailSmaFoot", "Pendiente");
       setIndicator("#detailAtr", "—"); setIndicator("#detailVolatility", "—");
       const paths = document.querySelectorAll(".detail-chart svg path");
