@@ -73,7 +73,7 @@ export async function recordRadarSnapshot(file, snapshot) {
     }
   }
 
-  if (!state.active[symbol] && signal.status === "buy") {
+  if (!state.active[symbol] && signal.status === "buy" && !state.events.some(item => item.symbol === symbol && item.side === "SELL" && item.signalDate === observedAt)) {
     const id = eventId(symbol, "BUY", observedAt, signal.version);
     if (!state.events.some(item => item.id === id)) {
       const event = {
