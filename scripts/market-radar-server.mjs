@@ -135,7 +135,7 @@ async function runRadarScan() {
         bars, indicators, quality: { status: "valid" }, provider: "Alpaca", feed: "IEX", observedAt: last.date
       });
       const assetNews = analyzedNews.analyses.filter(item => item.symbol === asset.symbol);
-      const signal = applyNewsRiskGate(technicalSignal, { status: analyzedNews.status, analyses: assetNews });
+      const signal = applyNewsRiskGate(technicalSignal, { status: analyzedNews.status, analyses: assetNews }, asset.symbol);
       const snapshot = {
         symbol: asset.symbol, name: asset.name, market: asset.market, provider: "Alpaca", feed: "IEX",
         currency: "USD", observedAt: last.date, fetchedAt: new Date().toISOString(),
