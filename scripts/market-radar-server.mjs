@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 import { normalizeAlpacaBars, validateBars, calculateIndicators } from "../src/market-data/alpaca.mjs";
 import { evaluateTechnicalSignal } from "../src/signals/technical-engine.mjs";
 import { readRadarHistory, recordRadarSnapshot } from "../src/signals/signal-ledger.mjs";
+import { fetchGdeltNews } from "../src/news/gdelt.mjs";
+import { analyzeNewsWithOllama, applyNewsRiskGate } from "../src/news/ollama.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../prototype");
 const DATA_FILE = path.resolve(ROOT, "../data/radar-history.json");
@@ -129,14 +131,17 @@ async function runRadarScan() {
       if (!quality.valid) throw new Error(quality.issues.join("; "));
       const last = bars.at(-1);
       const indicators = calculateIndicators(bars);
-      const signal = evaluateTechnicalSignal({
+      const technicalSignal = evaluateTechnicalSignal({
         bars, indicators, quality: { status: "valid" }, provider: "Alpaca", feed: "IEX", observedAt: last.date
       });
+      const assetNews = analyzedNews.analyses.filter(item => item.symbol === asset.symbol);
+      const signal = applyNewsRiskGate(technicalSignal, { status: analyzedNews.status, analyses: assetNews });
       const snapshot = {
         symbol: asset.symbol, name: asset.name, market: asset.market, provider: "Alpaca", feed: "IEX",
         currency: "USD", observedAt: last.date, fetchedAt: new Date().toISOString(),
         freshnessDays: Math.max(0, Math.floor((Date.parse(end + "T00:00:00Z") - Date.parse(last.date + "T00:00:00Z")) / 86400000)),
-        quality: { status: "valid", issues: [], bars: bars.length }, indicators, signal, bars
+        quality: { status: "valid", issues: [], bars: bars.length }, indicators, signal,
+        news: assetNews, newsStatus: analyzedNews.status, bars
       };
       const history = await recordRadarSnapshot(DATA_FILE, snapshot);
       snapshots.push({ ...snapshot, bars: undefined, history: undefined });
@@ -148,7 +153,13 @@ async function runRadarScan() {
   return {
     fetchedAt: new Date().toISOString(), observedAt: snapshots.map(item => item.observedAt).sort().at(-1) ?? end,
     provider: "Alpaca", feed: "IEX (no consolidado)", universe: UNIVERSE.length,
-    snapshots, failures, history
+    snapshots, failures, history,
+    news: {
+      status: analyzedNews.status, articlesDiscovered: discoveredNews.articles?.length ?? 0,
+      analyses: analyzedNews.analyses.length, model: analyzedNews.model || null,
+      attribution: discoveredNews.attribution || "GDELT Project",
+      error: analyzedNews.error || discoveredNews.error || null
+    }
   };
 }
 
