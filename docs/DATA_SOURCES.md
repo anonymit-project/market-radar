@@ -1042,3 +1042,13 @@ Informe: [EUROPEAN_LSEG_CBOE_SIX_RESEARCH_2026-12-02.md](EUROPEAN_LSEG_CBOE_SIX_
 - Los dominios de emisor se clasifican como `potential_primary` mediante allowlist. Esto **no verifica el contenido ni la autenticidad del hecho**; es sólo una señal de procedencia del dominio.
 - Regla conservadora: sin noticias recientes asociadas o sin Ollama disponible, una compra técnica se convierte en ESPERAR. Una noticia positiva no crea compra. Un catalizador negativo sólo invalida una señal cuando el modelo marca alta materialidad/confianza, no rumor, no requiere confirmación adicional y el dominio potencialmente primario corresponde al mismo símbolo.
 - Estado: integración de código y tests añadidos; pendiente ejecutar pruebas en Node local y evaluar precisión/latencia del modelo. No considerar fiable la interpretación.
+
+
+### Fuente primaria SEC EDGAR (integración de código)
+
+- Se añade `src/news/sec-filings.mjs` para NVDA, MSFT, META, AMZN y CNI, usando CIKs conocidos y el endpoint público `data.sec.gov/submissions`.
+- Consulta hasta un filing reciente por emisor (8-K, 10-Q, 10-K, 6-K o 20-F) dentro de 7 días y descarga sólo el documento principal, sin guardar archivos.
+- Se extraen hasta 3.000 caracteres de texto en memoria; se eliminan etiquetas HTML/scripts/styles. El extracto se envía únicamente a Ollama local y no se incluye en el ledger ni en la respuesta del navegador.
+- Requiere `SEC_USER_AGENT` local con identificador y correo de contacto. Si no está configurado correctamente, SEC se omite sin hacer llamadas. Las peticiones se espacian 125 ms y no hay reintentos.
+- El filing y su dominio se clasifican como fuente primaria del emisor; el modelo sigue obligado a abstenerse ante ambigüedad. El extracto inicial no garantiza cubrir la información material del documento completo.
+- Estado: código y tests añadidos; pendiente prueba local con User-Agent real y comprobación de calidad del extracto.
