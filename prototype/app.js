@@ -119,7 +119,7 @@
     document.getElementById("detailSma50").textContent = money(ind.sma50);
     document.getElementById("detailAtr").textContent = money(ind.atr14);
     document.getElementById("detailVolatility").textContent = ind.volatility20AnnualizedPct + "%";
-    document.getElementById("detailDisclaimer").textContent = "Señal técnica experimental. No incorpora todavía análisis de noticias ni backtesting validado.";
+    document.getElementById("detailDisclaimer").textContent = item.newsStatus === "ready" ? "Titulares y extractos SEC analizados por Ollama local; no equivale a verificación factual. Señal experimental sin backtesting validado." : "Noticias no disponibles o sin resultados asociados; el radar bloquea nuevas compras. Señal experimental sin backtesting validado.";
     document.querySelectorAll("#page-asset-detail > article.panel").forEach(panel => panel.hidden = true);
     document.querySelector("#page-asset-detail .chart-panel").hidden = true;
     document.querySelector("#page-asset-detail .detail-grid").hidden = false;
