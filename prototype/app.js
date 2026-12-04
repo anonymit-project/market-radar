@@ -56,8 +56,26 @@
     if (paths[0]) paths[0].setAttribute("d", line + " L 760 210 L 0 210 Z");
     if (paths[1]) paths[1].setAttribute("d", line);
   }
+  function renderRadarCard() {
+    const host=document.getElementById("radarCards");
+    if(!host||!nvdaData?.signal)return;
+    const signal=nvdaData.signal, money=new Intl.NumberFormat("es-ES",{style:"currency",currency:"USD",maximumFractionDigits:2});
+    const label=signal.label||"Sin señal";
+    const klass=signal.status==="buy"?"buy":signal.status==="avoid"?"neutral":"watch";
+    const levels=signal.levels;
+    const levelMarkup=levels
+      ? '<div class="levels"><div><small>PRECIO OBSERVADO</small><b>'+money.format(signal.observedPrice)+'</b></div><div><small>ENTRADA</small><b>'+money.format(levels.entryLow)+'–'+money.format(levels.entryHigh)+'</b></div><div><small>MÁX. ACEPTABLE</small><b>'+money.format(levels.maxEntry)+'</b></div><div><small>OBJETIVO / INVALIDACIÓN</small><b>'+money.format(levels.target)+' / '+money.format(levels.invalidation)+'</b></div></div>'
+      : '<div class="panel-footer-note">'+(signal.reasons||[]).map(reason=>'<span>'+reason+'</span>').join('<br>')+'</div>';
+    host.innerHTML='<article class="panel radar-card"><div class="radar-card-top"><div class="asset-heading"><span class="asset-logo logo-nvda">N</span><span><b>NVIDIA</b><small>NVDA · NASDAQ · USD · Alpaca IEX</small></span></div><span class="signal-tag '+klass+'">'+label+'</span></div><div class="score-line"><div><strong>'+(signal.score??"—")+'</strong><small>/100 reglas</small></div><div class="score-track"><i style="width:'+(signal.score??0)+'%"></i></div></div><p>'+(signal.reasons||[]).join(". ")+'.</p>'+levelMarkup+'<div class="radar-card-foot"><span>Horizonte: <b>'+(signal.horizon||"No definido")+'</b></span><span>Cierre: '+nvdaData.observedAt+'</span><button class="text-link" data-asset="NVDA">Ver ficha →</button></div></article>';
+    const updated=document.getElementById("radarUpdatedAt");
+    if(updated)updated.textContent="Datos consultados · "+new Date(nvdaData.fetchedAt).toLocaleString("es-ES");
+    const chip=document.getElementById("radarUniverseStatus");
+    if(chip)chip.textContent="1 ACTIVO REAL · "+(signal.status==="buy"?"1 CANDIDATO":signal.status==="avoid"?"1 EVITAR":"SIN COMPRA CONFIRMADA");
+  }
+
   function renderNvdaData() {
     const latest = nvdaData.bars.at(-1);
+    renderRadarCard();
     const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
     document.getElementById("detailPrice").textContent = money.format(latest.close);
     document.getElementById("detailSignal").textContent = "Sin señal";
@@ -172,6 +190,7 @@
   });
 
   document.getElementById("menuToggle").addEventListener("click", () => sidebar.classList.toggle("open"));
+  loadNvdaData().then(data => { nvdaData=data; renderRadarCard(); }).catch(error => { const host=document.getElementById("radarCards"); if(host)host.innerHTML='<article class="panel radar-card"><div class="radar-card-top"><b>NVDA · Datos no disponibles</b><span class="signal-tag neutral">Sin señal</span></div><p>'+error.message+'</p><div class="radar-card-foot">Comprueba que el servidor local está activo y las claves Paper están configuradas.</div></article>'; });
   const refreshDemo = document.getElementById("refreshDemo");
   if (refreshDemo) refreshDemo.addEventListener("click", () => showToast("Vista de demostración: no hay datos nuevos."));
   document.getElementById("assetSearch").addEventListener("input", event => {
