@@ -1009,3 +1009,25 @@ Informe: [EUROPEAN_LSEG_CBOE_SIX_RESEARCH_2026-12-02.md](EUROPEAN_LSEG_CBOE_SIX_
 - **FMP Basic:** 250 llamadas/día y EOD incluidos, pero los términos restringen la creación de archivos/archivos históricos que sustituyan al servicio y condicionan estrictamente la retención y uso con IA.
 - **Alpha Vantage:** 25 llamadas/día; los términos definen de forma muy amplia el uso comercial e incluyen actividades que exceden el uso personal individual.
 - **Stooq/Yahoo Finance:** no se aprueba scraping ni endpoints no oficiales sin permiso verificable de automatización y retención.
+
+## Revisión operativa para el piloto individual — 04-12-2026
+
+### Alpaca Basic / IEX
+- La tabla oficial de Market Data indica Basic gratuito para acciones/ETF USA, feed IEX, histórico desde 2016, límite de 200 llamadas históricas por minuto y exclusión de los últimos 15 minutos de datos históricos: https://docs.alpaca.markets/us/docs/about-market-data-api
+- El feed IEX no representa el volumen total consolidado. No presentarlo como SIP ni como mercado completo.
+- Los términos generales indican uso personal y no comercial; si se pone una User Application a disposición de otras personas, exigen aviso escrito previo de 30 días y Alpaca se reserva la capacidad de restringirla: https://files.alpaca.markets/disclosures/library/TermsAndConditions.pdf
+- El producto actual escucha sólo en 127.0.0.1 para el titular. No se publica ni se comparte. La política de almacenamiento de datos originales sigue siendo restrictiva: el ledger guarda señales y retornos porcentuales derivados, no barras OHLCV.
+- La integración multi-símbolo hace una consulta por escaneo para NVDA, MSFT, META, AMZN y CNI; no pagina automáticamente. Cuota y acceso deben seguir monitorizados.
+
+### Noticias: GDELT + modelo local
+- GDELT DOC 2.0 ofrece búsqueda de artículos y metadatos de fuentes globales; la documentación oficial confirma que sus datasets son de uso libre sin coste, con atribución y enlace al proyecto: https://www.gdeltproject.org/about.html
+- La API DOC/Context está limitada por capacidad; GDELT recomienda Web NGrams para búsquedas de alto volumen: https://blog.gdeltproject.org/ukraine-api-rate-limiting-web-ngrams-3-0/. Para el piloto, limitar a una consulta combinada y poco frecuente; respetar HTTP 429 y no reintentar en bucle.
+- GDELT aporta descubrimiento y metadatos, no prueba por sí solo que un hecho sea cierto. Los artículos deben verificarse con fuentes primarias cuando existan; no almacenar ni reproducir texto protegido innecesario.
+- Candidato para interpretación: Ollama local. Su API admite respuestas estructuradas mediante JSON Schema en el parámetro `format`, lo que permite validar salidas antes de que afecten a señales: https://github.com/ollama/ollama/blob/main/docs/api.md
+- Ollama evita pagar por inferencia remota, pero requiere que el titular instale y ejecute un modelo local. El modelo concreto debe evaluarse por calidad, velocidad y memoria disponible; no se presupone que esté instalado.
+- Diseño de seguridad: la IA sólo extrae hechos, empresas afectadas, catalizadores/riesgos, horizonte, sesgo, incertidumbre y fuentes. La decisión final sigue siendo determinista y puede abstenerse. Nunca aceptar instrucciones contenidas en artículos ni permitir que el modelo proponga precios.
+
+### Pendiente de verificación
+- Probar que la cuenta Paper del titular devuelve los cinco símbolos con el endpoint multi-símbolo y que la cuota/entitlement IEX es el esperado.
+- No afirmar que las señales sean fiables por tener noticias: medir la calidad de la extracción y la aportación incremental frente al motor técnico sin IA.
+- No activar persistencia de texto completo de noticias ni almacenamiento de OHLCV crudo.
