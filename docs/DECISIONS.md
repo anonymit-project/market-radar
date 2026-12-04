@@ -440,3 +440,11 @@ NVDA, MSFT, META, AMZN y CNI (Canadian National Railway, ticker estadounidense).
 - Sólo se permite invalidación por riesgo negativo de alta materialidad/confianza y procedencia de dominio primario potencial para el mismo emisor. No se declara el hecho verificado: se requiere validación externa.
 - El histórico de señales continúa guardando únicamente datos derivados; ni OHLCV ni texto de noticias se persisten.
 - Esta es una integración experimental, no una estrategia validada ni una señal fiable.
+
+
+### Ampliación de fuentes primarias — 04-12-2026
+
+- Se integra SEC EDGAR como fuente primaria opcional para los cinco emisores del piloto.
+- La consulta requiere `SEC_USER_AGENT` local identificable con correo de contacto; no se inventa ni se comparte dicho dato. Sin configuración, no se realizan llamadas SEC.
+- Se analiza un extracto inicial limitado a 3.000 caracteres del documento principal del último filing material reciente por emisor. No se archiva ni persiste el documento.
+- El análisis sigue siendo preliminar: un extracto parcial y un LLM local no certifican que el evento esté completo ni verificado. La validación factual y semántica sigue pendiente.
