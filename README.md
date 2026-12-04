@@ -18,7 +18,7 @@ La IA interpreta y estructura evidencia; no inventa precios ni sustituye el moto
 
 ## Estado actual y dirección
 
-**Cambio de prioridad: construir producto funcional.** El prototipo de `prototype/` sigue siendo la base visual. Ya incorpora una integración local preparada para consultar NVDA con Alpaca IEX y calcular indicadores; falta activarla con las claves Paper del titular. El resto de activos, tarjetas, noticias e histórico continúa siendo demo. Todavía no se emiten señales.
+**Cambio de prioridad: construir producto funcional.** El prototipo de `prototype/` sigue siendo la base visual. Ya incorpora una integración local de NVDA con Alpaca IEX, indicadores deterministas y un primer motor técnico experimental v0.1 que clasifica compra potencial/esperar/evitar. El radar principal muestra exclusivamente el resultado real de NVDA; el resto de pantallas y activos continúa siendo demo. La estrategia no está validada y no debe interpretarse como recomendación de inversión.
 
 **Restricción económica absoluta: 0 €.** Todo proveedor, API, modelo, hosting, almacenamiento, automatización y canal de alertas debe poder utilizarse gratuitamente. No tarjetas, pruebas de pago, cargos automáticos ni contratación. La gratuidad no sustituye la revisión de términos, licencias y derechos de automatización/retención.
 
