@@ -407,3 +407,26 @@ Registro: 26-11-2026.
 - **No aprobados:** Alpha Vantage (ambigüedad/alcance de uso personal y 25 llamadas diarias) y FMP Basic (restricciones a archivo/almacenamiento y condiciones específicas de IA incompatibles con el ledger de datos brutos).
 - **Resultado:** esta integración sólo proporciona precio EOD e indicadores descriptivos. No genera recomendación, entrada, objetivo ni stop; se abstiene hasta que exista un motor cuantitativo versionado y validado.
 \n\n## 04-12-2026 — Primer motor de señales técnico\n- Se implementa `technical-v0.1` como filtro cuantitativo experimental, no como estrategia probada.\n- Reglas: tendencia por precio/SMA20/SMA50, momentum RSI14 y control de extensión con ATR14.\n- Salidas: `buy` (candidato), `wait`, `avoid` o `abstain`; el score mide cumplimiento de reglas, nunca probabilidad de rentabilidad.\n- El radar de oportunidades deja de mostrar oportunidades simuladas y sólo presenta el resultado de NVDA real. Las pantallas restantes conservan demo y deben estar identificadas como tal.\n- No se añaden alertas externas ni IA de noticias todavía. Primero validar motor, ampliar datos reales y verificar términos/costes.\n
+## Simplificación funcional confirmada — 04-12-2026 (vigente)
+
+Esta decisión prevalece sobre descripciones anteriores de una interfaz con puntuaciones, múltiples niveles y tarjetas extensas.
+
+- La interfaz principal debe comunicar sólo: **COMPRAR hasta X**, **MANTENER/ESPERAR**, o **VENDER a X**.
+- El precio máximo de compra y el objetivo/umbral de venta los calcula el motor con datos reales y reglas versionadas.
+- Una señal de venta sólo cierra una señal de compra previa registrada por el radar; no presupone que el usuario tenga esa acción en cartera.
+- Se cierra la señal por objetivo, stop o invalidación técnica. Si una misma vela diaria toca objetivo y stop, se adopta el supuesto conservador de que el stop ocurre primero.
+- La IA interpreta noticias/resultados y puede reforzar, bloquear o invalidar una señal, pero nunca inventa precios ni activa una compra por un titular aislado.
+- El histórico registra señales antes de conocer su resultado y conserva resultados negativos.
+- Coste total 0 €. La cobertura se amplía sólo cuando la fuente gratuita, sus cuotas y sus términos sean aptos.
+
+### Universo piloto vigente
+
+NVDA, MSFT, META, AMZN y CNI (Canadian National Railway, ticker estadounidense). Esta selección sustituye el universo demo anterior para el primer escaneo real; no implica que Europa, ETF o cripto queden descartados a largo plazo.
+
+### Implementación parcial — no confundir con producto terminado
+
+- Se ha añadido escaneo multi-símbolo EOD Alpaca IEX, ledger local de señales y evaluación forward.
+- El histórico actual mide retornos desde el cierre observado al emitir la señal; no representa fills reales ni rentabilidad ejecutable.
+- El motor técnico `technical-v0.1` no está validado con backtesting.
+- La capa de noticias/IA todavía no está implementada.
+- El proceso local debe permanecer encendido para registrar nuevas sesiones. Aún no hay alertas externas ni ejecución en nube.
