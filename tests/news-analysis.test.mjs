@@ -27,7 +27,7 @@ test("GDELT 429 fails closed without retry", async () => {
 });
 
 test("Ollama schema rejects invalid or mismatched output", async () => {
-  const article = { id: "gdelt-0", title: "NVIDIA raises guidance", seenAt: "2026-12-04T10:00:00Z", domain: "investor.nvidia.com", symbols: ["NVDA"], sourceType: "potential_primary", url: "https://investor.nvidia.com/a" };
+  const article = { id: "gdelt-0", title: "NVIDIA raises guidance", seenAt: "2026-12-04T10:00:00Z", domain: "investor.nvidia.com", symbols: ["NVDA"], primarySourceFor: ["NVDA"], sourceType: "potential_primary", url: "https://investor.nvidia.com/a" };
   const valid = { analyses: [{ id: "gdelt-0", symbol: "NVDA", factSummary: "Raises guidance", sentiment: "positive", catalystType: "guidance", materiality: "high", horizon: "short", confidence: 0.9, eventDate: null, rumorOrUnconfirmed: false, requiresPrimaryConfirmation: true, riskFlags: [] }] };
   const fetchImpl = async (_url, options) => {
     const body = JSON.parse(options.body);
