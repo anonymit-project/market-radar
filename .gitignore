@@ -1,4 +1,8 @@
-# Local provider-test credentials and generated reports
-.env.local
+# Local credentials and runtime data
+.env
+.env.*
+!.env.local.example
+
+# Local-only market radar history and validation artifacts
+data/
 validation-results/
-\n# Local-only secrets and runtime artifacts\n.env\n.env.*\n!.env.local.example\n
