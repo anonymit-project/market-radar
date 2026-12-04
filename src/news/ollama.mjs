@@ -107,7 +107,7 @@ export function applyNewsRiskGate(signal, newsContext, symbol) {
     item.confidence >= 0.8 &&
     !item.rumorOrUnconfirmed &&
     !item.requiresPrimaryConfirmation &&
-    item.sourceType === "potential_primary" &&
+    ["potential_primary", "sec_primary_filing"].includes(item.sourceType) &&
     Array.isArray(item.primarySourceFor) &&
     item.primarySourceFor.includes(symbol)
   );
