@@ -56,8 +56,8 @@ test("closes an active signal with an explicit news-risk reason", async () => {
     riskSnapshot.signal.newsStatus = "risk_block";
     await recordRadarSnapshot(target, riskSnapshot);
     const history = await readRadarHistory(target);
-    assert.equal(history.events.at(-1).side, "SELL");
-    assert.equal(history.events.at(-1).reason, "news_risk_invalidation");
+    assert.equal(history.events[0].side, "SELL");
+    assert.equal(history.events[0].reason, "news_risk_invalidation");
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
