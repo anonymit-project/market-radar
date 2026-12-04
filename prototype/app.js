@@ -37,6 +37,7 @@
 
   let nvdaData = null;
   let nvdaRequest = null;
+  let radarFilter = "all";
 
   function setDetailMeta(message) {
     document.getElementById("detailDataMeta").textContent = message;
@@ -60,6 +61,7 @@
     const host=document.getElementById("radarCards");
     if(!host||!nvdaData?.signal)return;
     const signal=nvdaData.signal, money=new Intl.NumberFormat("es-ES",{style:"currency",currency:"USD",maximumFractionDigits:2});
+    if(radarFilter!=="all"&&signal.status!==radarFilter){host.innerHTML='<article class="panel radar-card"><p>No hay señales de esta categoría en el universo real analizado.</p></article>';return;}
     const label=signal.label||"Sin señal";
     const klass=signal.status==="buy"?"buy":signal.status==="avoid"?"neutral":"watch";
     const levels=signal.levels;
@@ -181,16 +183,16 @@
       showToast("Rango temporal ilustrativo: " + period.textContent);
       return;
     }
-    const filter = event.target.closest(".filter");
+    const filter = event.target.closest("[data-signal-filter]");
     if (filter) {
-      filter.parentElement.querySelectorAll(".filter").forEach(button => button.classList.remove("active"));
-      filter.classList.add("active");
-      showToast("Filtro visual seleccionado: " + filter.textContent.trim());
+      radarFilter=filter.dataset.signalFilter;
+      filter.parentElement.querySelectorAll("[data-signal-filter]").forEach(button => button.classList.toggle("active",button===filter));
+      renderRadarCard();
     }
   });
 
   document.getElementById("menuToggle").addEventListener("click", () => sidebar.classList.toggle("open"));
-  loadNvdaData().then(data => { nvdaData=data; renderRadarCard(); }).catch(error => { const host=document.getElementById("radarCards"); if(host)host.innerHTML='<article class="panel radar-card"><div class="radar-card-top"><b>NVDA · Datos no disponibles</b><span class="signal-tag neutral">Sin señal</span></div><p>'+error.message+'</p><div class="radar-card-foot">Comprueba que el servidor local está activo y las claves Paper están configuradas.</div></article>'; });
+  loadNvdaData().then(data => { nvdaData=data; renderRadarCard(); }).catch(error => { const host=document.getElementById("radarCards"); if(host){const card=document.createElement("article");card.className="panel radar-card";const title=document.createElement("b");title.textContent="NVDA · Datos no disponibles";const message=document.createElement("p");message.textContent=error.message;const foot=document.createElement("div");foot.className="radar-card-foot";foot.textContent="Comprueba que el servidor local está activo y las claves Paper están configuradas.";card.append(title,message,foot);host.replaceChildren(card);} });
   const refreshDemo = document.getElementById("refreshDemo");
   if (refreshDemo) refreshDemo.addEventListener("click", () => showToast("Vista de demostración: no hay datos nuevos."));
   document.getElementById("assetSearch").addEventListener("input", event => {
