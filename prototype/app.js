@@ -22,6 +22,8 @@
   function signalFor(snapshot) {
     const active = state.history?.active?.[snapshot.symbol];
     if (active) return { status: "hold", label: "MANTENER", sellPrice: active.targetPrice, stopPrice: active.stopPrice };
+    const latestSell = state.history?.events?.find(event => event.symbol === snapshot.symbol && event.side === "SELL" && event.signalDate === snapshot.observedAt);
+    if (latestSell) return { status: "sell", label: "VENDER", sellPrice: latestSell.limitPrice };
     const signal = snapshot.signal;
     if (signal.status === "buy") return { status: "buy", label: "COMPRAR", buyPrice: signal.levels.maxEntry, sellPrice: signal.levels.target, stopPrice: signal.levels.invalidation };
     if (signal.status === "avoid") return { status: "avoid", label: "NO COMPRAR" };
@@ -30,13 +32,13 @@
   function renderRadar() {
     const host = document.getElementById("radarCards");
     if (!host || !state.radar) return;
-    const items = state.radar.snapshots.filter(item => state.filter === "all" || (state.filter === "buy" ? signalFor(item).status === "buy" : state.filter === "wait" ? ["wait", "hold"].includes(signalFor(item).status) : signalFor(item).status === "avoid"));
+    const items = state.radar.snapshots.filter(item => state.filter === "all" || (state.filter === "buy" ? signalFor(item).status === "buy" : state.filter === "wait" ? ["wait", "hold"].includes(signalFor(item).status) : ["avoid", "sell"].includes(signalFor(item).status)));
     if (!items.length) {
       host.innerHTML = '<article class="panel radar-card"><p>No hay activos en este filtro. El radar no inventa oportunidades.</p></article>';
     } else {
       host.innerHTML = items.map(item => {
         const signal = signalFor(item);
-        const tag = signal.status === "buy" ? "buy" : signal.status === "avoid" ? "neutral" : "watch";
+        const tag = signal.status === "buy" ? "buy" : ["avoid", "sell"].includes(signal.status) ? "neutral" : "watch";
         const levels = signal.buyPrice ? '<div class="levels"><div><small>COMPRAR HASTA</small><b>' + money(signal.buyPrice) + '</b></div><div><small>VENDER OBJETIVO</small><b>' + money(signal.sellPrice) + '</b></div><div><small>INVALIDACIÓN</small><b>' + money(signal.stopPrice) + '</b></div></div>' : signal.sellPrice ? '<div class="levels"><div><small>VENDER OBJETIVO</small><b>' + money(signal.sellPrice) + '</b></div><div><small>INVALIDACIÓN</small><b>' + money(signal.stopPrice) + '</b></div></div>' : "";
         const reasons = item.signal.reasons?.slice(0, 2).map(esc).join(" · ") || "Sin condiciones suficientes para emitir señal.";
         return '<article class="panel radar-card"><div class="radar-card-top"><div class="asset-heading"><span class="asset-logo">' + esc(item.symbol.slice(0, 1)) + '</span><span><b>' + esc(item.name) + '</b><small>' + esc(item.symbol) + ' · ' + esc(item.market) + ' · Alpaca IEX</small></span></div><span class="signal-tag ' + tag + '">' + signal.label + '</span></div><div class="score-line"><div><strong>' + esc(item.signal.score ?? "—") + '</strong><small>/100 reglas</small></div><div class="score-track"><i style="width:' + esc(item.signal.score ?? 0) + '%"></i></div></div><p>' + reasons + '</p>' + levels + '<div class="radar-card-foot"><span>Último cierre: <b>' + esc(item.observedAt) + '</b></span><button class="text-link" data-asset="' + esc(item.symbol) + '">Ver ficha →</button></div></article>';
@@ -54,7 +56,7 @@
     if (!body || !state.radar) return;
     body.innerHTML = state.radar.snapshots.map(item => {
       const s = signalFor(item);
-      const klass = s.status === "buy" ? "buy" : s.status === "avoid" ? "neutral" : "watch";
+      const klass = s.status === "buy" ? "buy" : ["avoid", "sell"].includes(s.status) ? "neutral" : "watch";
       return '<tr data-asset="' + esc(item.symbol) + '"><td><b>' + esc(item.name) + '</b><small>' + esc(item.symbol) + ' · ' + esc(item.market) + '</small></td><td>Acción</td><td>' + money(item.signal.observedPrice) + '</td><td>—</td><td><span class="signal-tag ' + klass + '">' + s.label + '</span></td><td><span class="quality">OK</span></td></tr>';
     }).join("");
     const heading = document.querySelector("#page-assets .page-heading p");
