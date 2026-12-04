@@ -61,7 +61,7 @@ export async function recordRadarSnapshot(file, snapshot) {
     // If target and stop are both touched in one daily candle, assume the stop happened first.
     if (last.low <= active.stopPrice) exit = { reason: "stop", price: active.stopPrice };
     else if (last.high >= active.targetPrice) exit = { reason: "target", price: active.targetPrice };
-    else if (signal.status === "avoid") exit = { reason: "technical_invalidation", price: last.close };
+    else if (signal.status === "avoid") exit = { reason: signal.newsStatus === "risk_block" ? "news_risk_invalidation" : "technical_invalidation", price: last.close };
     if (exit) {
       state.events.push({
         id: eventId(symbol, "SELL", observedAt, signal.version), symbol, side: "SELL",
