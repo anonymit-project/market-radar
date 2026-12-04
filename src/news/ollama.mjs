@@ -87,7 +87,7 @@ export async function analyzeNewsWithOllama({ articles, model = process.env.OLLA
   for (const item of parsed.analyses) {
     const article = byId.get(item?.id);
     if (!article || !validAnalysis(item, article)) return { status: "invalid", analyses: [], error: "Model output failed schema validation", model };
-    analyses.push({ ...item, sourceType: article.sourceType, url: articles.find(x => x.id === item.id)?.url });
+    analyses.push({ ...item, sourceType: article.sourceType, primarySourceFor: article.primarySourceFor || [], url: articles.find(x => x.id === item.id)?.url });
   }
   return { status: "ready", analyses, model, analyzedAt: new Date().toISOString() };
 }
@@ -97,14 +97,33 @@ export async function analyzeNewsWithOllama({ articles, model = process.env.OLLA
  * An unavailable model or empty news batch makes the radar wait rather than
  * presenting a technical-only candidate as an actionable purchase.
  */
-export function applyNewsRiskGate(signal, newsContext) {
-  if (!signal || signal.status !== "buy") return { ...signal, newsStatus: newsContext?.status || "unavailable" };
-  if (newsContext?.status !== "ready" || !Array.isArray(newsContext.analyses) || newsContext.analyses.length === 0) {
+export function applyNewsRiskGate(signal, newsContext, symbol) {
+  if (!signal) return signal;
+  const analyses = Array.isArray(newsContext?.analyses) ? newsContext.analyses : [];
+  const relevant = analyses.filter(item =>
+    item.symbol === symbol &&
+    item.sentiment === "negative" &&
+    item.materiality === "high" &&
+    item.confidence >= 0.8 &&
+    !item.rumorOrUnconfirmed &&
+    !item.requiresPrimaryConfirmation &&
+    item.sourceType === "potential_primary" &&
+    Array.isArray(item.primarySourceFor) &&
+    item.primarySourceFor.includes(symbol)
+  );
+  if (relevant.length && signal.status !== "abstain") {
+    return {
+      ...signal, status: "avoid", label: "Evitar", levels: null, newsStatus: "risk_block",
+      reasons: [...(signal.reasons || []), "Compra bloqueada / señal activa invalidada por catalizador negativo material de fuente primaria: " + relevant.map(item => item.factSummary).join("; ")]
+    };
+  }
+  if (signal.status !== "buy") return { ...signal, newsStatus: newsContext?.status || "unavailable" };
+  if (newsContext?.status !== "ready" || analyses.length === 0) {
     return { ...signal, status: "wait", label: "Esperar", levels: null, newsStatus: newsContext?.status || "unavailable", reasons: [...signal.reasons, "Compra bloqueada: análisis de noticias no disponible o sin evidencia reciente"] };
   }
-  const relevant = newsContext.analyses.filter(item => item.symbol && item.sentiment === "negative" && item.materiality === "high" && item.confidence >= 0.8 && !item.rumorOrUnconfirmed && !item.requiresPrimaryConfirmation && item.sourceType === "potential_primary");
-  if (relevant.length) {
-    return { ...signal, status: "avoid", label: "Evitar", levels: null, newsStatus: "risk_block", reasons: [...signal.reasons, "Compra bloqueada por catalizador negativo material: " + relevant.map(item => item.factSummary).join("; ")] };
+  const assetAnalyses = analyses.filter(item => item.symbol === symbol);
+  if (assetAnalyses.length === 0) {
+    return { ...signal, status: "wait", label: "Esperar", levels: null, newsStatus: "no_asset_news", reasons: [...signal.reasons, "Compra bloqueada: no hay noticias recientes asociadas de forma suficiente a este activo"] };
   }
-  return { ...signal, newsStatus: "ready", reasons: [...signal.reasons, "Noticias recientes analizadas; sin veto negativo de alta materialidad"] };
+  return { ...signal, newsStatus: "ready", reasons: [...signal.reasons, "Noticias recientes analizadas; sin veto negativo de fuente primaria"] };
 }
