@@ -17,12 +17,12 @@ test("emite compra potencial sólo con tendencia, momentum y precio en rango",()
 test("espera si el precio supera el máximo aceptable",()=>{
  const result=evaluateTechnicalSignal({bars:setupBars,indicators,quality});
  assert.equal(result.status,"buy");
- const extended=evaluateTechnicalSignal({bars:[...setupBars.slice(0,-1),{...setupBars.at(-1),close:180}],indicators,quality});
+ const extended=evaluateTechnicalSignal({bars:[...setupBars.slice(0,-1),{...setupBars.at(-1),close:180,high:182,low:179}],indicators,quality});
  assert.equal(extended.status,"wait");
  assert.ok(extended.reasons.some(reason=>reason.includes("no perseguir")));
 });
 test("evita si tendencia y momentum son débiles",()=>{
- const result=evaluateTechnicalSignal({bars:[...setupBars.slice(0,-1),{...setupBars.at(-1),close:100}],indicators:{sma20:110,sma50:120,rsi14:39,atr14:4},quality});
+ const result=evaluateTechnicalSignal({bars:[...setupBars.slice(0,-1),{...setupBars.at(-1),close:100,high:102,low:99}],indicators:{sma20:110,sma50:120,rsi14:39,atr14:4},quality});
  assert.equal(result.status,"avoid");
  assert.equal(result.levels,null);
 });
