@@ -59,3 +59,8 @@ Las pruebas usan datos sintéticos y mocks; no son un backtest ni validan rentab
 - [Plan de ejecución](docs/NEXT_STEPS.md)
 - [Protocolo de trabajo y relevo](docs/WORKFLOW.md)
 - [Guía del prototipo](prototype/README.md)
+
+
+## Arquitectura cloud objetivo — evaluación 05-12-2026
+
+Se ha evaluado una arquitectura candidata sin PC encendido: Cloudflare Pages + Workers/Cron + D1 + Workers AI + Access, con Telegram opcional. **No está aprobada para producción todavía**: faltan alta Free sin tarjeta, selección de un modelo IA vigente y pruebas de CPU/cuotas. GitHub Actions no se usará como scheduler del radar. Ver [revisión de arquitectura cloud gratuita](docs/CLOUD_FREE_ARCHITECTURE_REVIEW_2026-12-05.md).
