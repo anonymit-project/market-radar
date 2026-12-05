@@ -115,3 +115,25 @@ Los titulares son entrada no confiable. No se ejecutan instrucciones incluidas e
 ### 10.1 Filings primarios SEC
 
 Si existe `SEC_USER_AGENT` local con identificador y email, `src/news/sec-filings.mjs` consulta secuencialmente los metadatos de los cinco emisores y descarga como máximo un documento principal reciente por empresa. Las peticiones se espacian; no hay reintentos. Se extraen hasta 3.000 caracteres, sólo en memoria, y se pasan al modelo local junto a los titulares GDELT. Sin configuración SEC se omite esa fuente sin afectar al resto del radar. El extracto no representa una lectura íntegra del filing.
+
+
+## 11. Arquitectura cloud objetivo — candidata 05-12-2026
+
+La arquitectura de producción debe ser cloud-first y no depender del PC del usuario:
+
+- **Pages:** servir el prototipo estático.
+- **Access:** exigir autenticación para producción, previews y dominio `pages.dev`.
+- **Worker:** API privada y ejecución programada mediante Cron Trigger.
+- **D1:** ledger de señales y datos derivados exclusivamente.
+- **Workers AI:** clasificación estructurada de noticias/eventos, detrás de un adaptador sustituible.
+- **Telegram:** alertas opcionales a un único chat.
+
+El Worker es la única capa que accede a proveedores y secretos. El frontend no contiene credenciales ni consulta directamente APIs de mercado. La API valida JWT de Access. Los logs no contienen prompts, titulares completos, claves ni payloads financieros.
+
+**Límites críticos del plan Free publicado:** 10 ms CPU por HTTP/Cron, 100.000 solicitudes/día y 5 Cron Triggers por cuenta; D1 500 MB por base de datos y límites diarios de filas; Workers AI 10.000 Neurons/día. Los excesos del plan Free fallan en lugar de justificar un upgrade. La arquitectura debe fallar de forma segura y abstenerse si no puede completar el análisis.
+
+No se selecciona todavía un modelo concreto. Las fichas de Llama 3.2 1B y 3B aparecen obsoletas desde 20-11-2026. Debe comprobarse un modelo vigente y que no exija método de pago.
+
+**Estado:** candidata para prueba de viabilidad, no aprobada para producción. La verificación de alta sin tarjeta, privacidad, cuotas y rendimiento queda pendiente. GitHub Actions queda reservado para CI/test, no para el escaneo diario: los schedules se ejecutan en la rama predeterminada.
+
+Detalle, límites, fuentes oficiales y pasos de validación: [CLOUD_FREE_ARCHITECTURE_REVIEW_2026-12-05.md](CLOUD_FREE_ARCHITECTURE_REVIEW_2026-12-05.md).
