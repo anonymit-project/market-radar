@@ -455,3 +455,17 @@ NVDA, MSFT, META, AMZN y CNI (Canadian National Railway, ticker estadounidense).
 - Una señal técnica BUY sólo supera el filtro de noticias si existe evidencia primaria potencial del mismo emisor, confianza del modelo ≥0,65, sin rumor y sin confirmación pendiente.
 - Un catalizador negativo de alta materialidad con confianza ≥0,8 y fuente primaria invalida la señal activa. Si la confianza está entre 0,65 y 0,8, bloquea una nueva compra pero no fuerza la salida de una señal activa.
 - Estos umbrales son controles conservadores iniciales, no probabilidades calibradas. Deben revisarse con ejemplos etiquetados y seguimiento prospectivo.
+
+
+## Arquitectura cloud gratuita — 05-12-2026 (candidata, pendiente de validación)
+
+- El requisito de 0 € se mantiene absoluto: sin tarjeta, sin Workers Paid, sin créditos prepago y sin cargos por exceso.
+- Cloudflare Pages + Workers/Cron + D1 + Workers AI + Access es la candidata principal para evitar que el PC permanezca encendido.
+- Telegram Bot API es el candidato de notificaciones, sólo a un chat privado.
+- GitHub Actions no será el scheduler del producto: los eventos schedule se ejecutan en la rama predeterminada, pueden retrasarse y el uso de repositorios privados está sujeto a cuotas/facturación.
+- No se fija aún modelo de IA: Llama 3.2 1B y 3B aparecen obsoletos desde 20-11-2026.
+- Límites de Cloudflare Free que condicionan diseño: 10 ms CPU por ejecución Worker/Cron, 5 Cron Triggers por cuenta, 10.000 Neurons/día y límites diarios D1. El exceso debe provocar abstención/fallo controlado, nunca un upgrade.
+- Pages debe estar protegido con Cloudflare Access tanto en producción como en previews; la API valida JWT.
+- No se han creado cuentas, recursos, credenciales ni desplegado servicios. La arquitectura no está aprobada para producción hasta verificar alta sin tarjeta, modelo, CPU, cuotas, términos y privacidad.
+- Alpaca IEX sigue siendo piloto USA parcial; Europa no tiene fuente aprobada.
+- Evidencia y enlaces: `docs/CLOUD_FREE_ARCHITECTURE_REVIEW_2026-12-05.md`.
