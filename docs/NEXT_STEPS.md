@@ -81,3 +81,26 @@ La IA interpretará noticias/resultados y aportará contexto, pero los precios y
 ## Criterio de finalización
 
 El producto estará listo para seguimiento prospectivo cuando el escaneo diario, el ledger, la interpretación de noticias, la decisión combinada y la evaluación estén integrados y probados. La validez de la estrategia se decidirá con resultados observados, no por superar tests de software.
+
+
+## Hito prioritario nuevo: arquitectura cloud 0 € (05-12-2026)
+
+### Objetivo
+
+Sustituir el servidor local/Ollama por una arquitectura cloud que funcione con el PC apagado y cuyo coste sea siempre 0 €.
+
+### Estado
+
+- [x] Evaluación documental inicial de Cloudflare Pages, Workers/Cron, D1, Workers AI y Access.
+- [x] Evaluación de GitHub Actions como scheduler: descartado para producción por depender de la rama predeterminada, retrasos y cuotas/facturación.
+- [x] Evaluación inicial de Telegram como canal gratuito de alertas.
+- [ ] Confirmar que el alta Cloudflare Free y Workers AI se pueden habilitar sin tarjeta ni método de pago.
+- [ ] Elegir un modelo Workers AI vigente; no usar Llama 3.2 1B/3B porque aparecen obsoletos desde 20-11-2026.
+- [ ] Medir el límite de 10 ms CPU por Cron con el escaneo real; si no cabe, dividir trabajo o reducir universo.
+- [ ] Diseñar D1 sólo para ledger derivado, sin OHLCV crudo ni noticias completas.
+- [ ] Implementar Access en Pages production, previews y Worker API antes de publicar datos.
+- [ ] Construir un vertical slice sin llamadas reales a proveedores ni consumo de cuotas.
+- [ ] Tras autorización explícita, hacer una prueba real acotada y comprobar consumo/costes.
+- [ ] Migrar el prototipo y ledger sólo cuando los límites anteriores estén resueltos.
+
+No activar Workers Paid, añadir tarjeta, comprar créditos ni superar límites gratuitos. La arquitectura sigue siendo candidata, no producción. Ver `docs/CLOUD_FREE_ARCHITECTURE_REVIEW_2026-12-05.md`.
