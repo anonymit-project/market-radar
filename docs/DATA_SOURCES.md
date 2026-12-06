@@ -1052,3 +1052,8 @@ Informe: [EUROPEAN_LSEG_CBOE_SIX_RESEARCH_2026-12-02.md](EUROPEAN_LSEG_CBOE_SIX_
 - Requiere `SEC_USER_AGENT` local con identificador y correo de contacto. Si no está configurado correctamente, SEC se omite sin hacer llamadas. Las peticiones se espacian 125 ms y no hay reintentos.
 - El filing y su dominio se clasifican como fuente primaria del emisor; el modelo sigue obligado a abstenerse ante ambigüedad. El extracto inicial no garantiza cubrir la información material del documento completo.
 - Estado: código y tests añadidos; pendiente prueba local con User-Agent real y comprobación de calidad del extracto.
+
+
+## Adaptadores cloud — prototipo 06-12-2026
+
+Alpaca IEX sigue siendo fuente parcial para el piloto USA; el adaptador solicita un máximo de 65 barras por símbolo. GDELT aporta hasta cinco titulares/metadatos; no se descarga artículo completo. Europa sigue sin fuente aprobada. Workers AI queda desacoplado y sin modelo asignado. Ninguno de estos adaptadores se invocó contra proveedores durante pruebas: sólo mocks. Revisar términos y límites antes de cualquier despliegue.

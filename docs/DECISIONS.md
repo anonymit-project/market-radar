@@ -469,3 +469,9 @@ NVDA, MSFT, META, AMZN y CNI (Canadian National Railway, ticker estadounidense).
 - No se han creado cuentas, recursos, credenciales ni desplegado servicios. La arquitectura no está aprobada para producción hasta verificar alta sin tarjeta, modelo, CPU, cuotas, términos y privacidad.
 - Alpaca IEX sigue siendo piloto USA parcial; Europa no tiene fuente aprobada.
 - Evidencia y enlaces: `docs/CLOUD_FREE_ARCHITECTURE_REVIEW_2026-12-05.md`.
+
+## Vertical slice cloud (06-12-2026)
+
+Cloudflare sigue como arquitectura candidata, no producción. Worker privado valida JWT de Access, separa Cron/API/adaptadores/IA/persistencia y mantiene un Cron por símbolo. El slice sólo emite WAIT/ABSTAIN hasta validar filtro de evidencia; AI_MODEL no está fijado. D1 guarda sólo señales derivadas y metadatos estructurados. Sin despliegue, cuentas ni llamadas reales.
+
+- El binding AI se omite de wrangler.toml local porque Wrangler confirma que Workers AI sigue siendo remoto en dev local; no usar hasta autorización expresa.

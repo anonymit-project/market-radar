@@ -53,3 +53,8 @@ Se calculan retornos desde el cierre observado en el momento de la señal a 1/5/
 - El histórico prospectivo necesita que el servidor esté encendido.
 - Las pruebas unitarias verifican el software, no que la estrategia sea rentable.
 
+
+
+## Conexión Worker futura
+
+prototype/app.js acepta window.MARKET_RADAR_API_URL como origen de API (con /api/radar). Vacío mantiene el servidor local de hoy. Para Pages y API en dominios distintos se requiere Access en ambos y UI_ORIGIN exacto en Worker. El slice API no dispone aún de historial prospectivo y no debe desplegarse antes de probar privacidad y CORS.

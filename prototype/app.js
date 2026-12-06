@@ -115,10 +115,10 @@
     const ind = item.indicators;
     document.getElementById("detailRsi").textContent = ind.rsi14;
     document.getElementById("detailRsiFoot").textContent = "RSI 14";
-    document.getElementById("detailSma20").textContent = money(ind.sma20);
-    document.getElementById("detailSma50").textContent = money(ind.sma50);
-    document.getElementById("detailAtr").textContent = money(ind.atr14);
-    document.getElementById("detailVolatility").textContent = ind.volatility20AnnualizedPct + "%";
+    document.getElementById("detailSma20").textContent = (Number.isFinite(ind.sma20) ? money(ind.sma20) : "—");
+    document.getElementById("detailSma50").textContent = (Number.isFinite(ind.sma50) ? money(ind.sma50) : "—");
+    document.getElementById("detailAtr").textContent = (Number.isFinite(ind.atr14) ? money(ind.atr14) : "—");
+    document.getElementById("detailVolatility").textContent = (Number.isFinite(ind.volatility20AnnualizedPct) ? ind.volatility20AnnualizedPct + "%" : "—");
     document.getElementById("detailDisclaimer").textContent = item.signal.newsStatus === "risk_block" ? "Riesgo negativo material detectado en fuente primaria potencial; salida experimental, no ejecutada. Sin backtesting validado." : item.signal.newsStatus === "ready" ? "Noticias recientes analizadas por Ollama local; no equivale a verificación factual. Señal experimental sin backtesting validado." : "Sin evidencia primaria reciente suficiente; el radar bloquea nuevas compras. Señal experimental sin backtesting validado.";
     document.querySelectorAll("#page-asset-detail > article.panel").forEach(panel => panel.hidden = true);
     document.querySelector("#page-asset-detail .chart-panel").hidden = true;
@@ -126,11 +126,12 @@
     navigate("asset-detail");
   }
   async function loadRadar() {
-    const response = await fetch("/api/radar", { cache: "no-store" });
+    const apiBase = String(window.MARKET_RADAR_API_URL || "").replace(/\/$/, "");
+    const response = await fetch(apiBase + "/api/radar", { cache: "no-store", credentials: "include" });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "No se pudo consultar el radar.");
     state.radar = data;
-    state.history = data.history || await (await fetch("/api/history", { cache: "no-store" })).json();
+    state.history = data.history || await (await fetch(apiBase + "/api/history", { cache: "no-store", credentials: "include" })).json();
     renderRadar(); renderAssets(); renderHistory();
   }
   document.addEventListener("click", event => {

@@ -104,3 +104,13 @@ Sustituir el servidor local/Ollama por una arquitectura cloud que funcione con e
 - [ ] Migrar el prototipo y ledger sólo cuando los límites anteriores estén resueltos.
 
 No activar Workers Paid, añadir tarjeta, comprar créditos ni superar límites gratuitos. La arquitectura sigue siendo candidata, no producción. Ver `docs/CLOUD_FREE_ARCHITECTURE_REVIEW_2026-12-05.md`.
+
+
+### Vertical slice Worker (06-12-2026)
+- [x] Worker modular, API, Access JWT, adaptadores, migración D1 y conexión configurable del prototipo.
+- [x] Tests Node con mocks: 33/33 pasan; benchmark local síncrono <10 ms orientativo, no equivale al CPU medido por Cloudflare.
+- [x] Wrangler local arranca con D1 local; migración 0001 aplicada en emulación y GET /api/radar rechaza solicitudes anónimas (401). Sin proveedor externo.
+- [ ] Medir CPU Free real sólo tras confirmación manual de alta sin tarjeta y autorización; nunca desplegar antes.
+- [ ] Revisar modelo vigente/licencia/cuota/cero facturación; IA desactivada hasta entonces.
+
+- [x] Retirado el binding AI del modo local para impedir llamadas remotas accidentales de Wrangler; conservar AI_MODEL vacío.

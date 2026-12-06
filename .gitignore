@@ -6,3 +6,6 @@
 # Local-only market radar history and validation artifacts
 data/
 validation-results/
+
+# Wrangler local emulator artifacts
+.wrangler/

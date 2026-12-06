@@ -1,0 +1,22 @@
+name = "market-radar"
+main = "cloud/worker.mjs"
+compatibility_date = "2026-12-06"
+workers_dev = false
+
+[vars]
+# Set these only after manual confirmation that the selected account remains Free.
+# No model is selected in source control.
+ACCESS_ISSUER = ""
+ACCESS_AUD = ""
+AI_MODEL = ""
+UI_ORIGIN = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "market-radar"
+database_id = "00000000-0000-4000-8000-000000000001"
+migrations_dir = "cloud/migrations"
+
+
+[triggers]
+crons = ["15 22 * * 1-5", "18 22 * * 1-5", "21 22 * * 1-5", "24 22 * * 1-5", "27 22 * * 1-5"]

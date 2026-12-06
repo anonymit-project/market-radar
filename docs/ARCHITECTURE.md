@@ -137,3 +137,12 @@ No se selecciona todavía un modelo concreto. Las fichas de Llama 3.2 1B y 3B ap
 **Estado:** candidata para prueba de viabilidad, no aprobada para producción. La verificación de alta sin tarjeta, privacidad, cuotas y rendimiento queda pendiente. GitHub Actions queda reservado para CI/test, no para el escaneo diario: los schedules se ejecutan en la rama predeterminada.
 
 Detalle, límites, fuentes oficiales y pasos de validación: [CLOUD_FREE_ARCHITECTURE_REVIEW_2026-12-05.md](CLOUD_FREE_ARCHITECTURE_REVIEW_2026-12-05.md).
+
+## Cloud vertical slice local (06-12-2026)
+
+Worker modular en cloud/: API con JWT Cloudflare Access, cinco Cron por símbolo, adaptadores Alpaca/GDELT/Workers AI y migración D1 derivada. El prototipo acepta MARKET_RADAR_API_URL. El slice sólo produce ESPERAR/ABSTENERSE hasta validar evidencia. Modelo sin seleccionar. node --test: 33/33 mocks. La medición local <10 ms no verifica CPU real de Cloudflare. No desplegado ni se llamó a proveedores.
+
+
+El binding AI no forma parte del emulador local: Wrangler advierte que Workers AI accede a recursos remotos incluso en dev local. Se omite para impedir consumo accidental; el adaptador devuelve not_configured. Cualquier enlace de IA requiere autorización explícita posterior.
+
+Fuentes operativas para revalidar límites/API: https://developers.cloudflare.com/workers/platform/limits/ y https://developers.cloudflare.com/workers-ai/features/json-mode/. Wrangler 4.171.0 avisa que el binding AI usa recursos remotos también en dev local; se dejó fuera del perfil local.
