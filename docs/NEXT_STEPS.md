@@ -116,3 +116,12 @@ No activar Workers Paid, añadir tarjeta, comprar créditos ni superar límites 
 - [x] Retirado el binding AI del modo local para impedir llamadas remotas accidentales de Wrangler; conservar AI_MODEL vacío.
 
 - [x] Adaptador Alpaca solicita explícitamente intervalo histórico acotado y normaliza orden; test mock asegura start/end y barras recientes.
+
+
+### Pendientes de resiliencia cloud — actualización 07-12-2026
+- [ ] En checkout local, cubrir con mocks el fallo de escritura D1 durante Cron y confirmar que queda observable sin filtrar secretos, titulares completos ni payloads financieros.
+- [ ] Evaluar escritura atómica/batch D1 para señal y evaluaciones; especificar recuperación ante escritura parcial.
+- [ ] Aclarar contrato de health: renombrar o documentar health del proceso, y probar con mock el caso de D1 no disponible; no afirmar salud integral si sólo responde el Worker.
+- [ ] Repetir pruebas Node y emulación local D1/Wrangler sólo con mocks; no ejecutar Cron ni adaptadores hacia proveedores.
+- [ ] Revisar Access en producción y previews sólo en entorno autorizado.
+- [ ] Mantener pendiente la medición real de CPU 10 ms hasta confirmación manual de alta Free sin tarjeta y autorización explícita. No fijar IA sin verificación de vigencia, licencia, cuota y cero facturación.
