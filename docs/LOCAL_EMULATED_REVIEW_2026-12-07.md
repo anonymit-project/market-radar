@@ -4,8 +4,9 @@
 
 - Repositorio: https://github.com/anonymit-project/market-radar
 - Rama: `research/explorer-design-2026-11-24` (existe en remoto).
-- Comparación GitHub rama contra `main`: `ahead_by=233`, `behind_by=0`, estado `ahead`.
-- El último HEAD recordado en la sesión previa era `9853f9fbc93ae92dbd2f6c3ef82a979f072efe6a`. La herramienta de comparación confirma el mismo conteo de divergencia que el estado comunicado; no expone en su respuesta el SHA actual de la rama.
+- Comparación final GitHub rama contra `main`: `ahead_by=234`, `behind_by=0`, estado `ahead`.
+- HEAD producido por esta revisión documental: `0a23a5ca5387ec504017fe8a67e2aa7c52cfcd07`.
+- HEAD recordado al inicio de la sesión: `9853f9fbc93ae92dbd2f6c3ef82a979f072efe6a`.
 - `main` permanece en `dcc92fa186d4979fc7ca40a7e23be6607b28f469`.
 - Este entorno contiene sólo el contexto del proyecto y no un checkout Git: no hay `.git`, ni documentos/código en `sources/`. La inspección se hizo leyendo archivos directamente desde la rama GitHub; no se ejecutaron Node, Wrangler ni pruebas en este entorno. No se editaron archivos sincronizados locales.
 
@@ -45,7 +46,7 @@
 
 ## Prompt de relevo
 
-Continúa Market Radar / Radar inversión en https://github.com/anonymit-project/market-radar, rama obligatoria `research/explorer-design-2026-11-24`. Antes de actuar, vuelve a verificar en GitHub el HEAD y la comparación con `main`; el conteo anotado aquí es 233 ahead, 0 behind, pero puede haber cambiado. Lee primero README.md, docs/WORKFLOW.md, docs/DATA_SOURCES.md, docs/DECISIONS.md, docs/NEXT_STEPS.md, docs/ARCHITECTURE.md, docs/CLOUD_FREE_ARCHITECTURE_REVIEW_2026-12-05.md y este informe.
+Continúa Market Radar / Radar inversión en https://github.com/anonymit-project/market-radar, rama obligatoria `research/explorer-design-2026-11-24`. Antes de actuar, vuelve a verificar en GitHub el HEAD y la comparación con `main`; el cierre de esta sesión quedó en HEAD `0a23a5ca5387ec504017fe8a67e2aa7c52cfcd07`, 234 ahead y 0 behind. Lee primero README.md, docs/WORKFLOW.md, docs/DATA_SOURCES.md, docs/DECISIONS.md, docs/NEXT_STEPS.md, docs/ARCHITECTURE.md, docs/CLOUD_FREE_ARCHITECTURE_REVIEW_2026-12-05.md y este informe.
 
 El entorno de esta sesión no tenía checkout Git ni contenidos bajo sources/, por lo que la revisión fue remota y no se pudieron ejecutar pruebas. Hallazgos: Access valida issuer/audience/exp/nbf y firma, CORS usa origen exacto y D1/API falla cerrado; la persistencia es derivada. Una escritura D1 fallida durante Cron se silencia y puede dejar una ejecución sin registro; señal y evaluaciones no usan transacción explícita; health sólo prueba que el Worker responde, no D1.
 
