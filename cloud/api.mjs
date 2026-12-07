@@ -37,7 +37,11 @@ export async function handleApi(request, env, deps = {}) {
   if (request.method !== "GET")
     return json({ error: "method_not_allowed" }, 405);
   if (url.pathname === "/api/health")
-    return json({ status: "ok", mode: "experimental" });
+    return json({
+      status: "ok",
+      mode: "experimental",
+      dependencies: { database: "not_checked" },
+    });
   if (url.pathname !== "/api/radar") return json({ error: "not_found" }, 404);
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);
   try {
