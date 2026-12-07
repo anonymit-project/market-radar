@@ -7,13 +7,25 @@ const CRON_SYMBOLS = new Map([
   ["24 22 * * 1-5", "AMZN"],
   ["27 22 * * 1-5", "CNI"],
 ]);
+
+export function scheduleScan(event, env, ctx, deps = {}) {
+  const symbol = CRON_SYMBOLS.get(event.cron);
+  if (!symbol || !SYMBOLS.includes(symbol) || !env.DB) return;
+  const scan = deps.scan || runScan;
+  const log = deps.log || console.error;
+  ctx.waitUntil(
+    scan(symbol, env).catch(() => {
+      // Keep operational diagnostics useful without logging error payloads.
+      log("radar_scan_failed", { symbol, cron: event.cron });
+    }),
+  );
+}
+
 export default {
   async fetch(request, env) {
     return handleApi(request, env);
   },
   async scheduled(event, env, ctx) {
-    const symbol = CRON_SYMBOLS.get(event.cron);
-    if (!symbol || !SYMBOLS.includes(symbol) || !env.DB) return;
-    ctx.waitUntil(runScan(symbol, env).catch(() => undefined));
+    scheduleScan(event, env, ctx);
   },
 };
