@@ -5,6 +5,7 @@ import { verifyAccessRequest } from "../../cloud/access.mjs";
 import { interpretNews } from "../../cloud/adapters/ai.mjs";
 import { fetchDailyBars } from "../../cloud/adapters/alpaca.mjs";
 import { runScan } from "../../cloud/scan.mjs";
+import { saveSignal } from "../../cloud/persistence/ledger.mjs";
 
 const now = new Date("2026-12-06T00:00:00Z");
 function barsFor(days = 65) {
@@ -356,4 +357,58 @@ test("scheduled scan failures emit only a fixed diagnostic and symbol metadata",
     { symbol: "NVDA", cron: "15 22 * * 1-5" },
   ]);
   assert.equal(JSON.stringify(logged).includes("secret-bearing"), false);
+});
+
+test("ledger batches the signal and assessments as one atomic D1 operation", async () => {
+  const prepared = [];
+  let batchCalls = 0;
+  const db = {
+    prepare(sql) {
+      return {
+        bind(...values) {
+          const statement = { sql, values };
+          prepared.push(statement);
+          return statement;
+        },
+      };
+    },
+    async batch(statements) {
+      batchCalls++;
+      assert.equal(statements.length, 2);
+      throw new Error("mock quota exceeded");
+    },
+  };
+  await assert.rejects(
+    saveSignal(
+      db,
+      {
+        id: "NVDA-2026-12-04",
+        symbol: "NVDA",
+        observedAt: "2026-12-04",
+        status: "wait",
+        maxEntry: null,
+        targetPrice: null,
+        invalidationPrice: null,
+        observedPrice: 123,
+        engineVersion: "technical-v0.1",
+        qualityStatus: "valid",
+        newsStatus: "ready",
+      },
+      [
+        {
+          domain: "investor.example",
+          eventDate: null,
+          sentiment: "neutral",
+          materiality: "low",
+          confidence: 0.5,
+          sourceType: "potential_primary",
+        },
+      ],
+      "mock-classifier",
+    ),
+    /mock quota exceeded/,
+  );
+  assert.equal(batchCalls, 1);
+  assert.match(prepared[0].sql, /INSERT INTO signals/);
+  assert.match(prepared[1].sql, /INSERT OR IGNORE INTO news_assessments/);
 });
