@@ -314,3 +314,46 @@ test("Access verification fails closed without issuer/audience and makes no JWKS
   assert.equal(accepted, false);
   assert.equal(requested, false);
 });
+
+test("health reports that D1 is not checked and does not claim database health", async () => {
+  let touched = false;
+  const response = await handleApi(
+    new Request("https://api.example/api/health"),
+    {
+      DB: {
+        prepare() {
+          touched = true;
+          throw new Error("should not query D1");
+        },
+      },
+    },
+    { verifyAccess: async () => true },
+  );
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {
+    status: "ok",
+    mode: "experimental",
+    dependencies: { database: "not_checked" },
+  });
+  assert.equal(touched, false);
+});
+
+test("scheduled scan failures emit only a fixed diagnostic and symbol metadata", async () => {
+  const { scheduleScan } = await import("../../cloud/worker.mjs");
+  let pending, logged;
+  scheduleScan(
+    { cron: "15 22 * * 1-5" },
+    { DB: {} },
+    { waitUntil(promise) { pending = promise; } },
+    {
+      scan: async () => { throw new Error("secret-bearing provider payload"); },
+      log: (...args) => { logged = args; },
+    },
+  );
+  await pending;
+  assert.deepEqual(logged, [
+    "radar_scan_failed",
+    { symbol: "NVDA", cron: "15 22 * * 1-5" },
+  ]);
+  assert.equal(JSON.stringify(logged).includes("secret-bearing"), false);
+});
