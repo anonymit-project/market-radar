@@ -4,7 +4,7 @@
 
 - Rama obligatoria: `research/explorer-design-2026-11-24`; GitHub confirma que existe.
 - Comparación rama contra `main`: `ahead_by=235`, `behind_by=0`, estado `ahead`; `main`/merge base observado: `dcc92fa186d4979fc7ca40a7e23be6607b28f469`.
-- El SHA de punta de rama no se pudo consultar directamente con las herramientas disponibles. El HEAD comunicado al iniciar, `0a23a5ca5387ec504017fe8a67e2aa7c52cfcd07`, existe como commit, pero no se afirma que siga siendo HEAD.
+- HEAD confirmado por el último commit de documentación de esta sesión: `5dd7870ac95d71b8b7d82f11f62ab40ff44b4d4d` (pendiente de confirmar si se escribe otro cambio).
 
 ## Trabajo y límites de esta sesión
 
@@ -20,7 +20,7 @@
 
 ## Prompt de relevo
 
-Continúa Market Radar / Radar inversión en https://github.com/anonymit-project/market-radar, sólo en `research/explorer-design-2026-11-24`. Antes de actuar, verifica el HEAD exacto y compara con `main`: al inicio de este relevo la rama estaba 235 ahead y 0 behind, pero el SHA de HEAD no pudo confirmarse directamente y pudo cambiar tras las actualizaciones documentales. Lee README.md, docs/WORKFLOW.md, docs/DATA_SOURCES.md, docs/DECISIONS.md, docs/NEXT_STEPS.md, docs/ARCHITECTURE.md, docs/CLOUD_FREE_ARCHITECTURE_REVIEW_2026-12-05.md y docs/LOCAL_EMULATED_REVIEW_2026-12-07_FOLLOWUP.md.
+Continúa Market Radar / Radar inversión en https://github.com/anonymit-project/market-radar, sólo en `research/explorer-design-2026-11-24`. Antes de actuar, verifica el HEAD exacto y compara con `main`: al último control la rama estaba 238 ahead y 0 behind, y el commit más reciente escrito era `5dd7870ac95d71b8b7d82f11f62ab40ff44b4d4d`; verifica ambos antes de actuar porque el estado puede cambiar. Lee README.md, docs/WORKFLOW.md, docs/DATA_SOURCES.md, docs/DECISIONS.md, docs/NEXT_STEPS.md, docs/ARCHITECTURE.md, docs/CLOUD_FREE_ARCHITECTURE_REVIEW_2026-12-05.md y docs/LOCAL_EMULATED_REVIEW_2026-12-07_FOLLOWUP.md.
 
 El entorno actual no tenía checkout Git ni sources/, por lo que no se ejecutaron pruebas. Continúa pruebas locales/emuladas sólo con mocks; no ejecutes Cron ni proveedores. Prioridad: tests mock para fallo D1 durante Cron, persistencia atómica de señal/evaluaciones y contrato health ante D1 caído. Revisa Access en producción/previews sólo cuando exista entorno autorizado.
 
