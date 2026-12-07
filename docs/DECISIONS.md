@@ -486,3 +486,11 @@ Corrección del adaptador Alpaca (07-12-2026): la API histórica limita por defe
 - Se mantienen como hallazgos de la revisión remota anterior: la escritura de señal/evaluaciones no es transaccional; un fallo D1 durante Cron puede quedar silenciado y sin registro; `/api/health` confirma respuesta del Worker, no salud de D1. No se ejecutó Cron ni se llamó a proveedores.
 - Próxima implementación en checkout: tests con mocks que fuercen fallo de escritura D1, comprueben que el error queda observable sin registrar datos sensibles y definan la semántica de health ante D1 no disponible. Evaluar batch/transacción D1 para mantener señal y evaluaciones atómicas.
 - Access en producción/previews sólo se revisará cuando exista un entorno autorizado. IA sigue desactivada hasta verificar vigencia, licencia, cuota y ausencia de facturación. CPU real 10 ms sigue bloqueado hasta confirmación manual de alta Free sin tarjeta y autorización explícita.
+
+
+## Resiliencia de ledger/cron/health — implementación en rama, 07-12-2026
+
+- `saveSignal` agrupa el upsert de señal y las evaluaciones en `DB.batch()`, para que la escritura sea atómica según la semántica transaccional de D1.
+- Un fallo de escaneo programado se registra como `radar_scan_failed` con símbolo y cron solamente; el mensaje/cuerpo de excepción no se registra.
+- `/api/health` conserva su comprobación de proceso y declara `dependencies.database: not_checked`; no ejecuta consultas D1.
+- Se añadieron tests con mocks para fallo de batch, fallo del scan programado y health sin consulta D1. No ejecutados en esta sesión porque no hay checkout local; no declarar verificación hasta ejecutarlos.
