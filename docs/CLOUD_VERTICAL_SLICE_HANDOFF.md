@@ -36,3 +36,9 @@ Criterio: slice local/emulado reproducible, tests verdes, prototipo visual conse
 
 
 Corrección adicional (07-12-2026): se comprobó la referencia actual de Alpaca, cuyo start por defecto limita al inicio del día. El adaptador fija ventana 180 días, end, limit 65 y sort desc, y revierte las barras para el motor cronológico. Sin llamada real; test mock verifica fechas y orden. Referencia: https://docs.alpaca.markets/us/reference/stockbarsingle-1.
+
+
+## Estado exacto de relevo (07-12-2026)
+HEAD actual: c514679de527860e480f7369b8e9622a0c0ef717 (confirmado en checkout y GitHub). Comparación GitHub: 231 commits ahead, 0 behind de main. Working tree limpio tras ese commit. Suite final node --test: 33/33. Wrangler 4.171.0 inicia local con D1, migración verificada; API/health contestan 401 sin JWT. Ninguna cuenta, despliegue, clave o llamada de Alpaca/GDELT/Workers AI.
+
+Pendiente principal: la medición del CPU real de 10 ms requiere cuenta Free manualmente confirmada y autorización expresa. No desplegar ni consumir recursos para resolverla. Revisar también el modelo vigente y los términos antes de habilitar AI.
