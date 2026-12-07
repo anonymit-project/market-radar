@@ -39,6 +39,6 @@ Corrección adicional (07-12-2026): se comprobó la referencia actual de Alpaca,
 
 
 ## Estado exacto de relevo (07-12-2026)
-HEAD actual: c514679de527860e480f7369b8e9622a0c0ef717 (confirmado en checkout y GitHub). Comparación GitHub: 231 commits ahead, 0 behind de main. Working tree limpio tras ese commit. Suite final node --test: 33/33. Wrangler 4.171.0 inicia local con D1, migración verificada; API/health contestan 401 sin JWT. Ninguna cuenta, despliegue, clave o llamada de Alpaca/GDELT/Workers AI.
+Los cambios funcionales quedaron en c514679de527860e480f7369b8e9622a0c0ef717 y después se guardó este documento de relevo. Antes de reanudar, consulta GitHub para obtener el HEAD y comparación vigentes; no asumas que siguen iguales. Suite final node --test: 33/33. Wrangler 4.171.0 inicia local con D1, migración verificada; API/health contestan 401 sin JWT. Ninguna cuenta, despliegue, clave o llamada de Alpaca/GDELT/Workers AI.
 
 Pendiente principal: la medición del CPU real de 10 ms requiere cuenta Free manualmente confirmada y autorización expresa. No desplegar ni consumir recursos para resolverla. Revisar también el modelo vigente y los términos antes de habilitar AI.
