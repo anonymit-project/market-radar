@@ -125,3 +125,11 @@ No activar Workers Paid, añadir tarjeta, comprar créditos ni superar límites 
 - [ ] Repetir pruebas Node y emulación local D1/Wrangler sólo con mocks; no ejecutar Cron ni adaptadores hacia proveedores.
 - [ ] Revisar Access en producción y previews sólo en entorno autorizado.
 - [ ] Mantener pendiente la medición real de CPU 10 ms hasta confirmación manual de alta Free sin tarjeta y autorización explícita. No fijar IA sin verificación de vigencia, licencia, cuota y cero facturación.
+
+
+### Resiliencia cloud — código y tests añadidos 07-12-2026
+- [x] Agrupar el upsert de señal y evaluaciones en un único `DB.batch()` para escritura transaccional.
+- [x] El fallo del scan en Cron deja un diagnóstico fijo con símbolo/cron, sin serializar el error.
+- [x] Health informa `database: not_checked` sin afirmar que D1 está sano ni consultarlo.
+- [x] Añadir cobertura mock para esos tres comportamientos.
+- [ ] Ejecutar la suite Node local y la emulación D1/Wrangler sólo con mocks cuando haya checkout. No ejecutar el Cron ni adaptadores hacia proveedores.
