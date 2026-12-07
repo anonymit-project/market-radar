@@ -478,3 +478,11 @@ Cloudflare sigue como arquitectura candidata, no producción. Worker privado val
 
 
 Corrección del adaptador Alpaca (07-12-2026): la API histórica limita por defecto el inicio al comienzo del día si no se informa start. El adaptador Worker ahora fija ventana de 180 días, solicita las 65 barras más recientes en descendente y las revierte en memoria para el motor cronológico. No se guarda OHLCV. Test mock específico añadido. Referencia: https://docs.alpaca.markets/us/reference/stockbarsingle-1.
+
+
+## Revisión local/emulada de persistencia y fallos — 07-12-2026
+
+- El entorno de esta sesión no contiene checkout Git ni `sources/`; la inspección y documentación se hacen directamente en la rama remota. No se pudieron repetir pruebas locales ni emulación Wrangler.
+- Se mantienen como hallazgos de la revisión remota anterior: la escritura de señal/evaluaciones no es transaccional; un fallo D1 durante Cron puede quedar silenciado y sin registro; `/api/health` confirma respuesta del Worker, no salud de D1. No se ejecutó Cron ni se llamó a proveedores.
+- Próxima implementación en checkout: tests con mocks que fuercen fallo de escritura D1, comprueben que el error queda observable sin registrar datos sensibles y definan la semántica de health ante D1 no disponible. Evaluar batch/transacción D1 para mantener señal y evaluaciones atómicas.
+- Access en producción/previews sólo se revisará cuando exista un entorno autorizado. IA sigue desactivada hasta verificar vigencia, licencia, cuota y ausencia de facturación. CPU real 10 ms sigue bloqueado hasta confirmación manual de alta Free sin tarjeta y autorización explícita.
