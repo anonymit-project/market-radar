@@ -33,3 +33,6 @@ Coste 0 € literal, no tarjeta/trials/créditos/upgrade. No despliegues ni cuen
 6. Revisar diff y publicar cambios sólo en la rama obligatoria si la sesión sigue autorizada; volver a confirmar HEAD/comparación y entregar prompt de relevo actualizado.
 
 Criterio: slice local/emulado reproducible, tests verdes, prototipo visual conservado, documentación actualizada y sin cambios en `main`.
+
+
+Corrección adicional (07-12-2026): se comprobó la referencia actual de Alpaca, cuyo start por defecto limita al inicio del día. El adaptador fija ventana 180 días, end, limit 65 y sort desc, y revierte las barras para el motor cronológico. Sin llamada real; test mock verifica fechas y orden. Referencia: https://docs.alpaca.markets/us/reference/stockbarsingle-1.

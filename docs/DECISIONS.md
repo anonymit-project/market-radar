@@ -475,3 +475,6 @@ NVDA, MSFT, META, AMZN y CNI (Canadian National Railway, ticker estadounidense).
 Cloudflare sigue como arquitectura candidata, no producción. Worker privado valida JWT de Access, separa Cron/API/adaptadores/IA/persistencia y mantiene un Cron por símbolo. El slice sólo emite WAIT/ABSTAIN hasta validar filtro de evidencia; AI_MODEL no está fijado. D1 guarda sólo señales derivadas y metadatos estructurados. Sin despliegue, cuentas ni llamadas reales.
 
 - El binding AI se omite de wrangler.toml local porque Wrangler confirma que Workers AI sigue siendo remoto en dev local; no usar hasta autorización expresa.
+
+
+Corrección del adaptador Alpaca (07-12-2026): la API histórica limita por defecto el inicio al comienzo del día si no se informa start. El adaptador Worker ahora fija ventana de 180 días, solicita las 65 barras más recientes en descendente y las revierte en memoria para el motor cronológico. No se guarda OHLCV. Test mock específico añadido. Referencia: https://docs.alpaca.markets/us/reference/stockbarsingle-1.

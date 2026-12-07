@@ -121,19 +121,25 @@ test("AI adapter stays disabled without a manually selected model and makes no i
   assert.equal(called, false);
 });
 
-test("Alpaca adapter is mockable and never needs a real provider call in tests", async () => {
+test("Alpaca adapter requests a bounded historical window and restores ascending order", async () => {
   let requestUrl;
   const bars = await fetchDailyBars(
     "NVDA",
     { ALPACA_KEY_ID: "mock", ALPACA_SECRET_KEY: "mock" },
     async (url) => {
       requestUrl = new URL(url);
-      return Response.json({ bars: barsFor(1) });
+      return Response.json({ bars: barsFor(3).reverse() });
     },
+    now,
   );
   assert.equal(requestUrl.searchParams.get("feed"), "iex");
   assert.equal(requestUrl.searchParams.get("limit"), "65");
-  assert.equal(bars.length, 1);
+  assert.equal(requestUrl.searchParams.get("sort"), "desc");
+  assert.ok(
+    requestUrl.searchParams.get("start") < requestUrl.searchParams.get("end"),
+  );
+  assert.equal(bars.length, 3);
+  assert.ok(bars[0].t < bars[2].t);
 });
 
 test("vertical slice derives one-symbol data, blocks experimental buys, and persists only its signal", async () => {

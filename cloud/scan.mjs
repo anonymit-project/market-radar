@@ -39,6 +39,7 @@ export async function runScan(symbol, env, deps = {}) {
       symbol,
       env,
       fetchImpl,
+      now,
     );
     bars = normalizeAlpacaBars(raw);
   } catch {

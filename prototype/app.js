@@ -101,7 +101,7 @@
     document.getElementById("detailPrice").textContent = money(item.signal.observedPrice);
     document.getElementById("detailChange").textContent = "Cierre observado " + item.observedAt;
     document.getElementById("detailPriceBadge").textContent = "EOD REAL · IEX";
-    document.getElementById("detailDataMeta").textContent = "Fuente Alpaca · Feed IEX no consolidado · " + item.quality.bars + " barras · " + item.freshnessDays + " días de frescura";
+    document.getElementById("detailDataMeta").textContent = "Fuente Alpaca · Feed IEX no consolidado · " + (item.quality.bars ?? "—") + " barras · " + (Number.isFinite(item.freshnessDays) ? item.freshnessDays : "—") + " días de frescura";
     const signal = document.getElementById("detailSignal");
     signal.textContent = s.label;
     signal.className = "signal-tag " + (s.status === "buy" ? "buy" : s.status === "avoid" ? "neutral" : "watch");

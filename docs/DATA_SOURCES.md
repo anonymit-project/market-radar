@@ -1057,3 +1057,5 @@ Informe: [EUROPEAN_LSEG_CBOE_SIX_RESEARCH_2026-12-02.md](EUROPEAN_LSEG_CBOE_SIX_
 ## Adaptadores cloud — prototipo 06-12-2026
 
 Alpaca IEX sigue siendo fuente parcial para el piloto USA; el adaptador solicita un máximo de 65 barras por símbolo. GDELT aporta hasta cinco titulares/metadatos; no se descarga artículo completo. Europa sigue sin fuente aprobada. Workers AI queda desacoplado y sin modelo asignado. Ninguno de estos adaptadores se invocó contra proveedores durante pruebas: sólo mocks. Revisar términos y límites antes de cualquier despliegue.
+
+El adaptador del Worker solicita explícitamente start y end con una ventana de 180 días, ordena descendentemente para obtener las últimas 65 barras y las revierte en memoria a orden cronológico antes de validar. La referencia de Alpaca indica que start por defecto es el inicio del día actual y que sort admite asc/desc: https://docs.alpaca.markets/us/reference/stockbarsingle-1. Este comportamiento se prueba con una respuesta mock; no se hizo una llamada real.

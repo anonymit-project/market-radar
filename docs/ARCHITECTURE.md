@@ -146,3 +146,5 @@ Worker modular en cloud/: API con JWT Cloudflare Access, cinco Cron por símbolo
 El binding AI no forma parte del emulador local: Wrangler advierte que Workers AI accede a recursos remotos incluso en dev local. Se omite para impedir consumo accidental; el adaptador devuelve not_configured. Cualquier enlace de IA requiere autorización explícita posterior.
 
 Fuentes operativas para revalidar límites/API: https://developers.cloudflare.com/workers/platform/limits/ y https://developers.cloudflare.com/workers-ai/features/json-mode/. Wrangler 4.171.0 avisa que el binding AI usa recursos remotos también en dev local; se dejó fuera del perfil local.
+
+El adaptador Alpaca fija ventana start/end y orden descendente con reversión local: el endpoint usa por defecto el inicio del día actual si no se envía start, lo que no bastaba para el mínimo de 60 barras. Referencia oficial: https://docs.alpaca.markets/us/reference/stockbarsingle-1.

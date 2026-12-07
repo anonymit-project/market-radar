@@ -69,3 +69,8 @@ Se ha evaluado una arquitectura candidata sin PC encendido: Cloudflare Pages + W
 ## Prototipo cloud local — 06-12-2026
 
 Esqueleto Cloudflare Worker en cloud/, configuración local wrangler.toml y migración derivada D1. No desplegado ni aprobado para producción. Modelo AI no fijado; compras bloqueadas. Ejecutar node --test para pruebas unitarias con mocks. Ver docs/CLOUD_FREE_ARCHITECTURE_REVIEW_2026-12-05.md y cambios cloud en arquitectura/próximos pasos.
+
+Emulación local con Wrangler 4.171.0 (descarga una herramienta; no despliega):
+
+npm exec --yes --package=wrangler@4.171.0 -- wrangler d1 migrations apply market-radar --local
+npm exec --yes --package=wrangler@4.171.0 -- wrangler dev --local

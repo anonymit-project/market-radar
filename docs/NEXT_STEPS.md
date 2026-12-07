@@ -114,3 +114,5 @@ No activar Workers Paid, añadir tarjeta, comprar créditos ni superar límites 
 - [ ] Revisar modelo vigente/licencia/cuota/cero facturación; IA desactivada hasta entonces.
 
 - [x] Retirado el binding AI del modo local para impedir llamadas remotas accidentales de Wrangler; conservar AI_MODEL vacío.
+
+- [x] Adaptador Alpaca solicita explícitamente intervalo histórico acotado y normaliza orden; test mock asegura start/end y barras recientes.

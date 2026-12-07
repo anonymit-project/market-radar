@@ -1,4 +1,9 @@
-export async function fetchDailyBars(symbol, env, fetchImpl = fetch) {
+export async function fetchDailyBars(
+  symbol,
+  env,
+  fetchImpl = fetch,
+  now = new Date(),
+) {
   if (!env.ALPACA_KEY_ID || !env.ALPACA_SECRET_KEY)
     throw new Error("market_data_not_configured");
   const url = new URL(
@@ -6,11 +11,18 @@ export async function fetchDailyBars(symbol, env, fetchImpl = fetch) {
       encodeURIComponent(symbol) +
       "/bars",
   );
+  const end = now.toISOString().slice(0, 10);
+  const start = new Date(now.getTime() - 180 * 86400000)
+    .toISOString()
+    .slice(0, 10);
   url.search = new URLSearchParams({
     timeframe: "1Day",
+    start,
+    end,
     limit: "65",
     adjustment: "split",
     feed: "iex",
+    sort: "desc",
   }).toString();
   const res = await fetchImpl(url, {
     headers: {
@@ -23,5 +35,5 @@ export async function fetchDailyBars(symbol, env, fetchImpl = fetch) {
   if (!res.ok) throw new Error("market_data_unavailable");
   const data = await res.json();
   if (!Array.isArray(data.bars)) throw new Error("market_data_invalid");
-  return data.bars;
+  return data.bars.reverse();
 }
