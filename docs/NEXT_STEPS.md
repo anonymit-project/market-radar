@@ -133,3 +133,15 @@ No activar Workers Paid, añadir tarjeta, comprar créditos ni superar límites 
 - [x] Health informa `database: not_checked` sin afirmar que D1 está sano ni consultarlo.
 - [x] Añadir cobertura mock para esos tres comportamientos.
 - [ ] Ejecutar la suite Node local y la emulación D1/Wrangler sólo con mocks cuando haya checkout. No ejecutar el Cron ni adaptadores hacia proveedores.
+
+
+### Auditoría de continuidad — 09-12-2026
+- [x] Revisado el Worker cloud ya existente, API, Access, adaptadores, D1, Wrangler y suite de mocks.
+- [x] Documentados los riesgos pendientes en `docs/CLOUD_VERTICAL_SLICE_AUDIT_2026-12-09.md`.
+- [ ] En checkout actualizado: repetir `node --test`, `git diff --check` y emulación local Wrangler/D1 sin Cron ni bindings remotos.
+- [ ] Corregir UI: no representar null como 0,00; mostrar calidad real; distinguir ABSTENERSE de ESPERAR.
+- [ ] Diseñar histórico forward derivado en D1/API sin guardar OHLCV.
+- [ ] Revisar idempotencia y observabilidad de Cron/D1 antes de Telegram.
+- [ ] Medir CPU real sólo en Workers Free tras confirmación manual de alta sin tarjeta y autorización expresa.
+
+No se repitieron tests ni Wrangler en la revisión remota del 09-12: el entorno no contiene checkout Git. Los 33/33 tests y emulación registrados el 07-12 son resultados históricos, no una nueva ejecución.
