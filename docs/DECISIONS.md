@@ -494,3 +494,11 @@ Corrección del adaptador Alpaca (07-12-2026): la API histórica limita por defe
 - Un fallo de escaneo programado se registra como `radar_scan_failed` con símbolo y cron solamente; el mensaje/cuerpo de excepción no se registra.
 - `/api/health` conserva su comprobación de proceso y declara `dependencies.database: not_checked`; no ejecuta consultas D1.
 - Se añadieron tests con mocks para fallo de batch, fallo del scan programado y health sin consulta D1. No ejecutados en esta sesión porque no hay checkout local; no declarar verificación hasta ejecutarlos.
+
+
+## Auditoría del vertical slice cloud — 09-12-2026
+- El primer slice Worker/API/Cron/Access/adaptadores/D1 ya existe en la rama y se conserva como candidato, no producción.
+- La revisión remota identifica pendientes: contrato UI para datos nulos/calidad/ABSTENERSE, histórico de evaluaciones derivadas, Telegram aún no implementado y CPU real de 10 ms sin demostrar.
+- No se ejecutaron pruebas ni Wrangler en esta revisión por ausencia de checkout local; no se atribuyen resultados nuevos a la suite histórica 33/33.
+- Se mantiene bloqueado cualquier despliegue, cuenta, recurso, tarjeta, facturación, llamada a proveedor o consumo de cuota.
+- Detalle: `docs/CLOUD_VERTICAL_SLICE_AUDIT_2026-12-09.md`.
