@@ -74,3 +74,8 @@ Emulación local con Wrangler 4.171.0 (descarga una herramienta; no despliega):
 
 npm exec --yes --package=wrangler@4.171.0 -- wrangler d1 migrations apply market-radar --local
 npm exec --yes --package=wrangler@4.171.0 -- wrangler dev --local
+
+
+## Auditoría del vertical slice — 09-12-2026
+
+La revisión del código cloud y sus pendientes está en [docs/CLOUD_VERTICAL_SLICE_AUDIT_2026-12-09.md](docs/CLOUD_VERTICAL_SLICE_AUDIT_2026-12-09.md). El slice ya existe; la auditoría detecta pendientes de contrato UI, histórico derivado y verificación real de CPU/Access. No desplegado ni probado contra proveedores.
